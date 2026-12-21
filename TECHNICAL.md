@@ -39,6 +39,14 @@ Admin   ──./scripts/tally.sh─▶ wrangler d1 execute --remote (唯讀統�
 ### 2.4 謙遜文案規範
 - 全站自我介紹、標題與說明統一使用「現場播歌」與「年度舞池歌單」，不自稱「DJ」；`public/tracks.json` 中外部藝人的官方藝名則忠實保留。
 
+### 2.5 Firefox / WebRender 捲動與互動效能優化
+- **移除高不透明度常駐層的 `backdrop-filter: blur()`**：`.masthead`、`.crate-dock`、`.audio-bar`、`.play-overlay-btn` 與 `dialog::backdrop` 原先底色已達 82%–96% 不透明，卻在 Firefox WebRender 捲動與重繪時每幀打破 Picture Cache 並重算大面積高斯模糊；改為 92%–98% 實感深底並移除跨層模糊。
+- **卡片節點快取與原地局部更新（`trackCardCache`）**：`renderTracks()` 不再於每次點選、播放或語系切換時清空 `trackGrid` 重建 32 張卡片與 96 個 SVG，而是首次建立後快取 DOM 參照並僅更新狀態屬性；僅在篩選清單或順序改變時呼叫 `replaceChildren()`，並對搜尋框加入 120ms 防抖。
+- **GPU 合成層動畫與視窗外繪製隔離**：
+  - `.eq-bars` 與 `.cover-progress-fill` 改用 `transform: scaleY(...)`／`scaleX(...)` 取代 `height`／`width` 動畫，避免主執行緒連續 Reflow。
+  - `.vinyl-turntable` 將 `box-shadow` 抽離至不旋轉的外框，且黑膠溝槽與探出碟片改用單層多色階 `radial-gradient` 取代高頻 `repeating-radial-gradient`。
+  - `.track-card` 套用 `contain: layout style paint` 與 `content-visibility: auto; contain-intrinsic-size: auto 440px`，並將 `body` 裝飾性輻射漸層鎖定於首屏 720px。
+
 ## 3. 排除的替代方案 (Rejected Alternatives)
 
 | 替代方案 | 排除原因 (Why Rejected) |
@@ -47,3 +55,4 @@ Admin   ──./scripts/tally.sh─▶ wrangler d1 execute --remote (唯讀統�
 | **公開即時排行榜與總票數 API** | 匿名公開票數容易引發從眾效應或針對特定曲目灌票；改由管理者透過 `scripts/tally.sh` 唯讀查詢並在揭曉日統一公布 Top 10。 |
 | **在 32 張卡片上直接嵌入 32 個 Spotify `<iframe>`** | 會造成行動裝置首屏大量下載第三方播放器資源並拖慢互動體驗。 |
 | **抽換既有 20 首中的重複藝人以維持 20 首上限** | D1 資料庫已有正式投票紀錄，移除既有 track ID 會破壞已投回執顯示與統計一致性；改採擴增為 32 首並動態計算前端首數，同時保留舞池常播曲目、新曲樂評精選與獎項代表作。 |
+| **維持全站常駐 `backdrop-filter: blur()` 與每次全量 `innerHTML` 重繪** | 在 Firefox WebRender 上會於每幀捲動與點擊時造成大範圍離屏模糊重算與整批卡片重新排版；移除高不透明度條列的毛玻璃並改為 DOM 快取原地更新，在幾乎不影響視覺的前提下消除了捲動與互動卡頓。 |

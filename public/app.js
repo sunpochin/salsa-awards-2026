@@ -282,6 +282,9 @@
 
   // 常用 DOM 快取
   const el = {};
+  // 快取單張卡片 DOM 與子節點，避免每次選取、試聽或切換語系都銷毀重建整批卡片造成 Firefox 重排卡頓
+  const trackCardCache = new Map();
+  let lastRenderedIds = null;
 
   function resolveInitialLang() {
     const params = new URLSearchParams(window.location.search);
@@ -514,7 +517,10 @@
 
   function updateVinylStatus() {
     const playingTrack = state.tracks.find((item) => item.id === state.playingTrackId);
-    const active = playingTrack && (state.playingMode === 'youtube' || state.isAudioPlaying);
+    const active = Boolean(playingTrack && (state.playingMode === 'youtube' || state.isAudioPlaying));
+    if (el.heroVinyl.parentElement) {
+      el.heroVinyl.parentElement.classList.toggle('is-playing', active);
+    }
     if (active) {
       el.heroVinyl.classList.add('is-playing');
       el.vinylStatusPill.classList.add('is-playing');
@@ -545,6 +551,183 @@
     });
   }
 
+  function createTrackCard(track) {
+    const card = document.createElement('article');
+    card.className = 'track-card';
+    card.dataset.trackId = track.id;
+
+    // 卡片上方編號、發行月份與曲風
+    const meta = document.createElement('div');
+    meta.className = 'track-card-meta';
+    const catNo = document.createElement('span');
+    catNo.className = 'catalog-no';
+    catNo.textContent = `NO.${track.catalogNo}`;
+
+    const dateStyle = document.createElement('div');
+    dateStyle.className = 'track-date-style';
+    const month = document.createElement('span');
+    month.className = 'release-month';
+    month.textContent = track.releaseDate.slice(0, 7);
+    const styleTag = document.createElement('span');
+    styleTag.className = 'style-tag';
+    styleTag.dataset.style = track.style;
+    styleTag.textContent = STYLE_LABELS[track.style] || track.style;
+    dateStyle.append(month, styleTag);
+    meta.append(catNo, dateStyle);
+
+    // 封面、探出黑膠碟與即時進度細條
+    const coverStage = document.createElement('div');
+    coverStage.className = 'cover-stage';
+
+    const peek = document.createElement('div');
+    peek.className = 'cover-peek-disc';
+    peek.setAttribute('aria-hidden', 'true');
+
+    const img = document.createElement('img');
+    img.className = 'cover-img';
+    img.src = track.cover;
+    img.alt = `${track.title} — ${track.artist}`;
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    const rankBadge = document.createElement('span');
+    rankBadge.className = 'picked-rank-badge';
+    rankBadge.setAttribute('aria-hidden', 'true');
+
+    const progTrack = document.createElement('div');
+    progTrack.className = 'cover-progress-track';
+    progTrack.setAttribute('aria-hidden', 'true');
+    const progFill = document.createElement('div');
+    progFill.className = 'cover-progress-fill';
+    progTrack.appendChild(progFill);
+
+    coverStage.append(peek, img, rankBadge, progTrack);
+
+    // 曲名、藝人與專輯
+    const info = document.createElement('div');
+    info.className = 'track-info';
+    const titleEl = document.createElement('h3');
+    titleEl.className = 'track-title';
+    titleEl.textContent = track.title;
+    const artistEl = document.createElement('div');
+    artistEl.className = 'track-artist';
+    artistEl.textContent = track.artist;
+    const albumEl = document.createElement('div');
+    albumEl.className = 'track-album';
+    albumEl.textContent = track.album;
+    info.append(titleEl, artistEl, albumEl);
+
+    let awardBadge = null;
+    // 僅以低調銅金標籤標示第 27 屆 Latin Grammy 關聯曲目，避免搶走歌名主視覺或過度引導投票
+    if (track.latinGrammy) {
+      awardBadge = document.createElement('div');
+      awardBadge.className = 'award-badge';
+      awardBadge.dataset.status = track.latinGrammy.status || 'nominee';
+      info.appendChild(awardBadge);
+    }
+
+    // 雙平台一鍵直接播放列（Spotify 30s MP3 秒播 + YouTube 頁內自動播放）
+    const mediaRow = document.createElement('div');
+    mediaRow.className = 'track-media-row';
+
+    const spBtn = document.createElement('button');
+    spBtn.type = 'button';
+    spBtn.className = 'media-btn media-btn-spotify';
+    spBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';
+    const spLabel = document.createElement('span');
+    spBtn.appendChild(spLabel);
+    spBtn.addEventListener('click', () => playSpotifyPreview(track));
+
+    const ytBtn = document.createElement('button');
+    ytBtn.type = 'button';
+    ytBtn.className = 'media-btn media-btn-youtube';
+    ytBtn.setAttribute('aria-label', `YouTube ${track.title}`);
+    ytBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
+    const ytLabel = document.createElement('span');
+    ytBtn.appendChild(ytLabel);
+    ytBtn.addEventListener('click', () => openYoutubePlayer(track));
+
+    mediaRow.append(spBtn, ytBtn);
+
+    // 選票操作按鈕列
+    const actions = document.createElement('div');
+    actions.className = 'track-card-actions';
+
+    const pickBtn = document.createElement('button');
+    pickBtn.type = 'button';
+    pickBtn.className = 'pick-btn';
+    pickBtn.addEventListener('click', () => toggleTrackSelection(track.id));
+
+    const extLink = document.createElement('a');
+    extLink.className = 'spotify-ext-link';
+    extLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
+    extLink.target = '_blank';
+    extLink.rel = 'noopener noreferrer';
+    extLink.setAttribute('aria-label', `Open ${track.title} on Spotify`);
+    extLink.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+
+    actions.append(pickBtn, extLink);
+    card.append(meta, coverStage, info, mediaRow, actions);
+
+    return {
+      card,
+      awardBadge,
+      rankBadge,
+      progFill,
+      spBtn,
+      spLabel,
+      ytBtn,
+      ytLabel,
+      pickBtn
+    };
+  }
+
+  function updateTrackCardState(entry, track, isLockedAll, isFull) {
+    const rankIdx = state.selectedIds.indexOf(track.id);
+    const isSelected = rankIdx !== -1;
+    const isPlayingSpotify = state.playingTrackId === track.id && state.playingMode === 'spotify' && state.isAudioPlaying;
+    const isPlayingYoutube = state.playingTrackId === track.id && state.playingMode === 'youtube';
+    const isPlaying = isPlayingSpotify || isPlayingYoutube;
+    const disablePick = isLockedAll || (!isSelected && isFull);
+
+    entry.card.classList.toggle('is-selected', isSelected);
+    entry.card.classList.toggle('is-playing', isPlaying);
+    entry.card.classList.toggle('is-locked', isLockedAll || (isFull && !isSelected));
+
+    entry.rankBadge.textContent = isSelected ? String(rankIdx + 1) : '';
+
+    const ratio = (isPlayingSpotify && Number.isFinite(audio.duration) && audio.duration > 0)
+      ? Math.min(1, Math.max(0, (audio.currentTime || 0) / audio.duration))
+      : 0;
+    entry.progFill.style.transform = `scaleX(${ratio})`;
+
+    if (entry.awardBadge && track.latinGrammy) {
+      entry.awardBadge.textContent = track.latinGrammy.status === 'winner'
+        ? t('awardWinnerBadge')
+        : t('awardNomineeBadge');
+      entry.awardBadge.title = track.latinGrammy[state.lang] || track.latinGrammy.zh || '';
+    }
+
+    entry.spBtn.classList.toggle('is-active', isPlayingSpotify);
+    entry.spBtn.setAttribute('aria-pressed', isPlayingSpotify ? 'true' : 'false');
+    entry.spBtn.setAttribute('aria-label', `${isPlayingSpotify ? t('pauseSpotifyBtn') : t('playSpotifyBtn')} ${track.title}`);
+    entry.spLabel.textContent = isPlayingSpotify ? `❚❚ ${t('pauseSpotifyBtn')}` : t('playSpotifyBtn');
+
+    entry.ytBtn.classList.toggle('is-active', isPlayingYoutube);
+    entry.ytBtn.setAttribute('aria-pressed', isPlayingYoutube ? 'true' : 'false');
+    entry.ytLabel.textContent = t('playYoutubeBtn');
+
+    entry.pickBtn.disabled = disablePick;
+    entry.pickBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    if (isSelected) {
+      entry.pickBtn.textContent = `✓ ${t('pickedBtn', rankIdx + 1)}`;
+    } else if (isFull && !isLockedAll) {
+      entry.pickBtn.textContent = t('lockedBtn');
+    } else {
+      entry.pickBtn.textContent = `+ ${t('pickBtn')}`;
+    }
+  }
+
   function renderTracks() {
     const visible = getFilteredTracks();
     const isLockedAll = Boolean(state.submittedBallot);
@@ -557,163 +740,43 @@
     el.selectionCounter.textContent = `${state.selectedIds.length} / ${state.maxPicks}`;
     el.selectionCounter.classList.toggle('is-full', isFull);
 
-    el.trackGrid.innerHTML = '';
-
     if (visible.length === 0) {
-      const empty = document.createElement('div');
-      empty.className = 'empty-state';
-      empty.textContent = t('emptyFiltered');
-      el.trackGrid.appendChild(empty);
+      if (lastRenderedIds === null || lastRenderedIds.length !== 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = t('emptyFiltered');
+        el.trackGrid.replaceChildren(empty);
+        lastRenderedIds = [];
+      } else if (el.trackGrid.firstElementChild) {
+        el.trackGrid.firstElementChild.textContent = t('emptyFiltered');
+      }
       return;
     }
 
-    const fragment = document.createDocumentFragment();
+    const visibleIds = visible.map((track) => track.id);
+    const orderChanged = !lastRenderedIds
+      || lastRenderedIds.length !== visibleIds.length
+      || visibleIds.some((id, idx) => id !== lastRenderedIds[idx]);
+
+    const fragment = orderChanged ? document.createDocumentFragment() : null;
 
     visible.forEach((track) => {
-      const rankIdx = state.selectedIds.indexOf(track.id);
-      const isSelected = rankIdx !== -1;
-      const isPlayingSpotify = state.playingTrackId === track.id && state.playingMode === 'spotify' && state.isAudioPlaying;
-      const isPlayingYoutube = state.playingTrackId === track.id && state.playingMode === 'youtube';
-      const isPlaying = isPlayingSpotify || isPlayingYoutube;
-      const disablePick = isLockedAll || (!isSelected && isFull);
-
-      const card = document.createElement('article');
-      card.className = 'track-card';
-      if (isSelected) card.classList.add('is-selected');
-      if (isPlaying) card.classList.add('is-playing');
-      if (isLockedAll || (isFull && !isSelected)) card.classList.add('is-locked');
-      card.dataset.trackId = track.id;
-
-      // 卡片上方編號、發行月份與曲風
-      const meta = document.createElement('div');
-      meta.className = 'track-card-meta';
-      const catNo = document.createElement('span');
-      catNo.className = 'catalog-no';
-      catNo.textContent = `NO.${track.catalogNo}`;
-
-      const dateStyle = document.createElement('div');
-      dateStyle.className = 'track-date-style';
-      const month = document.createElement('span');
-      month.className = 'release-month';
-      month.textContent = track.releaseDate.slice(0, 7);
-      const styleTag = document.createElement('span');
-      styleTag.className = 'style-tag';
-      styleTag.dataset.style = track.style;
-      styleTag.textContent = STYLE_LABELS[track.style] || track.style;
-      dateStyle.append(month, styleTag);
-      meta.append(catNo, dateStyle);
-
-      // 封面、探出黑膠碟與即時進度細條
-      const coverStage = document.createElement('div');
-      coverStage.className = 'cover-stage';
-
-      const peek = document.createElement('div');
-      peek.className = 'cover-peek-disc';
-      peek.setAttribute('aria-hidden', 'true');
-
-      const img = document.createElement('img');
-      img.className = 'cover-img';
-      img.src = track.cover;
-      img.alt = `${track.title} — ${track.artist}`;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-
-      const rankBadge = document.createElement('span');
-      rankBadge.className = 'picked-rank-badge';
-      rankBadge.textContent = isSelected ? String(rankIdx + 1) : '';
-      rankBadge.setAttribute('aria-hidden', 'true');
-
-      const progTrack = document.createElement('div');
-      progTrack.className = 'cover-progress-track';
-      progTrack.setAttribute('aria-hidden', 'true');
-      const progFill = document.createElement('div');
-      progFill.className = 'cover-progress-fill';
-      if (isPlayingSpotify && Number.isFinite(audio.duration) && audio.duration > 0) {
-        progFill.style.width = `${Math.min(100, (audio.currentTime / audio.duration) * 100)}%`;
+      let entry = trackCardCache.get(track.id);
+      if (!entry) {
+        entry = createTrackCard(track);
+        trackCardCache.set(track.id, entry);
       }
-      progTrack.appendChild(progFill);
-
-      coverStage.append(peek, img, rankBadge, progTrack);
-
-      // 曲名、藝人與專輯
-      const info = document.createElement('div');
-      info.className = 'track-info';
-      const titleEl = document.createElement('h3');
-      titleEl.className = 'track-title';
-      titleEl.textContent = track.title;
-      const artistEl = document.createElement('div');
-      artistEl.className = 'track-artist';
-      artistEl.textContent = track.artist;
-      const albumEl = document.createElement('div');
-      albumEl.className = 'track-album';
-      albumEl.textContent = track.album;
-      info.append(titleEl, artistEl, albumEl);
-      // 僅以低調銅金標籤標示第 27 屆 Latin Grammy 關聯曲目，避免搶走歌名主視覺或過度引導投票
-      if (track.latinGrammy) {
-        const awardBadge = document.createElement('div');
-        awardBadge.className = 'award-badge';
-        awardBadge.dataset.status = track.latinGrammy.status || 'nominee';
-        awardBadge.textContent = track.latinGrammy.status === 'winner'
-          ? t('awardWinnerBadge')
-          : t('awardNomineeBadge');
-        awardBadge.title = track.latinGrammy[state.lang] || track.latinGrammy.zh || '';
-        info.appendChild(awardBadge);
+      updateTrackCardState(entry, track, isLockedAll, isFull);
+      if (fragment) {
+        fragment.appendChild(entry.card);
       }
-
-      // 雙平台一鍵直接播放列（Spotify 30s MP3 秒播 + YouTube 頁內自動播放）
-      const mediaRow = document.createElement('div');
-      mediaRow.className = 'track-media-row';
-
-      const spBtn = document.createElement('button');
-      spBtn.type = 'button';
-      spBtn.className = 'media-btn media-btn-spotify' + (isPlayingSpotify ? ' is-active' : '');
-      spBtn.setAttribute('aria-pressed', isPlayingSpotify ? 'true' : 'false');
-      spBtn.setAttribute('aria-label', `${isPlayingSpotify ? t('pauseSpotifyBtn') : t('playSpotifyBtn')} ${track.title}`);
-      spBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span>${isPlayingSpotify ? `❚❚ ${t('pauseSpotifyBtn')}` : t('playSpotifyBtn')}</span>`;
-      spBtn.addEventListener('click', () => playSpotifyPreview(track));
-
-      const ytBtn = document.createElement('button');
-      ytBtn.type = 'button';
-      ytBtn.className = 'media-btn media-btn-youtube' + (isPlayingYoutube ? ' is-active' : '');
-      ytBtn.setAttribute('aria-pressed', isPlayingYoutube ? 'true' : 'false');
-      ytBtn.setAttribute('aria-label', `YouTube ${track.title}`);
-      ytBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>${t('playYoutubeBtn')}</span>`;
-      ytBtn.addEventListener('click', () => openYoutubePlayer(track));
-
-      mediaRow.append(spBtn, ytBtn);
-
-      // 選票操作按鈕列
-      const actions = document.createElement('div');
-      actions.className = 'track-card-actions';
-
-      const pickBtn = document.createElement('button');
-      pickBtn.type = 'button';
-      pickBtn.className = 'pick-btn';
-      pickBtn.disabled = disablePick;
-      pickBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      if (isSelected) {
-        pickBtn.textContent = `✓ ${t('pickedBtn', rankIdx + 1)}`;
-      } else if (isFull && !isLockedAll) {
-        pickBtn.textContent = t('lockedBtn');
-      } else {
-        pickBtn.textContent = `+ ${t('pickBtn')}`;
-      }
-      pickBtn.addEventListener('click', () => toggleTrackSelection(track.id));
-
-      const extLink = document.createElement('a');
-      extLink.className = 'spotify-ext-link';
-      extLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
-      extLink.target = '_blank';
-      extLink.rel = 'noopener noreferrer';
-      extLink.setAttribute('aria-label', `Open ${track.title} on Spotify`);
-      extLink.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-
-      actions.append(pickBtn, extLink);
-      card.append(meta, coverStage, info, mediaRow, actions);
-      fragment.appendChild(card);
     });
 
-    el.trackGrid.appendChild(fragment);
+    // 僅在篩選清單或排列順序真正改變時才異動 trackGrid 子節點，避免每次點擊重建 32 張封面與 SVG
+    if (fragment) {
+      el.trackGrid.replaceChildren(fragment);
+      lastRenderedIds = visibleIds;
+    }
   }
 
   function toggleTrackSelection(trackId) {
@@ -1394,14 +1457,17 @@
       });
     });
 
-    // 搜尋欄
+    // 搜尋欄（以 120ms 防抖避免快速輸入每個字元都即時重篩清單）
+    let searchDebounceTimer = null;
     el.trackSearch.addEventListener('input', () => {
       state.searchQuery = el.trackSearch.value;
       el.searchClear.hidden = !state.searchQuery;
-      renderTracks();
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(renderTracks, 120);
     });
 
     el.searchClear.addEventListener('click', () => {
+      clearTimeout(searchDebounceTimer);
       state.searchQuery = '';
       el.trackSearch.value = '';
       el.searchClear.hidden = true;
@@ -1430,13 +1496,14 @@
     audio.addEventListener('timeupdate', () => {
       if (state.playingMode !== 'spotify') return;
       const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
-      const pct = Math.min(100, ((audio.currentTime || 0) / dur) * 100);
+      const ratio = Math.min(1, Math.max(0, (audio.currentTime || 0) / dur));
       el.audioBarSeek.max = String(dur);
       el.audioBarSeek.value = String(audio.currentTime || 0);
       el.audioBarCurrent.textContent = formatSeconds(audio.currentTime || 0);
       el.audioBarDuration.textContent = formatSeconds(dur);
-      const activeFill = document.querySelector(`.track-card[data-track-id="${state.playingTrackId}"] .cover-progress-fill`);
-      if (activeFill) activeFill.style.width = `${pct}%`;
+      // 直接從卡片快取取得進度條並更新 transform: scaleX，避開 querySelector 與 width 重排
+      const activeEntry = state.playingTrackId ? trackCardCache.get(state.playingTrackId) : null;
+      if (activeEntry) activeEntry.progFill.style.transform = `scaleX(${ratio})`;
     });
 
     audio.addEventListener('ended', () => {
