@@ -3,11 +3,11 @@
 2026 年度 Salsa 音樂獎票選網站，部署於 **Cloudflare Pages + Pages Functions + D1 SQLite**。
 
 - **正式網址**：https://salsa-awards-2026.pages.dev
-- **候選名單來源**：整合 2026 年 SunPoChin (Pachinko) 現場播歌歌單與第 27 屆 Latin Grammy Awards（2026）Best Salsa Album／Best Tropical Song 入圍及得獎代表作，共 24 首 Salsa、Timba、Son 與 Charanga 曲目。
+- **候選名單來源**：整合 2026 年 SunPoChin (Pachinko) 現場播歌歌單、站內 2026 新發行樂評精選與第 27 屆 Latin Grammy Awards（2026）Best Salsa Album／Best Tropical Song 入圍及得獎代表作，共 32 首 Salsa、Timba、Son 與 Charanga 曲目。
 
 ## 核心特色
 
-- **單輪無須登入票選**：從 24 首 2026 新曲選出 3 首，送出後由 Cloudflare Pages Functions 寫入 D1，搭配 HttpOnly Cookie 與 `UNIQUE(voter_token)` 防止同一瀏覽器重複投票。
+- **單輪無須登入票選**：從 32 首 2026 新曲選出 3 首，送出後由 Cloudflare Pages Functions 寫入 D1，搭配 HttpOnly Cookie 與 `UNIQUE(voter_token)` 防止同一瀏覽器重複投票。
 - **Vinyl Club Editorial 介面**：午夜黑膠炭灰＋陶紅＋暖銅金視覺風格，配備 3 格黑膠選票槽、曲風篩選膠囊、去除重音符號的即時搜尋，以及投後 9:16 IG 限動 Top 3 分享圖卡。
 - **輕量頁內試聽**：初始 HTML 零 `<iframe>`，點擊封面播放後才動態掛載 Spotify Embed 抽屜，關閉立即卸載停播。
 - **雙語切換與邊緣地區偵測**：支援繁體中文／English 即時切換，並顯示 Cloudflare 邊緣偵測的連線地區。
@@ -21,7 +21,7 @@ salsa-awards-2026/
 │   ├── styles.css
 │   ├── app.js
 │   ├── config.js
-│   ├── tracks.json         # 24 首入圍曲目（可直接抽換）
+│   ├── tracks.json         # 32 首入圍曲目（可直接抽換）
 │   └── favicon.svg
 ├── functions/
 │   └── api/

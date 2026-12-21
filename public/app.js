@@ -26,13 +26,13 @@
       reopenShare: '查看分享圖卡',
       demoReset: '重設試投',
       editionBadge: '1st Edition · Final Round',
-      heroMeta: '2026 發行精選 24 首 · 單輪票選',
+      heroMeta: (n) => `2026 發行精選 ${n} 首 · 單輪票選`,
       heroTitleMain: '2026 年度 Salsa',
       heroTitleAccent: '音樂獎票選',
-      heroSubtitle: '名單整合今年（2026）現場播歌歌單與第 27 屆 Latin Grammy Salsa 入圍／得獎代表作，涵蓋 Salsa、Timba、Son 與 Charanga。邊聽邊選，挑出今年最打動你的 3 首歌！',
+      heroSubtitle: '名單整合今年（2026）現場播歌歌單、站內新曲樂評庫與第 27 屆 Latin Grammy Salsa 入圍／得獎代表作，涵蓋 Salsa、Timba、Son 與 Charanga。邊聽邊選，挑出今年最打動你的 3 首歌！',
       heroCta: '開始挑選 3 首歌',
       heroPlaylistsCta: '瀏覽年度舞池歌單 ↗',
-      vinylIdle: 'READY · 24 TRACKS',
+      vinylIdle: (n) => `READY · ${n} TRACKS`,
       vinylPlayingPrefix: 'NOW PLAYING · ',
       step1Title: '一鍵直接試聽',
       step1Desc: '每首歌皆提供 Spotify 30 秒秒播與 YouTube 頁內播放，切換歌曲不中斷勾選。',
@@ -44,12 +44,12 @@
       schedRevealLabel: '揭曉時間',
       schedRuleLabel: '投票規則',
       schedRuleValue: '無須登入 · 每瀏覽器限投 1 次',
-      ballotKicker: 'FINAL ROUND · 24 NOMINEES',
+      ballotKicker: (n) => `FINAL ROUND · ${n} NOMINEES`,
       ballotTitle: '挑選你的 2026 年度 Top 3',
       searchLabel: '搜尋歌名或藝人',
       searchPlaceholder: '搜尋歌名、藝人或專輯（例：Tony Succar, Idilio）',
       onlySelected: '僅看已選',
-      styleAll: '全部 24 首',
+      styleAll: (n) => `全部 ${n} 首`,
       styleLatinGrammy: "✦ Latin Grammy '26",
       awardWinnerBadge: "★ Latin Grammy '26 得獎",
       awardNomineeBadge: "✦ Latin Grammy '26 入圍",
@@ -114,13 +114,13 @@
       reopenShare: 'View Share Card',
       demoReset: 'Reset Demo',
       editionBadge: '1st Edition · Final Round',
-      heroMeta: '24 Curated 2026 Releases · Single Round',
+      heroMeta: (n) => `${n} Curated 2026 Releases · Single Round`,
       heroTitleMain: 'Salsa Music',
       heroTitleAccent: 'Award 2026',
-      heroSubtitle: 'Combining 2026 social floor playlist favorites with 27th Latin Grammy Salsa nominees & winners across Salsa, Timba, Son, and Charanga. Preview tracks inside the ballot and pick your top 3!',
+      heroSubtitle: 'Combining 2026 social floor playlist favorites, new-release reviews, and 27th Latin Grammy Salsa nominees & winners across Salsa, Timba, Son, and Charanga. Preview tracks inside the ballot and pick your top 3!',
       heroCta: 'Pick Your 3 Tracks',
       heroPlaylistsCta: 'Curated Social Playlists ↗',
-      vinylIdle: 'READY · 24 TRACKS',
+      vinylIdle: (n) => `READY · ${n} TRACKS`,
       vinylPlayingPrefix: 'NOW PLAYING · ',
       step1Title: '1-Click Instant Preview',
       step1Desc: 'Play Spotify 30s previews instantly or launch YouTube full tracks inside the page without losing your picks.',
@@ -132,12 +132,12 @@
       schedRevealLabel: 'Top 10 Reveal',
       schedRuleLabel: 'Rule',
       schedRuleValue: 'No login · 1 ballot per browser',
-      ballotKicker: 'FINAL ROUND · 24 NOMINEES',
+      ballotKicker: (n) => `FINAL ROUND · ${n} NOMINEES`,
       ballotTitle: 'Choose Your 2026 Top 3',
       searchLabel: 'Search by title or artist',
       searchPlaceholder: 'Search title, artist, or album (e.g. Tony Succar, Idilio)',
       onlySelected: 'Selected',
-      styleAll: 'All 24',
+      styleAll: (n) => `All ${n}`,
       styleLatinGrammy: "✦ Latin Grammy '26",
       awardWinnerBadge: "★ Latin Grammy '26 Winner",
       awardNomineeBadge: "✦ Latin Grammy '26 Nominee",
@@ -448,8 +448,10 @@
       btn.setAttribute('aria-pressed', btn.dataset.lang === state.lang ? 'true' : 'false');
     });
 
+    // 依 tracks.json 實際長度動態帶入首數，日後增減入圍曲目無須逐處修改前端文案
+    const trackCount = state.tracks.length || 32;
     document.querySelectorAll('[data-i18n]').forEach((node) => {
-      node.textContent = t(node.dataset.i18n);
+      node.textContent = t(node.dataset.i18n, trackCount);
     });
 
     document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
@@ -520,7 +522,7 @@
     } else {
       el.heroVinyl.classList.remove('is-playing');
       el.vinylStatusPill.classList.remove('is-playing');
-      el.vinylStatusText.textContent = t('vinylIdle');
+      el.vinylStatusText.textContent = t('vinylIdle', state.tracks.length || 32);
     }
   }
 

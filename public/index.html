@@ -2,7 +2,7 @@
   檔案用途：2026 年度 Salsa 音樂獎票選專頁 (Standalone Cloudflare Pages + D1)
   所在層：salsa-awards-2026/public/index.html
   設計說明：
-  1. 沿用高信任單輪決選格式（無登入、24 首選 3 首、頁內試聽不中斷進度、搜尋保留已選、必填地區統計、確認彈窗與完成回執）。
+  1. 沿用高信任單輪決選格式（無登入、單輪選 3 首、頁內試聽不中斷進度、搜尋保留已選、必填地區統計、確認彈窗與完成回執）。
   2. UI/UX 全面採獨立「Vinyl Club Editorial」黑膠唱片選碟風格，結合 3 格黑膠選票槽、曲風篩選標籤、滑出式 Spotify 試聽抽屜與投後 9:16 IG 限動圖卡生成。
   3. 恪遵效能規範，初始 HTML 零 iframe，僅在點擊播放時才動態掛載 Spotify Embed。
   4. 恪遵謙遜原則，自我介紹與頁面文案不使用 DJ 稱謂，統一使用「現場播歌」與「年度舞池歌單」。
@@ -14,18 +14,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>2026 年度 Salsa 音樂獎票選 | Salsa Music Award 2026</title>
-  <meta name="description" content="從今年（2026）現場播歌清單與第 27 屆 Latin Grammy Salsa 入圍／得獎曲精選出的 24 首 Salsa、Timba、Son、Charanga 代表曲目中，選出你今年最愛的 3 首，投完即可產生專屬 IG 限動分享卡！">
+  <meta name="description" content="從今年（2026）現場播歌清單、新發行樂評庫與第 27 屆 Latin Grammy Salsa 入圍／得獎曲精選出的 32 首 Salsa、Timba、Son、Charanga 代表曲目中，選出你今年最愛的 3 首，投完即可產生專屬 IG 限動分享卡！">
   <meta name="keywords" content="Salsa Music Award 2026, 2026 Salsa 音樂獎, Salsa 票選, Salsa 歌單, Timba, Salsa Dura, Salsa Romántica, 台灣社交舞, SunPoChin">
   <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://salsa-awards-2026.pages.dev/">
   <meta property="og:title" content="2026 年度 Salsa 音樂獎票選 — 選出你的年度 Top 3">
-  <meta property="og:description" content="邊聽邊投、不用登入！從 24 首 2026 年度 Salsa 精選新曲（含 Latin Grammy 入圍／得獎作）選出 3 首，完成後自動生成你的 IG 限動 Top 3 黑膠圖卡。">
+  <meta property="og:description" content="邊聽邊投、不用登入！從 32 首 2026 年度 Salsa 精選新曲（含新曲樂評與 Latin Grammy 入圍／得獎作）選出 3 首，完成後自動生成你的 IG 限動 Top 3 黑膠圖卡。">
   <meta property="og:image" content="https://sunpochin.github.io/assets/images/sunpochin-dj.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="2026 年度 Salsa 音樂獎票選 — 選出你的年度 Top 3">
-  <meta name="twitter:description" content="邊聽邊投、不用登入！從 24 首 2026 年度 Salsa 精選新曲（含 Latin Grammy 入圍／得獎作）選出 3 首。">
+  <meta name="twitter:description" content="邊聽邊投、不用登入！從 32 首 2026 年度 Salsa 精選新曲（含新曲樂評與 Latin Grammy 入圍／得獎作）選出 3 首。">
   <meta name="twitter:image" content="https://sunpochin.github.io/assets/images/sunpochin-dj.jpg">
 
   <link rel="canonical" href="https://salsa-awards-2026.pages.dev/">
@@ -45,7 +45,7 @@
         "@type": "WebPage",
         "name": "2026 年度 Salsa 音樂獎票選",
         "url": "https://salsa-awards-2026.pages.dev/",
-        "description": "從今年（2026）現場播歌歌單與第 27 屆 Latin Grammy Salsa 入圍／得獎曲精選出的 24 首 Salsa 新曲中，投票選出你的年度 Top 3。",
+        "description": "從今年（2026）現場播歌歌單、新曲樂評庫與第 27 屆 Latin Grammy Salsa 入圍／得獎曲精選出的 32 首 Salsa 新曲中，投票選出你的年度 Top 3。",
         "inLanguage": ["zh-Hant", "en"],
         "author": {
           "@type": "Person",
@@ -116,7 +116,7 @@
           <div>
             <div class="hero-eyebrow-row">
               <span class="pill-edition" data-i18n="editionBadge">1st Edition · Final Round</span>
-              <span class="pill-meta" data-i18n="heroMeta">2026 發行精選 24 首 · 單輪票選</span>
+              <span class="pill-meta" data-i18n="heroMeta">2026 發行精選 32 首 · 單輪票選</span>
             </div>
 
             <h1 id="hero-title" class="hero-title">
@@ -125,7 +125,7 @@
             </h1>
 
             <p class="hero-subtitle" data-i18n="heroSubtitle">
-              名單整合今年（2026）現場播歌歌單與第 27 屆 Latin Grammy Salsa 入圍／得獎代表作，涵蓋 Salsa、Timba、Son 與 Charanga。邊聽邊選，挑出今年最打動你的 3 首歌！
+              名單整合今年（2026）現場播歌歌單、站內新曲樂評庫與第 27 屆 Latin Grammy Salsa 入圍／得獎代表作，涵蓋 Salsa、Timba、Son 與 Charanga。邊聽邊選，挑出今年最打動你的 3 首歌！
             </p>
 
             <div class="hero-actions">
@@ -150,7 +150,7 @@
             </div>
             <div id="vinyl-status-pill" class="vinyl-now-playing-pill">
               <span class="eq-bars"><span></span><span></span><span></span></span>
-              <span id="vinyl-status-text" data-i18n="vinylIdle">READY · 24 TRACKS</span>
+              <span id="vinyl-status-text" data-i18n="vinylIdle">READY · 32 TRACKS</span>
             </div>
           </div>
         </div>
@@ -201,7 +201,7 @@
       <section id="ballot-section" class="ballot-section" aria-labelledby="ballot-heading">
         <div class="section-head">
           <div>
-            <div class="section-kicker" data-i18n="ballotKicker">FINAL ROUND · 24 NOMINEES</div>
+            <div class="section-kicker" data-i18n="ballotKicker">FINAL ROUND · 32 NOMINEES</div>
             <h2 id="ballot-heading" class="section-title" data-i18n="ballotTitle">挑選你的 2026 年度 Top 3</h2>
           </div>
           <span id="selection-counter" class="selection-counter" aria-live="polite">0 / 3</span>
@@ -223,7 +223,7 @@
           </div>
 
           <div class="filter-pills" role="group" aria-label="Style filter">
-            <button type="button" class="filter-pill" data-style="all" aria-pressed="true" data-i18n="styleAll">全部 24 首</button>
+            <button type="button" class="filter-pill" data-style="all" aria-pressed="true" data-i18n="styleAll">全部 32 首</button>
             <button type="button" class="filter-pill" data-style="dura" aria-pressed="false">Salsa Dura</button>
             <button type="button" class="filter-pill" data-style="romantica" aria-pressed="false">Romántica</button>
             <button type="button" class="filter-pill" data-style="timba" aria-pressed="false">Timba / Son</button>
@@ -234,7 +234,7 @@
         </div>
 
         <div class="match-status-bar">
-          <span id="match-status" aria-live="polite">24 首符合篩選</span>
+          <span id="match-status" aria-live="polite">32 首符合篩選</span>
           <span data-i18n="searchHint">篩選或搜尋時會保留你已勾選的曲目</span>
         </div>
 

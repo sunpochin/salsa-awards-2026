@@ -10,27 +10,35 @@
 
 export const VOTER_COOKIE_NAME = 'sma2026_voter';
 
-// 保留原本 20 首 ID 並補入第 27 屆 Latin Grammy 候選的 4 首，確保既有 D1 選票回執仍可正常對應
+// 保留原本 20 首、第 27 屆 Latin Grammy 補入的 4 首，加上站內新曲樂評庫補入的 8 首（共 32 首），確保既有 D1 選票回執仍可正常對應
 export const VALID_TRACK_IDS = new Set([
   '5-minutos',
+  'aqui-se-baila-de-to',
+  'arquitectura-salsa-version',
   'azucar',
+  'besame-bonito-salsa-version',
   'borracho',
   'cambiare',
   'charangueando-con-la-orquesta-fuego',
   'como-en-el-idilio',
+  'demasiado-fuerte',
   'escucha-este-son-montuno',
   'everybody-wants-salsa',
   'fantasia',
   'gitana',
+  'goza-mi-ritmo',
   'idilio',
   'invicto',
+  'la-piragua',
   'latino',
   'mi-buen-amor',
   'mia-salsa-version',
   'moonlit-caribbean-night',
+  'nada-que-me-pagan',
   'no-es-tarde-pal-son',
   'noche-de-amor',
   'nombre-y-apellido',
+  'pasion-mundial',
   'periodico-de-ayer',
   'realidad-es',
   'te-voy-a-dar-candela',
