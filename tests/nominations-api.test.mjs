@@ -209,7 +209,7 @@ test('POST /api/nominations validates input, blocks official tracks, creates & m
   });
   assert.equal(badUrl.status, 400);
 
-  // 2. 擋掉已在正式 32 首名單內的曲目
+  // 2. 擋掉已在正式 50 首名單內的曲目（含擴編新曲）
   const alreadyOfficial = await onRequestPost({
     request: makeCfRequest('https://salsa-awards-2026.pages.dev/api/nominations', {
       method: 'POST',
@@ -226,8 +226,7 @@ test('POST /api/nominations validates input, blocks official tracks, creates & m
   assert.equal(alreadyOfficial.status, 409);
   assert.equal((await alreadyOfficial.json()).error, 'ALREADY_IN_BALLOT');
 
-  // 3. 瀏覽器 A 成功提名新遺珠
-  const createRes = await onRequestPost({
+  const alreadyExpanded = await onRequestPost({
     request: makeCfRequest('https://salsa-awards-2026.pages.dev/api/nominations', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -235,9 +234,26 @@ test('POST /api/nominations validates input, blocks official tracks, creates & m
         title: 'La Lucha',
         artist: 'La Excelencia',
         releaseYear: 2026,
+        sourceUrl: 'https://www.youtube.com/watch?v=rJgktqc5hW4'
+      })
+    }),
+    env: { DB: db }
+  });
+  assert.equal(alreadyExpanded.status, 409);
+  assert.equal((await alreadyExpanded.json()).error, 'ALREADY_IN_BALLOT');
+
+  // 3. 瀏覽器 A 成功提名新遺珠
+  const createRes = await onRequestPost({
+    request: makeCfRequest('https://salsa-awards-2026.pages.dev/api/nominations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        title: 'Fantasía Urbana',
+        artist: 'Orquesta Nueva',
+        releaseYear: 2026,
         style: 'dura',
         sourceUrl: 'https://music.youtube.com/watch?v=xYz987AbC12',
-        note: '20週年年底強打！',
+        note: '2026 下半年超炸遺珠！',
         nominatorName: 'Taipei Salsero',
         country: 'TW'
       })
@@ -267,8 +283,8 @@ test('POST /api/nominations validates input, blocks official tracks, creates & m
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        title: 'La Lucha',
-        artist: 'La Excelencia',
+        title: 'Fantasía Urbana',
+        artist: 'Orquesta Nueva',
         releaseYear: 2026,
         sourceUrl: 'https://youtu.be/xYz987AbC12'
       })

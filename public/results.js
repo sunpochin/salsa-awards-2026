@@ -27,7 +27,7 @@
       editionBadge: '1st Edition · 2026',
       heroTitleMain: '2026 年度 Salsa',
       heroTitleAccent: '即時投票戰況',
-      heroSubtitle: '每位舞友可從 32 首 2026 Salsa、Timba、Son 與 Charanga 新曲中選出 3 首最愛。以下為目前即時累計排行，最終 Top 10 名單將於 2027.01.03 正式揭曉。',
+      heroSubtitle: (n) => `每位舞友可從 ${n} 首 2026 Salsa、Timba、Son 與 Charanga 新曲中選出 3 首最愛。以下為目前即時累計排行，最終 Top 10 名單將於 2027.01.03 正式揭曉。`,
       goVoteCta: '前往投票',
       refreshBtn: '立即更新',
       refreshingBtn: '更新中…',
@@ -49,7 +49,7 @@
       podiumTitle: '目前前三名領先曲目',
       podiumNote: '依即時票數排序，同票並列名次',
       leaderboardKicker: (n) => `FULL STANDINGS · ${n} NOMINEES`,
-      leaderboardTitle: '完整 32 首即時排行',
+      leaderboardTitle: (n) => `完整 ${n} 首即時排行`,
       styleAll: (n) => `全部 ${n} 首`,
       styleLatinGrammy: "✦ Latin Grammy '26",
       onlyVoted: '僅看已獲票',
@@ -71,6 +71,7 @@
       awardWinnerBadge: "★ Latin Grammy '26 得獎",
       awardNomineeBadge: "✦ Latin Grammy '26 入圍",
       playSpotifyBtn: 'Spotify 30s',
+      playPreviewBtn: '30s 試聽',
       pauseSpotifyBtn: '暫停試聽',
       errPreviewFailed: '這首歌的 30 秒試聽暫時無法播放，請直接開啟 Spotify 聆聽。',
       votesUnit: (n) => `${n} 票`,
@@ -94,7 +95,7 @@
       editionBadge: '1st Edition · 2026',
       heroTitleMain: 'Salsa Music Award',
       heroTitleAccent: 'Live Standings',
-      heroSubtitle: 'Each voter picks 3 favorites from 32 curated 2026 Salsa, Timba, Son, and Charanga tracks. Track the live race below ahead of the official Top 10 reveal on Jan 3, 2027.',
+      heroSubtitle: (n) => `Each voter picks 3 favorites from ${n} curated 2026 Salsa, Timba, Son, and Charanga tracks. Track the live race below ahead of the official Top 10 reveal on Jan 3, 2027.`,
       goVoteCta: 'Cast Your Vote',
       refreshBtn: 'Refresh',
       refreshingBtn: 'Refreshing…',
@@ -116,7 +117,7 @@
       podiumTitle: 'Current Top 3 Leaders',
       podiumNote: 'Ranked by live votes · ties share rank',
       leaderboardKicker: (n) => `FULL STANDINGS · ${n} NOMINEES`,
-      leaderboardTitle: 'Full 32-Track Standings',
+      leaderboardTitle: (n) => `Full ${n}-Track Standings`,
       styleAll: (n) => `All ${n}`,
       styleLatinGrammy: "✦ Latin Grammy '26",
       onlyVoted: 'With Votes Only',
@@ -138,6 +139,7 @@
       awardWinnerBadge: "★ Latin Grammy '26 Winner",
       awardNomineeBadge: "✦ Latin Grammy '26 Nominee",
       playSpotifyBtn: 'Spotify 30s',
+      playPreviewBtn: '30s Preview',
       pauseSpotifyBtn: 'Pause',
       errPreviewFailed: '30s preview failed to play here. Try opening the track on Spotify.',
       votesUnit: (n) => `${n} vote${n === 1 ? '' : 's'}`,
@@ -303,6 +305,14 @@
   const audio = new Audio();
   audio.preload = 'none';
 
+  // 若暫無精確 Spotify Track ID，改連至 Spotify 搜尋結果頁，避免產生無效網址
+  function getSpotifyUrl(track) {
+    if (track && track.spotifyId) {
+      return `https://open.spotify.com/track/${track.spotifyId}`;
+    }
+    return `https://open.spotify.com/search/${encodeURIComponent(`${(track && track.artist) || ''} ${(track && track.title) || ''}`.trim())}`;
+  }
+
   function syncAudioBar(trackOverride) {
     const track = trackOverride || state.tracks.find((item) => item.id === state.playingTrackId);
     if (!track) return;
@@ -310,7 +320,7 @@
     el.audioBarCover.alt = track.title;
     el.audioBarTitle.textContent = track.title;
     el.audioBarArtist.textContent = track.artist;
-    el.audioBarSpotifyLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
+    el.audioBarSpotifyLink.href = getSpotifyUrl(track);
     el.audioBarToggle.textContent = state.isAudioPlaying ? '❚❚' : '▶';
     const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
     el.audioBarSeek.max = String(dur);
@@ -547,7 +557,7 @@
       btn.setAttribute('aria-pressed', btn.dataset.lang === state.lang ? 'true' : 'false');
     });
 
-    const trackCount = state.tracks.length || 32;
+    const trackCount = state.tracks.length || 50;
     document.querySelectorAll('[data-i18n]').forEach((node) => {
       node.textContent = t(node.dataset.i18n, trackCount);
     });
@@ -701,12 +711,13 @@
       const playBtn = document.createElement('button');
       playBtn.type = 'button';
       playBtn.className = `media-btn media-btn-spotify${isPlaying ? ' is-active' : ''}`;
-      playBtn.textContent = isPlaying ? `❚❚ ${t('pauseSpotifyBtn')}` : `▶ ${t('playSpotifyBtn')}`;
+      const previewLabel = track.spotifyId ? t('playSpotifyBtn') : t('playPreviewBtn');
+      playBtn.textContent = isPlaying ? `❚❚ ${t('pauseSpotifyBtn')}` : `▶ ${previewLabel}`;
       playBtn.addEventListener('click', () => playSpotifyPreview(track));
 
       const extLink = document.createElement('a');
       extLink.className = 'spotify-ext-link';
-      extLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
+      extLink.href = getSpotifyUrl(track);
       extLink.target = '_blank';
       extLink.rel = 'noopener noreferrer';
       extLink.setAttribute('aria-label', `Open ${track.title} on Spotify`);
@@ -766,7 +777,8 @@
       const coverBtn = document.createElement('button');
       coverBtn.type = 'button';
       coverBtn.className = 'lb-cover-btn';
-      coverBtn.setAttribute('aria-label', `${isPlaying ? t('pauseSpotifyBtn') : t('playSpotifyBtn')} — ${track.title}`);
+      const previewLabel = track.spotifyId ? t('playSpotifyBtn') : t('playPreviewBtn');
+      coverBtn.setAttribute('aria-label', `${isPlaying ? t('pauseSpotifyBtn') : previewLabel} — ${track.title}`);
       coverBtn.addEventListener('click', () => playSpotifyPreview(track));
 
       const coverImg = document.createElement('img');
@@ -845,7 +857,7 @@
       // Spotify 外部連結
       const extLink = document.createElement('a');
       extLink.className = 'spotify-ext-link';
-      extLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
+      extLink.href = getSpotifyUrl(track);
       extLink.target = '_blank';
       extLink.rel = 'noopener noreferrer';
       extLink.setAttribute('aria-label', `Open ${track.title} on Spotify`);

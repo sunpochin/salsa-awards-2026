@@ -146,13 +146,13 @@ test('POST /api/ballot records vote, sets HttpOnly cookie, blocks duplicate, and
   assert.equal(getData.ballot.country, 'TW');
 });
 
-test('VALID_TRACK_IDS stays in sync with public/tracks.json (32 tracks with verified media fields)', () => {
+test('VALID_TRACK_IDS stays in sync with public/tracks.json (50 tracks with verified media fields)', () => {
   const data = JSON.parse(readFileSync(new URL('../public/tracks.json', import.meta.url), 'utf8'));
   const tracks = data.tracks;
-  assert.equal(tracks.length, 32);
+  assert.equal(tracks.length, 50);
   assert.equal(VALID_TRACK_IDS.size, tracks.length);
 
-  // 確保編號 01~32 唯一連號且每首曲目皆具備前後端一致的 ID 與試聽資訊
+  // 確保編號 01~50 唯一連號且每首曲目皆具備前後端一致的 ID 與試聽資訊
   const catalogNos = new Set();
   for (let i = 0; i < tracks.length; i += 1) {
     const t = tracks[i];
@@ -160,7 +160,9 @@ test('VALID_TRACK_IDS stays in sync with public/tracks.json (32 tracks with veri
     assert.equal(t.catalogNo, String(i + 1).padStart(2, '0'));
     assert.ok(!catalogNos.has(t.catalogNo));
     catalogNos.add(t.catalogNo);
-    assert.ok(t.spotifyId, `Missing spotifyId on ${t.id}`);
+    if (t.spotifyId !== null) {
+      assert.match(String(t.spotifyId), /^[A-Za-z0-9]{22}$/, `Invalid spotifyId on ${t.id}`);
+    }
     assert.ok(t.cover, `Missing cover on ${t.id}`);
     assert.ok(t.previewUrl, `Missing previewUrl on ${t.id}`);
     assert.ok(t.youtubeId, `Missing youtubeId on ${t.id}`);
@@ -190,6 +192,25 @@ test('POST /api/ballot accepts newly added 2026 new-releases blog tracks', async
   const db = createMockD1();
   const payload = {
     choices: ['nada-que-me-pagan', 'pasion-mundial', 'besame-bonito-salsa-version'],
+    country: 'TW',
+    lang: 'zh'
+  };
+  const req = makeCfRequest('https://salsa-awards-2026.pages.dev/api/ballot', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }, 'TW');
+  const res = await onRequestPost({ request: req, env: { DB: db } });
+  assert.equal(res.status, 201);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.deepEqual(data.ballot.choices, payload.choices);
+});
+
+test('POST /api/ballot accepts newly added 2026 H2 & regional expansion tracks', async () => {
+  const db = createMockD1();
+  const payload = {
+    choices: ['la-lucha', 'cepillo-y-pasta', 'oiga-mire-vea-guayacan'],
     country: 'TW',
     lang: 'zh'
   };

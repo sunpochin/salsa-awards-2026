@@ -32,13 +32,15 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
   - 初始 HTML 維持零 `<iframe>`，兼顧首屏速度與最佳試聽手感。
 - **CORS 安全的 IG 限動 9:16 分享圖卡**：投後使用 Canvas 1080×1920 繪製專屬 Top 3 分享卡；若外部專輯封面拒絶跨域讀取造成 tainted canvas，自動改用向量黑膠碟徽章重繪，確保 PNG 下載永遠不會失敗。
 
-### 2.3 三源平衡收錄（32 首）與動態曲數架構
-- 不受限於固定 20 首上限，結合三大來源建構更貼近不同舞圈與國際視角的 **32 首**入圍名單，並保留既有全部 ID 確保已寫入 D1 的選票回執相容：
+### 2.3 多源平衡收錄（50 首）與動態曲數架構
+- 從原本 32 首擴編為 **50 首**（保留既有全部 32 個 ID 確保 D1 選票回執相容，並補入 **18 首**經 iTunes / YouTube / 樂評庫四重驗證的 2026 代表作，特別補齊 7–12 月下半年、古巴 Timba、哥倫比亞 Cali 與秘魯場景）：
   1. **現場播歌年度歌單**（20 首基線）
-  2. **第 27 屆 Latin Grammy（2026）Salsa / Tropical 入圍與得獎代表作**（補入 4 首缺席大作：Luis Enrique《Nombre y Apellido》、Grupo Niche《Realidad-Es》、Charlie Cruz《Invicto》、Yeisy Rojas《Latino》）
-  3. **2026 新曲樂評庫代表作**（補入 8 首，大幅拉升 Timba / Son 與獨立 Salsa 比例：La-33、Cuba Libre Son Band、Eduardo Moreno & Okocán、Sergio George、Dj Moreno salsa、Mariana y La Makynaria、Leslie Cartaya、Mandinga）
+  2. **第 27 屆 Latin Grammy（2026）Salsa / Tropical 入圍與得獎代表作**（4 首）
+  3. **2026 新曲樂評庫代表作**（8 首）
+  4. **2026 下半年與多源探索補完（+18 首）**：補齊 La Excelencia、Don Perignon、Víctor Manuelle & El Canario、Maykel Blanco、Alain Pérez、Aymée Nuviola、Eduardo Moreno、Guayacán Orquesta 40 週年、La Llave、Daniela Darcourt 等。
+- **不依賴會過期的試聽直鏈，並提供 Spotify 搜尋降級連結**：部分 2026 年底新曲因無公開 Spotify Web API 憑證而未取得精確 Track ID 時，`spotifyId` 設為 `null`；30 秒試聽改採不會過期的 iTunes AAC 音訊（`previewUrl`）與 600×600 專輯封面，前端卡片右上角連結則自動降級為 Spotify 藝人＋歌名搜尋頁（按鈕顯示 `30s 試聽` / `30s Preview`）。
 - 8 首與本屆 Latin Grammy 入圍或得獎相關之曲目在卡片內以低調暖銅金小標籤（`.award-badge`）與跨曲風篩選膠囊（`✦ Latin Grammy '26`）呈現，並納入搜尋索引（支援搜尋 `grammy` / `葛萊美`）。
-- 前端 `public/app.js` 依 `state.tracks.length` 動態渲染總首數文案，日後在 `tracks.json` 增減曲目僅需同步後端 `VALID_TRACK_IDS`。
+- 前端 `public/app.js` 與 `public/results.js` 依 `state.tracks.length` 動態渲染總首數文案，日後在 `tracks.json` 增減曲目僅需同步後端 `VALID_TRACK_IDS` 與 `OFFICIAL_TRACK_REFS`。
 
 ### 2.4 謙遜文案規範
 - 全站自我介紹、標題與說明統一使用「現場播歌」與「年度舞池歌單」，不自稱「DJ」；`public/tracks.json` 中外部藝人的官方藝名則忠實保留。
@@ -75,7 +77,8 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 | **在戰況 API 回傳原始 `ballots` 逐列明細給前端統計** | 即使去掉 IP 仍可能暴露 `voter_token` 或時間序關聯，改由 Pages Function 在伺服器端先完成 SQL `GROUP BY` 聚合後僅回傳統計數字。 |
 | **在戰況頁引入 Chart.js / ECharts 等前端圖表庫** | 增加首屏體積且難以與黑膠唱片編輯風完全融合；以純 CSS 比例條與 DOM API 即可達成高幀率、零依賴且 XSS 安全的視覺呈現。 |
 | **在 32 張卡片上直接嵌入 32 個 Spotify `<iframe>`** | 會造成行動裝置首屏大量下載第三方播放器資源並拖慢互動體驗。 |
-| **抽換既有 20 首中的重複藝人以維持 20 首上限** | D1 資料庫已有正式投票紀錄，移除既有 track ID 會破壞已投回執顯示與統計一致性；改採擴增為 32 首並動態計算前端首數，同時保留舞池常播曲目、新曲樂評精選與獎項代表作。 |
+| **抽換既有 20 首中的重複藝人以維持 20 首上限** | D1 資料庫已有正式投票紀錄，移除既有 track ID 會破壞已投回執顯示與統計一致性；改採保留原有 ID 擴編為 50 首並動態計算前端首數。 |
+| **一口氣擴編至 100 首入圍曲目** | 單輪「選 3 首」賽制下，100 首會造成嚴重選擇疲勞（投票者滑不到一半即流失）、票數過度分散導致 Top 10 出現大量 1 票並列，且被迫混入過多節慶／湊數曲目；50 首為覆蓋全年度與各舞圈的最佳甜蜜點。 |
 | **維持全站常駐 `backdrop-filter: blur()` 與每次全量 `innerHTML` 重繪** | 在 Firefox WebRender 上會於每幀捲動與點擊時造成大範圍離屏模糊重算與整批卡片重新排版；移除高不透明度條列的毛玻璃並改為 DOM 快取原地更新，在幾乎不影響視覺的前提下消除了捲動與互動卡頓。 |
 | **直接將遺珠提名寫入既有 32 首正式 `ballots` 票池** | 若未經策展確認發行年份就開放灌入正式選票，可能混入 2025 舊歌或非 Salsa 曲目並破壞現有 `VALID_TRACK_IDS` 統計一致性；改為獨立 `nominations` 池累積舞友 `+1` 附議，由策展人定期審核後再決定是否擴編入圍名單。 |
 | **在 `GET /api/nominations?resolve=` 直接 fetch 任意使用者貼上的 URL 抓 `<title>`** | 會讓 Cloudflare Pages Function 暴露於 SSRF 風險與不穩定的網站反爬蟲阻擋；改為僅對白名單 Spotify / YouTube ID 重組官方 oEmbed 請求，其餘音樂連結保留安全超連結並由舞者手動填寫歌名。 |
