@@ -8,6 +8,7 @@ window.SALSA_AWARDS_CONFIG = {
   // 'cloudflare-api' | 'demo'
   backendMode: 'cloudflare-api',
   apiUrl: '/api/ballot',
+  statsApiUrl: '/api/stats',
 
   // 本機草稿與語系偏好鍵名（已送出回執在正式模式以伺服器 Cookie + D1 為準）
   storageKey: 'sma_2026_ballot_v1',

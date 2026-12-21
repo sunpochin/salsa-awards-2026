@@ -79,9 +79,15 @@
         <span>SALSA VINYL VOTE · 2026</span>
       </div>
 
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      <div class="masthead-actions">
+        <a href="results.html" class="masthead-results-link">
+          <span class="masthead-live-dot" aria-hidden="true"></span>
+          <span data-i18n="navResults">即時戰況</span>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
     </div>
   </header>
@@ -104,6 +110,7 @@
             <span id="submitted-banner-text"></span>
           </div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <a href="results.html" class="notice-reset-btn" data-i18n="viewResultsBtn">查看即時戰況 →</a>
             <button type="button" id="reopen-share-btn" class="notice-reset-btn" data-i18n="reopenShare">查看分享圖卡</button>
             <button type="button" id="demo-reset-btn" class="notice-reset-btn" data-i18n="demoReset" hidden>重設試投</button>
           </div>
@@ -282,6 +289,7 @@
     <div class="container footer-inner">
       <div data-i18n="footerCredit">名單彙整自 SunPoChin (Pachinko) 現場播歌年度歌單 · 音樂版權歸各發行藝人與廠牌所有</div>
       <nav class="footer-links" aria-label="Footer navigation">
+        <a href="results.html" data-i18n="footerResults">即時投票戰況</a>
         <a href="https://sunpochin.github.io/salsa/" target="_blank" rel="noopener noreferrer" data-i18n="footerSalsa">Salsa 專區</a>
         <a href="https://sunpochin.github.io/dance/playlist.html" target="_blank" rel="noopener noreferrer" data-i18n="footerPlaylists">現場播歌紀錄</a>
         <a href="https://sunpochin.github.io/dance/" target="_blank" rel="noopener noreferrer" data-i18n="footerDance">雙人舞筆記</a>
@@ -371,7 +379,8 @@
     </div>
 
     <div class="dialog-actions">
-      <button type="button" id="thanks-close-btn" class="btn-secondary" data-i18n="thanksClose">完成</button>
+      <button type="button" id="thanks-close-btn" class="btn-secondary" data-i18n="thanksClose">留在本頁</button>
+      <a href="results.html?justVoted=1" class="btn-primary" data-i18n="goResultsAfterVote">前往即時戰況 →</a>
     </div>
   </dialog>
 

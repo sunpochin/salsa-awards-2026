@@ -1,0 +1,999 @@
+/*
+ * 2026 年度 Salsa 音樂獎公開即時戰況頁 (/results) 專屬樣式表
+ * 為什麼獨立為 results.css 並複用 styles.css 的 :root token：
+ * 1. 讓投票頁與戰況頁共享同一套午夜黑膠色彩與字體系統，同時避免主投票頁下載戰況頁專用排版 CSS。
+ * 2. 戰況頁沒有底部 3 格黑膠選票槽 (crate-dock)，必須覆寫 body padding-bottom 與 .audio-bar bottom，避免底部留白過大。
+ */
+
+body.page-results {
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom));
+}
+
+body.page-results.has-drawer {
+  padding-bottom: calc(116px + env(safe-area-inset-bottom));
+}
+
+.page-results .audio-bar {
+  bottom: calc(18px + env(safe-area-inset-bottom));
+}
+
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.masthead-dot.is-live {
+  background: var(--accent-mint);
+  box-shadow: 0 0 10px var(--accent-mint);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+.notice-banner.is-error {
+  border-color: var(--accent-salsa-border);
+  background: var(--accent-salsa-soft);
+}
+
+/* ── 個人選票戰況橫幅與徽章 ── */
+.my-picks-banner {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.7rem;
+}
+
+.my-picks-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+}
+
+.my-picks-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.my-pick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: rgba(20, 17, 15, 0.6);
+  border: 1px solid var(--accent-mint-border);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  max-width: 100%;
+}
+
+.my-pick-chip-rank {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: #7ee3b3;
+  flex-shrink: 0;
+}
+
+.my-pick-chip-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.my-pick-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-mint-soft);
+  border: 1px solid var(--accent-mint-border);
+  color: #84e8b8;
+  font-size: 0.68rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ── Live Badge 與 Hero 區塊 ── */
+.results-hero {
+  padding: 2rem 0 1.4rem;
+}
+
+.results-hero-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+.pill-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.34rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-mint-soft);
+  border: 1px solid var(--accent-mint-border);
+  color: #7ee3b3;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-mint);
+  box-shadow: 0 0 8px var(--accent-mint);
+  animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+.results-title {
+  margin-bottom: 0.75rem;
+}
+
+.results-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.results-updated-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.results-schedule-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-end;
+}
+
+/* ── 四格 KPI 數據條 ── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.6rem;
+}
+
+.kpi-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.kpi-card.is-accent {
+  border-color: var(--accent-brass-border);
+  background: linear-gradient(155deg, rgba(234, 179, 73, 0.12), var(--bg-surface) 65%);
+}
+
+.kpi-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-card.is-accent .kpi-value {
+  color: var(--accent-brass);
+}
+
+.kpi-sub {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 零票數空狀態 ── */
+.empty-standings-card {
+  margin: 1.2rem 0 2rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.empty-standings-card[hidden] {
+  display: none;
+}
+
+.empty-vinyl-icon {
+  width: 112px;
+  height: 112px;
+}
+
+.vinyl-disc.is-static {
+  width: 100%;
+  height: 100%;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+.empty-vinyl-icon .vinyl-label {
+  width: 46%;
+  height: 46%;
+}
+
+.empty-vinyl-icon .vinyl-label-year {
+  font-size: 0.82rem;
+}
+
+.empty-vinyl-icon .vinyl-label-sub {
+  font-size: 0.46rem;
+}
+
+.empty-standings-title {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--text-primary);
+}
+
+.empty-standings-desc {
+  margin: 0 0 0.4rem;
+  max-width: 52ch;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+/* ── Top 3 黑膠頒獎台 ── */
+.podium-section {
+  padding: 1.4rem 0 1.2rem;
+}
+
+.podium-section[hidden] {
+  display: none;
+}
+
+.podium-note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.podium-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: end;
+}
+
+.podium-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.podium-card:hover {
+  transform: translateY(-2px);
+}
+
+/* 桌機呈現「#2 左、#1 中央升高、#3 右」經典頒獎台幾何 */
+.podium-card.is-slot-1 {
+  order: 2;
+  border-color: var(--accent-brass-border);
+  background: linear-gradient(165deg, rgba(234, 179, 73, 0.14) 0%, var(--bg-surface) 58%);
+  box-shadow: var(--shadow-glow-brass);
+  padding: 1.35rem 1.2rem;
+}
+
+.podium-card.is-slot-2 {
+  order: 1;
+  border-color: rgba(203, 192, 181, 0.34);
+}
+
+.podium-card.is-slot-3 {
+  order: 3;
+  border-color: rgba(229, 77, 53, 0.34);
+}
+
+.podium-card.is-my-pick {
+  box-shadow: 0 0 0 1px var(--accent-mint-border), var(--shadow-card);
+}
+
+.podium-card.is-slot-1.is-my-pick {
+  box-shadow: 0 0 0 1px var(--accent-mint-border), var(--shadow-glow-brass);
+}
+
+.podium-card.is-playing {
+  border-color: var(--brand-spotify);
+}
+
+.podium-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.podium-rank-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.podium-rank-pill.rank-1 {
+  background: var(--accent-brass);
+  color: var(--accent-brass-ink);
+}
+
+.podium-rank-pill.rank-2 {
+  background: rgba(226, 232, 240, 0.16);
+  border: 1px solid rgba(226, 232, 240, 0.36);
+  color: #edf2f7;
+}
+
+.podium-rank-pill.rank-3 {
+  background: var(--accent-salsa-soft);
+  border: 1px solid var(--accent-salsa-border);
+  color: #ffb1a3;
+}
+
+.podium-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 184px;
+  margin: 0 auto;
+}
+
+.podium-card.is-slot-1 .podium-cover-wrap {
+  max-width: 204px;
+}
+
+.podium-cover-wrap .cover-peek-disc {
+  right: -12px;
+  width: 78%;
+  height: 78%;
+}
+
+.podium-card:hover .podium-cover-wrap .cover-peek-disc,
+.podium-card.is-playing .podium-cover-wrap .cover-peek-disc {
+  transform: translate(12px, -50%) rotate(22deg);
+}
+
+.podium-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+}
+
+.podium-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.podium-artist {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.podium-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.podium-stats-box {
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.podium-votes-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.podium-votes-num {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.podium-card.is-slot-1 .podium-votes-num {
+  color: var(--accent-brass);
+}
+
+.podium-share-pct {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.podium-bar-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(246, 240, 230, 0.08);
+  overflow: hidden;
+}
+
+.podium-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent-salsa), var(--accent-brass));
+  transition: width 0.35s ease;
+}
+
+.podium-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.podium-actions .media-btn-spotify {
+  flex: 1;
+}
+
+/* ── 完整 32 首排行榜 ── */
+.leaderboard-section {
+  padding: 1.5rem 0 1.4rem;
+}
+
+.results-controls {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 44px 52px minmax(0, 1.5fr) minmax(130px, 1fr) 92px 38px;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.72rem 0.9rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.lb-row:hover {
+  border-color: var(--border-default);
+  background: var(--bg-surface-elevated);
+}
+
+.lb-row.is-top10 {
+  border-color: rgba(234, 179, 73, 0.24);
+}
+
+.lb-row.is-my-pick {
+  border-color: var(--accent-mint-border);
+  background: linear-gradient(90deg, rgba(67, 181, 129, 0.10) 0%, var(--bg-surface) 42%);
+}
+
+.lb-row.is-playing {
+  border-color: var(--brand-spotify);
+  background: rgba(30, 215, 96, 0.08);
+}
+
+.lb-rank {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-rank.rank-1 { color: var(--accent-brass); font-size: 1.08rem; }
+.lb-rank.rank-2 { color: #e2e8f0; font-size: 1.02rem; }
+.lb-rank.rank-3 { color: #ff9f8e; font-size: 1.02rem; }
+.lb-rank.is-top10 { color: var(--text-primary); }
+
+.lb-cover-btn {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-canvas-deep);
+  flex-shrink: 0;
+}
+
+.lb-cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.lb-cover-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 11, 9, 0.52);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.88rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.lb-cover-btn:hover .lb-cover-overlay,
+.lb-cover-btn:focus-visible .lb-cover-overlay,
+.lb-row.is-playing .lb-cover-overlay {
+  opacity: 1;
+}
+
+.lb-row.is-playing .lb-cover-overlay {
+  background: rgba(30, 215, 96, 0.82);
+  color: var(--accent-brass-ink);
+}
+
+.lb-track-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.lb-title-line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.lb-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb-sub-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.lb-artist {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.lb-bar-wrap {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(246, 240, 230, 0.08);
+  overflow: hidden;
+}
+
+.lb-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent-salsa), var(--accent-brass));
+  transition: width 0.3s ease;
+}
+
+.lb-row:not(.is-top10) .lb-bar-fill {
+  background: rgba(203, 192, 181, 0.45);
+}
+
+.lb-votes-col {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-votes-count {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.lb-votes-pct {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.lb-cutoff-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0.45rem 0;
+  color: var(--accent-brass);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lb-cutoff-divider::before,
+.lb-cutoff-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--accent-brass-border);
+}
+
+/* 載入骨架 */
+.lb-skeleton {
+  height: 70px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-surface-elevated) 50%, var(--bg-surface) 75%);
+  background-size: 200% 100%;
+  animation: skeletonSweep 1.3s ease-in-out infinite;
+}
+
+@keyframes skeletonSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Bento 舞圈洞察區 ── */
+.insights-section {
+  padding: 1.4rem 0 2rem;
+}
+
+.insights-section[hidden] {
+  display: none;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.insight-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.2rem;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.insight-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.insight-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.insight-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.insight-badge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-brass);
+  background: var(--accent-brass-soft);
+  border: 1px solid var(--accent-brass-border);
+  border-radius: var(--radius-pill);
+  padding: 0.2rem 0.62rem;
+}
+
+/* 地區長條清單 */
+.region-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+}
+
+.region-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.region-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.region-bar-name {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.region-bar-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.region-bar-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(246, 240, 230, 0.08);
+  overflow: hidden;
+}
+
+.region-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent-brass), var(--accent-salsa));
+}
+
+/* 曲風分佈條與圖例 */
+.style-stack-bar {
+  display: flex;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: rgba(246, 240, 230, 0.08);
+  gap: 2px;
+}
+
+.style-stack-seg {
+  height: 100%;
+  min-width: 4px;
+}
+
+.style-stack-seg[data-style="dura"] { background: var(--tag-dura-fg); }
+.style-stack-seg[data-style="romantica"] { background: var(--tag-romantica-fg); }
+.style-stack-seg[data-style="timba"] { background: var(--tag-timba-fg); }
+.style-stack-seg[data-style="charanga"] { background: var(--tag-charanga-fg); }
+.style-stack-seg[data-style="modern"] { background: var(--tag-modern-fg); }
+
+.style-legend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.style-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.style-legend-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.style-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.style-swatch[data-style="dura"] { background: var(--tag-dura-fg); }
+.style-swatch[data-style="romantica"] { background: var(--tag-romantica-fg); }
+.style-swatch[data-style="timba"] { background: var(--tag-timba-fg); }
+.style-swatch[data-style="charanga"] { background: var(--tag-charanga-fg); }
+.style-swatch[data-style="modern"] { background: var(--tag-modern-fg); }
+
+.style-legend-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 每日投票柱狀圖 */
+.daily-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 156px;
+  padding: 0.65rem 0.25rem 0.1rem;
+  overflow-x: auto;
+}
+
+.daily-col {
+  flex: 0 1 64px;
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.daily-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-bar-stage {
+  width: 100%;
+  max-width: 34px;
+  height: 92px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(246, 240, 230, 0.05);
+  border-radius: 8px 8px 4px 4px;
+  overflow: hidden;
+}
+
+.daily-bar-fill {
+  width: 100%;
+  min-height: 6px;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--accent-brass) 0%, var(--accent-salsa) 100%);
+}
+
+.daily-date {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ── 響應式斷點 ── */
+@media (max-width: 960px) {
+  .results-hero-top {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .results-schedule-box {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .podium-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 手機與窄螢幕恢復 #1 -> #2 -> #3 自然閱讀順序 */
+  .podium-card.is-slot-1 { order: 1; }
+  .podium-card.is-slot-2 { order: 2; }
+  .podium-card.is-slot-3 { order: 3; }
+
+  .insights-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .results-hero {
+    padding: 1.45rem 0 1.1rem;
+  }
+
+  .kpi-card {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .lb-row {
+    grid-template-columns: 32px 46px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "rank cover meta votes"
+      "rank cover bar bar";
+    gap: 0.35rem 0.65rem;
+    padding: 0.72rem 0.75rem;
+  }
+
+  .lb-rank { grid-area: rank; }
+  .lb-cover-btn { grid-area: cover; width: 46px; height: 46px; }
+  .lb-track-meta { grid-area: meta; }
+  .lb-votes-col { grid-area: votes; }
+  .lb-bar-wrap { grid-area: bar; }
+  .lb-row .spotify-ext-link { display: none; }
+
+  .page-results .audio-bar {
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  body.page-results.has-drawer {
+    padding-bottom: calc(104px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .masthead-dot.is-live,
+  .live-dot,
+  .lb-skeleton {
+    animation: none;
+  }
+}
