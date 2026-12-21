@@ -160,8 +160,8 @@
           <div class="roadmap-step">
             <span class="step-num">01</span>
             <div>
-              <h2 class="step-title" data-i18n="step1Title">頁內即時試聽</h2>
-              <p class="step-desc" data-i18n="step1Desc">點擊封面播放鈕開啟下方試聽抽屜，切換歌曲不中斷勾選。</p>
+              <h2 class="step-title" data-i18n="step1Title">一鍵直接試聽</h2>
+              <p class="step-desc" data-i18n="step1Desc">每首歌皆提供 Spotify 30 秒秒播與 YouTube 頁內播放，切換歌曲不中斷勾選。</p>
             </div>
           </div>
           <div class="roadmap-step">
@@ -288,21 +288,45 @@
     </div>
   </footer>
 
-  <!-- 滑出式 Spotify 試聽抽屜（初始空白，點擊播放才動態建立 iframe） -->
-  <aside id="player-drawer" class="player-drawer" aria-label="Track preview player" hidden>
-    <div class="drawer-header">
-      <div class="drawer-track-meta">
-        <div id="drawer-title" class="drawer-title"></div>
-        <div id="drawer-artist" class="drawer-artist"></div>
-      </div>
-      <div class="drawer-links">
-        <a id="drawer-spotify-link" class="drawer-ext-btn" href="#" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
-        <a id="drawer-youtube-link" class="drawer-ext-btn hide-mobile" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-        <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Close player">×</button>
+  <!-- 輕量浮動 HTML5 音訊列（Spotify 30 秒一鍵直播，非阻塞且零 iframe） -->
+  <aside id="audio-bar" class="audio-bar" aria-label="Spotify 30-second preview player" hidden>
+    <img id="audio-bar-cover" class="audio-bar-cover" src="" alt="">
+    <div class="audio-bar-meta">
+      <div id="audio-bar-title" class="audio-bar-title"></div>
+      <div id="audio-bar-artist" class="audio-bar-artist"></div>
+      <div class="audio-bar-progress-row">
+        <span id="audio-bar-current" class="audio-bar-time">0:00</span>
+        <input id="audio-bar-seek" class="audio-bar-seek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Preview progress">
+        <span id="audio-bar-duration" class="audio-bar-time">0:30</span>
       </div>
     </div>
-    <div id="drawer-embed-slot" class="drawer-embed-slot"></div>
+    <div class="audio-bar-actions">
+      <button type="button" id="audio-bar-toggle" class="audio-circle-btn is-primary" aria-label="Pause or play preview">❚❚</button>
+      <button type="button" id="audio-bar-yt-btn" class="drawer-ext-btn hide-mobile" data-i18n="switchToYoutube">▶ YouTube</button>
+      <a id="audio-bar-spotify-link" class="drawer-ext-btn hide-mobile" href="#" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+      <button type="button" id="audio-bar-close" class="drawer-close-btn" aria-label="Stop and close player">×</button>
+    </div>
   </aside>
+
+  <!-- YouTube 頁內自動播放視窗（初始零 iframe，關閉即卸載停播） -->
+  <dialog id="youtube-dialog" class="awards-dialog youtube-dialog" aria-labelledby="yt-dialog-title">
+    <div class="yt-dialog-header">
+      <div class="yt-dialog-meta">
+        <div class="dialog-kicker">YOUTUBE · FULL TRACK</div>
+        <h2 id="yt-dialog-title" class="yt-dialog-title"></h2>
+        <div id="yt-dialog-artist" class="yt-dialog-artist"></div>
+      </div>
+      <button type="button" id="yt-dialog-close-x" class="drawer-close-btn" aria-label="Close YouTube player">×</button>
+    </div>
+    <div id="yt-embed-slot" class="yt-embed-slot"></div>
+    <div class="yt-dialog-footer">
+      <button type="button" id="yt-dialog-pick-btn" class="pick-btn yt-pick-btn"></button>
+      <div class="yt-dialog-links">
+        <a id="yt-dialog-ext-link" class="btn-secondary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openOnYoutube">在 YouTube 開啟 ↗</a>
+        <button type="button" id="yt-dialog-close-btn" class="btn-secondary" data-i18n="closeBtn">關閉</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- 底部常駐「3 格黑膠選票槽」Crate Dock -->
   <div class="crate-dock" role="region" aria-label="Selected tracks crate">

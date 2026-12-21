@@ -20,7 +20,12 @@ Admin   ──./scripts/tally.sh─▶ wrangler d1 execute --remote (唯讀統�
 
 ### 2.2 Vinyl Club Editorial 獨立 UI/UX 與效能策略
 - **視覺區隔**：不同於參考站點 BBMA 的森林綠與雙欄文字清單，本專案採用「午夜黑膠炭灰 `#14110f`＋陶紅 `#e54d35`＋暖銅金 `#eab349`」視覺，並以底部 **3 格黑膠選票槽（Crate Dock）**、探出式黑膠碟片與曲風篩選膠囊強化 Salsa 選碟體驗。
-- **零初始 `<iframe>`（Zero Initial Iframes）**：初始 HTML 不嵌入任何播放器，點擊封面試聽按鈕才在滑出式抽屜 `#player-drawer` 動態建立 Spotify Embed `<iframe>`，關閉時清空容器以立即停播並釋放資源。
+- **雙軌一鍵直播試聽（取代原本需點兩次的 Spotify Embed）**：
+  - Spotify Embed iframe 會刻意忽略 `autoplay` 參數，導致使用者點完卡片播放後還要在懸浮視窗內再點一次播放。
+  - 改在每張卡片直接提供兩顆按鈕：
+    1. **`Spotify 30s`**：使用從 Spotify 預覽資訊驗證取得的 20 筆 `https://p.scdn.co/mp3-preview/...` 直鏈，在點擊事件當下同步呼叫原生 HTML5 `audio.play()`，達成真正「按一下立刻出聲」並顯示即時進度細條與浮動控制列（零 iframe）。
+    2. **`YouTube`**：點擊後暫停 `<audio>` 並開啟 `<dialog>` 動態掛載 `https://www.youtube-nocookie.com/embed/<youtubeId>?autoplay=1&playsinline=1&rel=0`，按一下即可於頁內自動播放完整官方音軌／MV；關閉立即移除 `<iframe>` 停播。
+  - 初始 HTML 維持零 `<iframe>`，兼顧首屏速度與最佳試聽手感。
 - **CORS 安全的 IG 限動 9:16 分享圖卡**：投後使用 Canvas 1080×1920 繪製專屬 Top 3 分享卡；若外部專輯封面拒絶跨域讀取造成 tainted canvas，自動改用向量黑膠碟徽章重繪，確保 PNG 下載永遠不會失敗。
 
 ### 2.3 謙遜文案規範

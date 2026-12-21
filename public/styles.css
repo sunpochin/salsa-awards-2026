@@ -46,6 +46,14 @@
   --accent-mint-soft: rgba(67, 181, 129, 0.14);
   --accent-mint-border: rgba(67, 181, 129, 0.42);
 
+  /* 播放平台識別色 */
+  --brand-spotify: #1ed760;
+  --brand-spotify-soft: rgba(30, 215, 96, 0.14);
+  --brand-spotify-border: rgba(30, 215, 96, 0.42);
+  --brand-youtube: #ff4e45;
+  --brand-youtube-soft: rgba(255, 78, 69, 0.14);
+  --brand-youtube-border: rgba(255, 78, 69, 0.42);
+
   /* 曲風標籤色彩 */
   --tag-dura-bg: rgba(229, 77, 53, 0.18);
   --tag-dura-fg: #ff9f8e;
@@ -108,7 +116,7 @@ body {
 }
 
 body.has-drawer {
-  padding-bottom: calc(var(--dock-safe-bottom) + 122px + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--dock-safe-bottom) + 92px + env(safe-area-inset-bottom));
 }
 
 img {
@@ -1051,8 +1059,85 @@ h1, h2, h3, h4 {
   margin-top: 0.1rem;
 }
 
+/* 專輯封面上即時試聽進度細條 */
+.cover-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(14, 11, 9, 0.55);
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.track-card.is-playing .cover-progress-track {
+  opacity: 1;
+}
+
+.cover-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--brand-spotify);
+  transition: width 0.12s linear;
+}
+
+/* 每張卡片直接提供 Spotify 30s 與 YouTube 雙播放鈕 */
+.track-media-row {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.media-btn {
+  min-height: 40px;
+  padding: 0 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.media-btn svg {
+  flex-shrink: 0;
+}
+
+.media-btn-spotify:hover {
+  border-color: var(--brand-spotify-border);
+  background: var(--brand-spotify-soft);
+  color: var(--brand-spotify);
+}
+
+.media-btn-spotify.is-active {
+  border-color: var(--brand-spotify);
+  background: var(--brand-spotify-soft);
+  color: var(--brand-spotify);
+}
+
+.media-btn-youtube:hover {
+  border-color: var(--brand-youtube-border);
+  background: var(--brand-youtube-soft);
+  color: var(--brand-youtube);
+}
+
+.media-btn-youtube.is-active {
+  border-color: var(--brand-youtube);
+  background: var(--brand-youtube-soft);
+  color: var(--brand-youtube);
+}
+
 .track-card-actions {
-  margin-top: 0.85rem;
+  margin-top: 0.55rem;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1321,43 +1406,47 @@ h1, h2, h3, h4 {
 }
 
 /* ──────────────────────────────────────────────
-   滑出式 Spotify 試聽抽屜（非阻塞，初始零 iframe）
+   輕量浮動 HTML5 音訊列（Spotify 30 秒直播）
    ────────────────────────────────────────────── */
-.player-drawer {
+.audio-bar {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(96px + env(safe-area-inset-bottom));
-  width: min(calc(100% - 1.5rem), 760px);
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  width: min(calc(100% - 1.5rem), 780px);
   z-index: 48;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   background: var(--bg-drawer);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--brand-spotify-border);
   border-radius: var(--radius-lg);
-  padding: 0.7rem 0.85rem 0.8rem;
+  padding: 0.55rem 0.75rem;
   box-shadow: var(--shadow-elevated);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
-.player-drawer[hidden] {
+.audio-bar[hidden] {
   display: none;
 }
 
-.drawer-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.55rem;
+.audio-bar-cover {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-canvas-deep);
 }
 
-.drawer-track-meta {
-  min-width: 0;
+.audio-bar-meta {
   flex: 1;
+  min-width: 0;
 }
 
-.drawer-title {
-  font-size: 0.88rem;
+.audio-bar-title {
+  font-size: 0.86rem;
   font-weight: 800;
   color: var(--text-primary);
   white-space: nowrap;
@@ -1365,26 +1454,135 @@ h1, h2, h3, h4 {
   text-overflow: ellipsis;
 }
 
-.drawer-artist {
-  font-size: 0.74rem;
+.audio-bar-artist {
+  font-size: 0.72rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.drawer-links {
+.audio-bar-progress-row {
   display: flex;
   align-items: center;
   gap: 0.45rem;
+  margin-top: 0.2rem;
+}
+
+.audio-bar-time {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--text-muted);
   flex-shrink: 0;
+  width: 28px;
+}
+
+.audio-bar-seek {
+  flex: 1;
+  min-width: 60px;
+  height: 4px;
+  accent-color: var(--brand-spotify);
+  cursor: pointer;
+}
+
+.audio-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.audio-circle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--brand-spotify);
+  color: var(--accent-brass-ink);
+  font-size: 0.9rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.audio-circle-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* YouTube 頁內自動播放視窗 */
+.youtube-dialog {
+  width: min(calc(100% - 1.5rem), 780px);
+  padding: 1.1rem;
+}
+
+.yt-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.yt-dialog-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.yt-dialog-title {
+  margin-top: 0.2rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.yt-dialog-artist {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.yt-embed-slot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-canvas-deep);
+  border: 1px solid var(--border-subtle);
+}
+
+.yt-embed-slot iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.yt-dialog-footer {
+  margin-top: 0.95rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.yt-pick-btn {
+  flex: 0 1 200px;
+  padding: 0 1.1rem;
+}
+
+.yt-dialog-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .drawer-ext-btn {
   display: inline-flex;
   align-items: center;
   padding: 0.32rem 0.68rem;
-  min-height: 34px;
+  min-height: 36px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-default);
   background: var(--bg-canvas);
@@ -1401,8 +1599,8 @@ h1, h2, h3, h4 {
 }
 
 .drawer-close-btn {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   border: 1px solid var(--border-default);
   background: var(--bg-canvas);
@@ -1412,21 +1610,7 @@ h1, h2, h3, h4 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.drawer-embed-slot {
-  width: 100%;
-  min-height: 80px;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--bg-canvas-deep);
-}
-
-.drawer-embed-slot iframe {
-  display: block;
-  width: 100%;
-  height: 80px;
-  border: 0;
+  flex-shrink: 0;
 }
 
 /* ──────────────────────────────────────────────
@@ -1771,12 +1955,13 @@ h1, h2, h3, h4 {
   /* 手機上保留橫向緊湊版唱片卡片，提升一屏可瀏覽曲數 */
   .track-card {
     display: grid;
-    grid-template-columns: 108px minmax(0, 1fr);
+    grid-template-columns: 104px minmax(0, 1fr);
     grid-template-areas:
       "meta meta"
       "cover info"
+      "media media"
       "actions actions";
-    gap: 0.55rem 0.85rem;
+    gap: 0.5rem 0.8rem;
     padding: 0.85rem;
   }
 
@@ -1795,51 +1980,39 @@ h1, h2, h3, h4 {
     justify-content: center;
   }
 
+  .track-media-row {
+    grid-area: media;
+    margin-top: 0.2rem;
+  }
+
   .track-card-actions {
     grid-area: actions;
-    margin-top: 0.25rem;
+    margin-top: 0;
   }
 
-  .play-overlay-btn {
-    left: 50%;
-    bottom: 50%;
-    transform: translate(-50%, 50%);
-    padding: 0 0.65rem;
-    min-height: 36px;
-    font-size: 0.72rem;
+  .audio-bar {
+    width: calc(100% - 1rem);
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    padding: 0.5rem 0.65rem;
+    gap: 0.55rem;
   }
 
-  .play-overlay-btn:hover {
-    transform: translate(-50%, 50%) scale(1.04);
-  }
-
-  .crate-dock-inner {
-    gap: 0.6rem;
-  }
-
-  .crate-slot {
+  .audio-bar-cover {
     width: 42px;
     height: 42px;
   }
 
-  .crate-status {
-    display: none;
-  }
-
-  .crate-submit-btn {
-    flex: 1;
-    padding: 0 1rem;
-    font-size: 0.86rem;
-  }
-
-  .player-drawer {
-    width: calc(100% - 1rem);
-    bottom: calc(82px + env(safe-area-inset-bottom));
-    padding: 0.6rem 0.7rem 0.7rem;
-  }
-
   .drawer-ext-btn.hide-mobile {
     display: none;
+  }
+
+  .yt-pick-btn {
+    flex: 1 1 100%;
+  }
+
+  .yt-dialog-links {
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .share-actions {
@@ -1851,7 +2024,7 @@ h1, h2, h3, h4 {
   }
 
   body.has-drawer {
-    padding-bottom: calc(236px + env(safe-area-inset-bottom));
+    padding-bottom: calc(182px + env(safe-area-inset-bottom));
   }
 }
 

@@ -34,8 +34,8 @@
       heroPlaylistsCta: '瀏覽年度舞池歌單 ↗',
       vinylIdle: 'READY · 20 TRACKS',
       vinylPlayingPrefix: 'NOW PLAYING · ',
-      step1Title: '頁內即時試聽',
-      step1Desc: '點擊封面播放鈕開啟下方試聽抽屜，切換歌曲不中斷勾選。',
+      step1Title: '一鍵直接試聽',
+      step1Desc: '每首歌皆提供 Spotify 30 秒秒播與 YouTube 頁內播放，切換歌曲不中斷勾選。',
       step2Title: '放入 3 格黑膠槽',
       step2Desc: '可依曲風篩選或搜尋歌名藝人，選出剛滿 3 首年度最愛。',
       step3Title: '領取 IG 限動圖卡',
@@ -53,8 +53,13 @@
       searchHint: '篩選或搜尋時會保留你已勾選的曲目',
       matchCount: (n) => `${n} 首符合篩選`,
       emptyFiltered: '找不到符合條件的曲目，試試清除搜尋關鍵字或切換曲風。',
-      playBtn: '試聽',
-      playingBtn: '播放中',
+      playSpotifyBtn: 'Spotify 30s',
+      pauseSpotifyBtn: '暫停試聽',
+      playYoutubeBtn: 'YouTube',
+      switchToYoutube: '▶ YouTube',
+      openOnYoutube: '在 YouTube 開啟 ↗',
+      closeBtn: '關閉',
+      errPreviewFailed: '這首歌的 30 秒試聽暫時無法播放，幫你準備好 YouTube 完整版。',
       pickBtn: '選入選票',
       pickedBtn: (rank) => `已選 #${rank}`,
       lockedBtn: '已滿 3 首',
@@ -114,8 +119,8 @@
       heroPlaylistsCta: 'Curated Social Playlists ↗',
       vinylIdle: 'READY · 20 TRACKS',
       vinylPlayingPrefix: 'NOW PLAYING · ',
-      step1Title: 'Preview Without Leaving',
-      step1Desc: 'Tap Play on any cover to open the mini player drawer while keeping your picks.',
+      step1Title: '1-Click Instant Preview',
+      step1Desc: 'Play Spotify 30s previews instantly or launch YouTube full tracks inside the page without losing your picks.',
       step2Title: 'Fill the 3-Slot Crate',
       step2Desc: 'Filter by style or search artist/title, then lock in your exact 3 favorites.',
       step3Title: 'Get Your Story Card',
@@ -133,8 +138,13 @@
       searchHint: 'Your selected tracks stay locked in while filtering or searching.',
       matchCount: (n) => `${n} track${n === 1 ? '' : 's'} shown`,
       emptyFiltered: 'No matching tracks. Try clearing your search or switching style pills.',
-      playBtn: 'Preview',
-      playingBtn: 'Playing',
+      playSpotifyBtn: 'Spotify 30s',
+      pauseSpotifyBtn: 'Pause',
+      playYoutubeBtn: 'YouTube',
+      switchToYoutube: '▶ YouTube',
+      openOnYoutube: 'Open on YouTube ↗',
+      closeBtn: 'Close',
+      errPreviewFailed: '30s preview failed to play here. Try the YouTube button for the full track.',
       pickBtn: 'Add to Crate',
       pickedBtn: (rank) => `Picked #${rank}`,
       lockedBtn: 'Crate Full (3)',
@@ -255,6 +265,8 @@
     searchQuery: '',
     selectedCountry: '',
     playingTrackId: null,
+    playingMode: null, // 'spotify' | 'youtube' | null
+    isAudioPlaying: false,
     submittedBallot: null,
     connectionCountry: null,
     activeOptionIdx: -1,
@@ -480,9 +492,22 @@
     }
   }
 
+  // 全站共用單一 HTML5 Audio 實例，確保任何瀏覽器都能在使用者點擊當下同步秒播
+  const audio = new Audio();
+  audio.preload = 'none';
+
+  function formatSeconds(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const whole = Math.floor(sec);
+    const m = Math.floor(whole / 60);
+    const s = whole % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
   function updateVinylStatus() {
     const playingTrack = state.tracks.find((item) => item.id === state.playingTrackId);
-    if (playingTrack) {
+    const active = playingTrack && (state.playingMode === 'youtube' || state.isAudioPlaying);
+    if (active) {
       el.heroVinyl.classList.add('is-playing');
       el.vinylStatusPill.classList.add('is-playing');
       el.vinylStatusText.textContent = `${t('vinylPlayingPrefix')}${playingTrack.title}`;
@@ -531,7 +556,9 @@
     visible.forEach((track) => {
       const rankIdx = state.selectedIds.indexOf(track.id);
       const isSelected = rankIdx !== -1;
-      const isPlaying = state.playingTrackId === track.id;
+      const isPlayingSpotify = state.playingTrackId === track.id && state.playingMode === 'spotify' && state.isAudioPlaying;
+      const isPlayingYoutube = state.playingTrackId === track.id && state.playingMode === 'youtube';
+      const isPlaying = isPlayingSpotify || isPlayingYoutube;
       const disablePick = isLockedAll || (!isSelected && isFull);
 
       const card = document.createElement('article');
@@ -560,7 +587,7 @@
       dateStyle.append(month, styleTag);
       meta.append(catNo, dateStyle);
 
-      // 封面與探出黑膠碟
+      // 封面、探出黑膠碟與即時進度細條
       const coverStage = document.createElement('div');
       coverStage.className = 'cover-stage';
 
@@ -575,19 +602,22 @@
       img.loading = 'lazy';
       img.decoding = 'async';
 
-      const playBtn = document.createElement('button');
-      playBtn.type = 'button';
-      playBtn.className = 'play-overlay-btn';
-      playBtn.setAttribute('aria-label', `${t('playBtn')} ${track.title}`);
-      playBtn.textContent = isPlaying ? `❚❚ ${t('playingBtn')}` : `▶ ${t('playBtn')}`;
-      playBtn.addEventListener('click', () => openPlayer(track));
-
       const rankBadge = document.createElement('span');
       rankBadge.className = 'picked-rank-badge';
       rankBadge.textContent = isSelected ? String(rankIdx + 1) : '';
       rankBadge.setAttribute('aria-hidden', 'true');
 
-      coverStage.append(peek, img, playBtn, rankBadge);
+      const progTrack = document.createElement('div');
+      progTrack.className = 'cover-progress-track';
+      progTrack.setAttribute('aria-hidden', 'true');
+      const progFill = document.createElement('div');
+      progFill.className = 'cover-progress-fill';
+      if (isPlayingSpotify && Number.isFinite(audio.duration) && audio.duration > 0) {
+        progFill.style.width = `${Math.min(100, (audio.currentTime / audio.duration) * 100)}%`;
+      }
+      progTrack.appendChild(progFill);
+
+      coverStage.append(peek, img, rankBadge, progTrack);
 
       // 曲名、藝人與專輯
       const info = document.createElement('div');
@@ -603,7 +633,29 @@
       albumEl.textContent = track.album;
       info.append(titleEl, artistEl, albumEl);
 
-      // 操作按鈕列
+      // 雙平台一鍵直接播放列（Spotify 30s MP3 秒播 + YouTube 頁內自動播放）
+      const mediaRow = document.createElement('div');
+      mediaRow.className = 'track-media-row';
+
+      const spBtn = document.createElement('button');
+      spBtn.type = 'button';
+      spBtn.className = 'media-btn media-btn-spotify' + (isPlayingSpotify ? ' is-active' : '');
+      spBtn.setAttribute('aria-pressed', isPlayingSpotify ? 'true' : 'false');
+      spBtn.setAttribute('aria-label', `${isPlayingSpotify ? t('pauseSpotifyBtn') : t('playSpotifyBtn')} ${track.title}`);
+      spBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg><span>${isPlayingSpotify ? `❚❚ ${t('pauseSpotifyBtn')}` : t('playSpotifyBtn')}</span>`;
+      spBtn.addEventListener('click', () => playSpotifyPreview(track));
+
+      const ytBtn = document.createElement('button');
+      ytBtn.type = 'button';
+      ytBtn.className = 'media-btn media-btn-youtube' + (isPlayingYoutube ? ' is-active' : '');
+      ytBtn.setAttribute('aria-pressed', isPlayingYoutube ? 'true' : 'false');
+      ytBtn.setAttribute('aria-label', `YouTube ${track.title}`);
+      ytBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>${t('playYoutubeBtn')}</span>`;
+      ytBtn.addEventListener('click', () => openYoutubePlayer(track));
+
+      mediaRow.append(spBtn, ytBtn);
+
+      // 選票操作按鈕列
       const actions = document.createElement('div');
       actions.className = 'track-card-actions';
 
@@ -627,10 +679,10 @@
       extLink.target = '_blank';
       extLink.rel = 'noopener noreferrer';
       extLink.setAttribute('aria-label', `Open ${track.title} on Spotify`);
-      extLink.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';
+      extLink.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
 
       actions.append(pickBtn, extLink);
-      card.append(meta, coverStage, info, actions);
+      card.append(meta, coverStage, info, mediaRow, actions);
       fragment.appendChild(card);
     });
 
@@ -714,38 +766,144 @@
     el.crateSubmitBtn.disabled = remaining > 0;
   }
 
-  // 滑出式 Spotify Embed 試聽抽屜（動態建立與銷毀 iframe）
-  function openPlayer(track) {
-    if (state.playingTrackId === track.id) {
-      closePlayer();
+  // 1-Click Spotify 30 秒直播（HTML5 Audio，同步於點擊事件內呼叫 play() 通過瀏覽器自動播放政策）
+  function playSpotifyPreview(track) {
+    if (!track.previewUrl) {
+      openYoutubePlayer(track);
+      return;
+    }
+
+    // 若 YouTube 正在播放，先關閉以防雙軌重疊
+    if (el.youtubeDialog.open) {
+      closeYoutubePlayer();
+    }
+
+    if (state.playingTrackId === track.id && state.playingMode === 'spotify') {
+      if (audio.paused) {
+        audio.play().catch(() => showToast(t('errPreviewFailed')));
+        state.isAudioPlaying = true;
+      } else {
+        audio.pause();
+        state.isAudioPlaying = false;
+      }
+      syncAudioBar();
+      updateVinylStatus();
+      renderTracks();
       return;
     }
 
     state.playingTrackId = track.id;
-    el.drawerTitle.textContent = track.title;
-    el.drawerArtist.textContent = track.artist;
-    el.drawerSpotifyLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
-    el.drawerYoutubeLink.href = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${track.artist} ${track.title} salsa`)}`;
+    state.playingMode = 'spotify';
+    state.isAudioPlaying = true;
 
-    el.drawerEmbedSlot.innerHTML = '';
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://open.spotify.com/embed/track/${track.spotifyId}?utm_source=generator&theme=0`;
-    iframe.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
-    iframe.title = `${track.title} — Spotify Preview`;
-    el.drawerEmbedSlot.appendChild(iframe);
+    audio.src = track.previewUrl;
+    audio.currentTime = 0;
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        state.isAudioPlaying = false;
+        showToast(t('errPreviewFailed'));
+        syncAudioBar();
+        updateVinylStatus();
+        renderTracks();
+      });
+    }
 
-    el.playerDrawer.hidden = false;
+    syncAudioBar(track);
+    el.audioBar.hidden = false;
     document.body.classList.add('has-drawer');
     updateVinylStatus();
     renderTracks();
   }
 
-  function closePlayer() {
-    state.playingTrackId = null;
-    el.playerDrawer.hidden = true;
+  function syncAudioBar(trackOverride) {
+    const track = trackOverride || state.tracks.find((item) => item.id === state.playingTrackId);
+    if (!track || state.playingMode !== 'spotify') return;
+    el.audioBarCover.src = track.cover;
+    el.audioBarCover.alt = track.title;
+    el.audioBarTitle.textContent = track.title;
+    el.audioBarArtist.textContent = track.artist;
+    el.audioBarSpotifyLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
+    el.audioBarToggle.textContent = state.isAudioPlaying ? '❚❚' : '▶';
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
+    el.audioBarSeek.max = String(dur);
+    el.audioBarSeek.value = String(audio.currentTime || 0);
+    el.audioBarCurrent.textContent = formatSeconds(audio.currentTime || 0);
+    el.audioBarDuration.textContent = formatSeconds(dur);
+  }
+
+  function stopAndCloseAudioBar() {
+    audio.pause();
+    audio.removeAttribute('src');
+    state.isAudioPlaying = false;
+    if (state.playingMode === 'spotify') {
+      state.playingTrackId = null;
+      state.playingMode = null;
+    }
+    el.audioBar.hidden = true;
     document.body.classList.remove('has-drawer');
-    // 直接清空容器移除 iframe，避免音訊在背景繼續播放
-    el.drawerEmbedSlot.innerHTML = '';
+    updateVinylStatus();
+    renderTracks();
+  }
+
+  // 1-Click YouTube 頁內自動播放視窗（初始零 iframe，關閉即卸載停播）
+  function openYoutubePlayer(track) {
+    // 若 HTML5 Audio 正在播放，立即停播以免聲音重疊
+    if (state.playingMode === 'spotify' || !audio.paused) {
+      stopAndCloseAudioBar();
+    }
+
+    state.playingTrackId = track.id;
+    state.playingMode = 'youtube';
+    el.ytDialogTitle.textContent = track.title;
+    el.ytDialogArtist.textContent = track.artist;
+    el.ytDialogExtLink.href = track.youtubeId
+      ? `https://www.youtube.com/watch?v=${track.youtubeId}`
+      : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${track.artist} ${track.title} salsa`)}`;
+
+    syncYoutubePickButton(track.id);
+
+    el.ytEmbedSlot.innerHTML = '';
+    if (track.youtubeId) {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${track.youtubeId}?autoplay=1&playsinline=1&rel=0`;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.title = `${track.title} — YouTube`;
+      el.ytEmbedSlot.appendChild(iframe);
+    }
+
+    if (!el.youtubeDialog.open) {
+      el.youtubeDialog.showModal();
+    }
+    updateVinylStatus();
+    renderTracks();
+  }
+
+  function syncYoutubePickButton(trackId) {
+    const rankIdx = state.selectedIds.indexOf(trackId);
+    const isSelected = rankIdx !== -1;
+    const isLockedAll = Boolean(state.submittedBallot);
+    const isFull = state.selectedIds.length >= state.maxPicks;
+    el.ytDialogPickBtn.disabled = isLockedAll || (!isSelected && isFull);
+    if (isSelected) {
+      el.ytDialogPickBtn.textContent = `✓ ${t('pickedBtn', rankIdx + 1)}`;
+    } else if (isFull && !isLockedAll) {
+      el.ytDialogPickBtn.textContent = t('lockedBtn');
+    } else {
+      el.ytDialogPickBtn.textContent = `+ ${t('pickBtn')}`;
+    }
+  }
+
+  function closeYoutubePlayer() {
+    el.ytEmbedSlot.innerHTML = '';
+    if (state.playingMode === 'youtube') {
+      state.playingTrackId = null;
+      state.playingMode = null;
+    }
+    if (el.youtubeDialog.open) {
+      el.youtubeDialog.close();
+    }
     updateVinylStatus();
     renderTracks();
   }
@@ -1241,8 +1399,72 @@
       });
     });
 
-    // 試聽抽屜關閉
-    el.drawerCloseBtn.addEventListener('click', closePlayer);
+    // HTML5 Audio 即時進度與控制列事件
+    audio.addEventListener('timeupdate', () => {
+      if (state.playingMode !== 'spotify') return;
+      const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
+      const pct = Math.min(100, ((audio.currentTime || 0) / dur) * 100);
+      el.audioBarSeek.max = String(dur);
+      el.audioBarSeek.value = String(audio.currentTime || 0);
+      el.audioBarCurrent.textContent = formatSeconds(audio.currentTime || 0);
+      el.audioBarDuration.textContent = formatSeconds(dur);
+      const activeFill = document.querySelector(`.track-card[data-track-id="${state.playingTrackId}"] .cover-progress-fill`);
+      if (activeFill) activeFill.style.width = `${pct}%`;
+    });
+
+    audio.addEventListener('ended', () => {
+      state.isAudioPlaying = false;
+      syncAudioBar();
+      updateVinylStatus();
+      renderTracks();
+    });
+
+    audio.addEventListener('error', () => {
+      if (!state.playingTrackId || state.playingMode !== 'spotify') return;
+      state.isAudioPlaying = false;
+      showToast(t('errPreviewFailed'));
+      syncAudioBar();
+      updateVinylStatus();
+      renderTracks();
+    });
+
+    el.audioBarToggle.addEventListener('click', () => {
+      const track = state.tracks.find((item) => item.id === state.playingTrackId);
+      if (track) playSpotifyPreview(track);
+    });
+
+    el.audioBarSeek.addEventListener('input', () => {
+      const target = Number(el.audioBarSeek.value);
+      if (Number.isFinite(target)) audio.currentTime = target;
+    });
+
+    el.audioBarYtBtn.addEventListener('click', () => {
+      const track = state.tracks.find((item) => item.id === state.playingTrackId);
+      if (track) openYoutubePlayer(track);
+    });
+
+    el.audioBarClose.addEventListener('click', stopAndCloseAudioBar);
+
+    // YouTube Modal 控制事件
+    el.ytDialogCloseX.addEventListener('click', closeYoutubePlayer);
+    el.ytDialogCloseBtn.addEventListener('click', closeYoutubePlayer);
+    el.ytDialogPickBtn.addEventListener('click', () => {
+      if (!state.playingTrackId) return;
+      toggleTrackSelection(state.playingTrackId);
+      syncYoutubePickButton(state.playingTrackId);
+    });
+    el.youtubeDialog.addEventListener('click', (evt) => {
+      if (evt.target === el.youtubeDialog) closeYoutubePlayer();
+    });
+    el.youtubeDialog.addEventListener('close', () => {
+      el.ytEmbedSlot.innerHTML = '';
+      if (state.playingMode === 'youtube') {
+        state.playingTrackId = null;
+        state.playingMode = null;
+        updateVinylStatus();
+        renderTracks();
+      }
+    });
 
     // 國家搜尋 Combobox（支援 IME 組字與鍵盤操作）
     let composing = false;
@@ -1347,13 +1569,25 @@
     el.countryInput = document.getElementById('country-input');
     el.countryListbox = document.getElementById('country-listbox');
     el.regionError = document.getElementById('region-error');
-    el.playerDrawer = document.getElementById('player-drawer');
-    el.drawerTitle = document.getElementById('drawer-title');
-    el.drawerArtist = document.getElementById('drawer-artist');
-    el.drawerSpotifyLink = document.getElementById('drawer-spotify-link');
-    el.drawerYoutubeLink = document.getElementById('drawer-youtube-link');
-    el.drawerCloseBtn = document.getElementById('drawer-close-btn');
-    el.drawerEmbedSlot = document.getElementById('drawer-embed-slot');
+    el.audioBar = document.getElementById('audio-bar');
+    el.audioBarCover = document.getElementById('audio-bar-cover');
+    el.audioBarTitle = document.getElementById('audio-bar-title');
+    el.audioBarArtist = document.getElementById('audio-bar-artist');
+    el.audioBarCurrent = document.getElementById('audio-bar-current');
+    el.audioBarDuration = document.getElementById('audio-bar-duration');
+    el.audioBarSeek = document.getElementById('audio-bar-seek');
+    el.audioBarToggle = document.getElementById('audio-bar-toggle');
+    el.audioBarYtBtn = document.getElementById('audio-bar-yt-btn');
+    el.audioBarSpotifyLink = document.getElementById('audio-bar-spotify-link');
+    el.audioBarClose = document.getElementById('audio-bar-close');
+    el.youtubeDialog = document.getElementById('youtube-dialog');
+    el.ytDialogTitle = document.getElementById('yt-dialog-title');
+    el.ytDialogArtist = document.getElementById('yt-dialog-artist');
+    el.ytEmbedSlot = document.getElementById('yt-embed-slot');
+    el.ytDialogPickBtn = document.getElementById('yt-dialog-pick-btn');
+    el.ytDialogExtLink = document.getElementById('yt-dialog-ext-link');
+    el.ytDialogCloseX = document.getElementById('yt-dialog-close-x');
+    el.ytDialogCloseBtn = document.getElementById('yt-dialog-close-btn');
     el.crateSlots = document.getElementById('crate-slots');
     el.crateStatusMain = document.getElementById('crate-status-main');
     el.crateStatusSub = document.getElementById('crate-status-sub');
