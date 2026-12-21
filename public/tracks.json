@@ -25,7 +25,12 @@
       "spotifyId": "5lG4taz1TiWRzGgiMIwJaL",
       "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0234788508b417b7b400803367",
       "previewUrl": "https://p.scdn.co/mp3-preview/da4db24cd623b8d391bcba7c5b367f49559005d1",
-      "youtubeId": "hr3BLzoI1F8"
+      "youtubeId": "hr3BLzoI1F8",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳 Salsa 專輯入圍",
+        "en": "27th Latin Grammy · Best Salsa Album Nominee"
+      }
     },
     {
       "id": "azucar",
@@ -90,7 +95,12 @@
       "spotifyId": "3a4qpvbWmBF82u72x3nBOZ",
       "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021670628f5e7e9488044e393a",
       "previewUrl": "https://p.scdn.co/mp3-preview/3c11f52c73f3f23522da5a37f2f5e26d0769bf4a",
-      "youtubeId": "OYtHvS7n7ic"
+      "youtubeId": "OYtHvS7n7ic",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳 Salsa 專輯入圍（Malportada 擴充收錄）",
+        "en": "27th Latin Grammy · Best Salsa Album Nominee (Malportada Ed.)"
+      }
     },
     {
       "id": "escucha-este-son-montuno",
@@ -142,7 +152,12 @@
       "spotifyId": "1hnzlNk3bQNkmGGJqkM7HD",
       "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e5ad5f433f413f45fb950cf9",
       "previewUrl": "https://p.scdn.co/mp3-preview/ccd2a27f6357424397ce960589e47dfaf77a3d74",
-      "youtubeId": "zL-GVQUeHtU"
+      "youtubeId": "zL-GVQUeHtU",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳當代熱帶專輯入圍",
+        "en": "27th Latin Grammy · Best Contemporary Tropical Album Nominee"
+      }
     },
     {
       "id": "idilio",
@@ -158,8 +173,44 @@
       "youtubeId": "9LJQ96l_Ap0"
     },
     {
-      "id": "mi-buen-amor",
+      "id": "invicto",
       "catalogNo": "12",
+      "title": "Invicto",
+      "artist": "Charlie Cruz",
+      "album": "Invicto",
+      "releaseDate": "2026-05-28",
+      "style": "romantica",
+      "spotifyId": "240Zxkdg3jdZbVeDLHnbAg",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c626402c1a85a579d3346a0d",
+      "previewUrl": "https://p.scdn.co/mp3-preview/f495d4ba2bd3adeb156fdf2960db37ff4ff9da88",
+      "youtubeId": "Do7B5XcXex4",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳 Salsa 專輯入圍",
+        "en": "27th Latin Grammy · Best Salsa Album Nominee"
+      }
+    },
+    {
+      "id": "latino",
+      "catalogNo": "13",
+      "title": "Latino (feat. Manolito Simonet & Ricardo Amaray)",
+      "artist": "Yeisy Rojas, Manolito Simonet, Ricardo Amaray",
+      "album": "Inmigrante",
+      "releaseDate": "2026-05-25",
+      "style": "timba",
+      "spotifyId": "6kJw701Yog0XbWzKrUpkEL",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d2bad590043e0e3424ae8e5c",
+      "previewUrl": "https://p.scdn.co/mp3-preview/43b1cff9668bffb46415a0680c02110a2f73082a",
+      "youtubeId": "8QONMd6NocQ",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳熱帶歌曲入圍",
+        "en": "27th Latin Grammy · Best Tropical Song Nominee"
+      }
+    },
+    {
+      "id": "mi-buen-amor",
+      "catalogNo": "14",
       "title": "Mi Buen Amor",
       "artist": "Tony Succar, Jolie",
       "album": "ASUCCAR",
@@ -172,7 +223,7 @@
     },
     {
       "id": "mia-salsa-version",
-      "catalogNo": "13",
+      "catalogNo": "15",
       "title": "Mia - Salsa Versión",
       "artist": "Grupo Contento",
       "album": "Mia (Salsa Versión)",
@@ -185,7 +236,7 @@
     },
     {
       "id": "moonlit-caribbean-night",
-      "catalogNo": "14",
+      "catalogNo": "16",
       "title": "Moonlit Caribbean Night",
       "artist": "Mark Towns",
       "album": "Moonlit Caribbean Night",
@@ -198,7 +249,7 @@
     },
     {
       "id": "no-es-tarde-pal-son",
-      "catalogNo": "15",
+      "catalogNo": "17",
       "title": "No Es Tarde Pa'l Son'",
       "artist": "Manana Club, Yosander Estevez",
       "album": "No Es Tarde Pa'l Son'",
@@ -211,7 +262,7 @@
     },
     {
       "id": "noche-de-amor",
-      "catalogNo": "16",
+      "catalogNo": "18",
       "title": "Noche De Amor",
       "artist": "DJ Henrix",
       "album": "Noche De Amor",
@@ -223,8 +274,26 @@
       "youtubeId": "ul6l4FNv-Ms"
     },
     {
+      "id": "nombre-y-apellido",
+      "catalogNo": "19",
+      "title": "Nombre y Apellido",
+      "artist": "Luis Enrique, De La Ghetto",
+      "album": "El Alma en Clave",
+      "releaseDate": "2026-05-29",
+      "style": "modern",
+      "spotifyId": "0a89Geue5u7WVC0HnB6cOR",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02205252171af04c238f0e3be2",
+      "previewUrl": "https://p.scdn.co/mp3-preview/a7cf1ee2957b4ec479c30ae01cff66a56f404ce3",
+      "youtubeId": "2barD5vkRJs",
+      "latinGrammy": {
+        "status": "winner",
+        "zh": "第 27 屆 Latin Grammy 最佳 Salsa 專輯 & 熱帶歌曲雙料得獎",
+        "en": "27th Latin Grammy · Best Salsa Album & Tropical Song Winner"
+      }
+    },
+    {
       "id": "periodico-de-ayer",
-      "catalogNo": "17",
+      "catalogNo": "20",
       "title": "Periódico de ayer",
       "artist": "Niña Pastori",
       "album": "Periódico de ayer",
@@ -233,11 +302,34 @@
       "spotifyId": "51ynmw58ulwFtMkQAwQSLK",
       "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02052be97974f326ead9e40a20",
       "previewUrl": "https://p.scdn.co/mp3-preview/4250a3f415a1d5c1927c7d0bd23fa0095e1f3dba",
-      "youtubeId": "NPkDWllvr10"
+      "youtubeId": "NPkDWllvr10",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳當代熱帶專輯入圍",
+        "en": "27th Latin Grammy · Best Contemporary Tropical Album Nominee"
+      }
+    },
+    {
+      "id": "realidad-es",
+      "catalogNo": "21",
+      "title": "Realidad-Es",
+      "artist": "Grupo Niche",
+      "album": "Más Que Palabras",
+      "releaseDate": "2026-05-15",
+      "style": "dura",
+      "spotifyId": "6uVysg0pDcgNl4LOIpG8Kt",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0203556bd56a62774cf6bfa1ee",
+      "previewUrl": "https://p.scdn.co/mp3-preview/5fd9b3deae8e5c0162ae7103ccc60d8f19dfd1be",
+      "youtubeId": "xZjQMLP-1MY",
+      "latinGrammy": {
+        "status": "winner",
+        "zh": "第 27 屆 Latin Grammy 最佳熱帶歌曲得獎 · Salsa 專輯入圍",
+        "en": "27th Latin Grammy · Best Tropical Song Winner · Salsa Album Nominee"
+      }
     },
     {
       "id": "te-voy-a-dar-candela",
-      "catalogNo": "18",
+      "catalogNo": "22",
       "title": "TE VOY A DAR CANDELA",
       "artist": "Dj Ricky Campanelli, Ariel Arguelles",
       "album": "TE VOY A DAR CANDELA",
@@ -250,7 +342,7 @@
     },
     {
       "id": "toki-no-nagare-ni-mi-o-makase",
-      "catalogNo": "19",
+      "catalogNo": "23",
       "title": "Toki no Nagare ni Mi o Makase",
       "artist": "Tony Succar, Mimy Succar",
       "album": "ASUCCAR",
@@ -263,7 +355,7 @@
     },
     {
       "id": "un-consejo",
-      "catalogNo": "20",
+      "catalogNo": "24",
       "title": "Un Consejo",
       "artist": "Neutro Shorty, Gilberto Santa Rosa",
       "album": "El Disco de Salsa",

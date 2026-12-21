@@ -4,7 +4,8 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { onRequestGet, onRequestPost, VOTER_COOKIE_NAME } from '../functions/api/ballot.js';
+import { readFileSync } from 'node:fs';
+import { onRequestGet, onRequestPost, VALID_TRACK_IDS, VOTER_COOKIE_NAME } from '../functions/api/ballot.js';
 
 function createMockD1() {
   const rowsByToken = new Map();
@@ -143,4 +144,44 @@ test('POST /api/ballot records vote, sets HttpOnly cookie, blocks duplicate, and
   assert.equal(getData.submitted, true);
   assert.deepEqual(getData.ballot.choices, payload.choices);
   assert.equal(getData.ballot.country, 'TW');
+});
+
+test('VALID_TRACK_IDS stays in sync with public/tracks.json (24 tracks with verified media fields)', () => {
+  const data = JSON.parse(readFileSync(new URL('../public/tracks.json', import.meta.url), 'utf8'));
+  const tracks = data.tracks;
+  assert.equal(tracks.length, 24);
+  assert.equal(VALID_TRACK_IDS.size, tracks.length);
+
+  // 確保編號 01~24 唯一連號且每首曲目皆具備前後端一致的 ID 與試聽資訊
+  const catalogNos = new Set();
+  for (let i = 0; i < tracks.length; i += 1) {
+    const t = tracks[i];
+    assert.ok(VALID_TRACK_IDS.has(t.id), `Missing track ID in VALID_TRACK_IDS: ${t.id}`);
+    assert.equal(t.catalogNo, String(i + 1).padStart(2, '0'));
+    assert.ok(!catalogNos.has(t.catalogNo));
+    catalogNos.add(t.catalogNo);
+    assert.ok(t.spotifyId, `Missing spotifyId on ${t.id}`);
+    assert.ok(t.cover, `Missing cover on ${t.id}`);
+    assert.ok(t.previewUrl, `Missing previewUrl on ${t.id}`);
+    assert.ok(t.youtubeId, `Missing youtubeId on ${t.id}`);
+  }
+});
+
+test('POST /api/ballot accepts newly added 2026 Latin Grammy tracks', async () => {
+  const db = createMockD1();
+  const payload = {
+    choices: ['nombre-y-apellido', 'realidad-es', 'invicto'],
+    country: 'TW',
+    lang: 'zh'
+  };
+  const req = makeCfRequest('https://salsa-awards-2026.pages.dev/api/ballot', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }, 'TW');
+  const res = await onRequestPost({ request: req, env: { DB: db } });
+  assert.equal(res.status, 201);
+  const data = await res.json();
+  assert.equal(data.ok, true);
+  assert.deepEqual(data.ballot.choices, payload.choices);
 });

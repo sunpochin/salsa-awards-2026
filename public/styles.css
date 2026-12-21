@@ -824,6 +824,23 @@ h1, h2, h3, h4 {
   color: var(--text-inverse);
 }
 
+/* 第 27 屆 Latin Grammy 跨曲風篩選鈕採低調暖銅金邊框，與一般曲風膠囊做出視覺區隔 */
+.filter-pill-award {
+  border-color: rgba(234, 179, 73, 0.35);
+  color: #e6c27a;
+}
+
+.filter-pill-award:hover {
+  border-color: rgba(234, 179, 73, 0.65);
+  color: #f6cf77;
+}
+
+.filter-pill-award[aria-pressed="true"] {
+  background: rgba(234, 179, 73, 0.92);
+  border-color: rgba(234, 179, 73, 0.92);
+  color: var(--text-inverse);
+}
+
 .match-status-bar {
   display: flex;
   align-items: center;
@@ -1057,6 +1074,30 @@ h1, h2, h3, h4 {
   font-size: 0.74rem;
   color: var(--text-muted);
   margin-top: 0.1rem;
+}
+
+/* 低調暖銅金獎項小標籤，提示候選／得獎來源但不干擾封面與歌名層級 */
+.award-badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.35rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  max-width: 100%;
+  background: rgba(234, 179, 73, 0.12);
+  color: #e6c27a;
+  border: 1px solid rgba(234, 179, 73, 0.32);
+}
+
+.award-badge[data-status="winner"] {
+  background: rgba(234, 179, 73, 0.22);
+  color: #f6cf77;
+  border-color: rgba(234, 179, 73, 0.58);
 }
 
 /* 專輯封面上即時試聽進度細條 */

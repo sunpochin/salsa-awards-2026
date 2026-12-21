@@ -26,13 +26,13 @@
       reopenShare: '查看分享圖卡',
       demoReset: '重設試投',
       editionBadge: '1st Edition · Final Round',
-      heroMeta: '2026 發行精選 20 首 · 單輪票選',
+      heroMeta: '2026 發行精選 24 首 · 單輪票選',
       heroTitleMain: '2026 年度 Salsa',
       heroTitleAccent: '音樂獎票選',
-      heroSubtitle: '名單整理自今年（2026）發行並收錄於現場播歌歌單的 Salsa、Timba、Son 與 Charanga 代表曲目。邊聽邊選，挑出今年最打動你的 3 首歌！',
+      heroSubtitle: '名單整合今年（2026）現場播歌歌單與第 27 屆 Latin Grammy Salsa 入圍／得獎代表作，涵蓋 Salsa、Timba、Son 與 Charanga。邊聽邊選，挑出今年最打動你的 3 首歌！',
       heroCta: '開始挑選 3 首歌',
       heroPlaylistsCta: '瀏覽年度舞池歌單 ↗',
-      vinylIdle: 'READY · 20 TRACKS',
+      vinylIdle: 'READY · 24 TRACKS',
       vinylPlayingPrefix: 'NOW PLAYING · ',
       step1Title: '一鍵直接試聽',
       step1Desc: '每首歌皆提供 Spotify 30 秒秒播與 YouTube 頁內播放，切換歌曲不中斷勾選。',
@@ -44,12 +44,15 @@
       schedRevealLabel: '揭曉時間',
       schedRuleLabel: '投票規則',
       schedRuleValue: '無須登入 · 每瀏覽器限投 1 次',
-      ballotKicker: 'FINAL ROUND · 20 NOMINEES',
+      ballotKicker: 'FINAL ROUND · 24 NOMINEES',
       ballotTitle: '挑選你的 2026 年度 Top 3',
       searchLabel: '搜尋歌名或藝人',
       searchPlaceholder: '搜尋歌名、藝人或專輯（例：Tony Succar, Idilio）',
       onlySelected: '僅看已選',
-      styleAll: '全部 20 首',
+      styleAll: '全部 24 首',
+      styleLatinGrammy: "✦ Latin Grammy '26",
+      awardWinnerBadge: "★ Latin Grammy '26 得獎",
+      awardNomineeBadge: "✦ Latin Grammy '26 入圍",
       searchHint: '篩選或搜尋時會保留你已勾選的曲目',
       matchCount: (n) => `${n} 首符合篩選`,
       emptyFiltered: '找不到符合條件的曲目，試試清除搜尋關鍵字或切換曲風。',
@@ -69,7 +72,7 @@
       countryInputLabel: '搜尋國家或地區',
       countryPlaceholder: '或輸入其他國家 / 地區（支援中英文與縮寫）',
       regionRequiredError: '請先選擇你的所在地區 / 國家再送出選票。',
-      footerCredit: '名單彙整自 SunPoChin (Pachinko) 現場播歌年度歌單 · 音樂版權歸各發行藝人與廠牌所有',
+      footerCredit: '名單彙整自 SunPoChin (Pachinko) 現場播歌年度歌單與 2026 Latin Grammy Salsa 候選 · 音樂版權歸各發行藝人與廠牌所有',
       footerSalsa: 'Salsa 專區',
       footerPlaylists: '現場播歌紀錄',
       footerDance: '雙人舞筆記',
@@ -111,13 +114,13 @@
       reopenShare: 'View Share Card',
       demoReset: 'Reset Demo',
       editionBadge: '1st Edition · Final Round',
-      heroMeta: '20 Curated 2026 Releases · Single Round',
+      heroMeta: '24 Curated 2026 Releases · Single Round',
       heroTitleMain: 'Salsa Music',
       heroTitleAccent: 'Award 2026',
-      heroSubtitle: 'Selected from 2026 Salsa, Timba, Son, and Charanga releases featured in curated social floor playlists. Preview tracks inside the ballot and pick your top 3!',
+      heroSubtitle: 'Combining 2026 social floor playlist favorites with 27th Latin Grammy Salsa nominees & winners across Salsa, Timba, Son, and Charanga. Preview tracks inside the ballot and pick your top 3!',
       heroCta: 'Pick Your 3 Tracks',
       heroPlaylistsCta: 'Curated Social Playlists ↗',
-      vinylIdle: 'READY · 20 TRACKS',
+      vinylIdle: 'READY · 24 TRACKS',
       vinylPlayingPrefix: 'NOW PLAYING · ',
       step1Title: '1-Click Instant Preview',
       step1Desc: 'Play Spotify 30s previews instantly or launch YouTube full tracks inside the page without losing your picks.',
@@ -129,12 +132,15 @@
       schedRevealLabel: 'Top 10 Reveal',
       schedRuleLabel: 'Rule',
       schedRuleValue: 'No login · 1 ballot per browser',
-      ballotKicker: 'FINAL ROUND · 20 NOMINEES',
+      ballotKicker: 'FINAL ROUND · 24 NOMINEES',
       ballotTitle: 'Choose Your 2026 Top 3',
       searchLabel: 'Search by title or artist',
       searchPlaceholder: 'Search title, artist, or album (e.g. Tony Succar, Idilio)',
       onlySelected: 'Selected',
-      styleAll: 'All 20',
+      styleAll: 'All 24',
+      styleLatinGrammy: "✦ Latin Grammy '26",
+      awardWinnerBadge: "★ Latin Grammy '26 Winner",
+      awardNomineeBadge: "✦ Latin Grammy '26 Nominee",
       searchHint: 'Your selected tracks stay locked in while filtering or searching.',
       matchCount: (n) => `${n} track${n === 1 ? '' : 's'} shown`,
       emptyFiltered: 'No matching tracks. Try clearing your search or switching style pills.',
@@ -154,7 +160,7 @@
       countryInputLabel: 'Search country or region',
       countryPlaceholder: 'Or type another country / region (EN / 中文 / ISO)',
       regionRequiredError: 'Please select your country or region before submitting.',
-      footerCredit: 'Compiled from SunPoChin (Pachinko) curated social floor playlists · Rights belong to respective artists & labels',
+      footerCredit: 'Compiled from SunPoChin (Pachinko) social floor playlists & 2026 Latin Grammy Salsa nominees · Rights belong to respective artists & labels',
       footerSalsa: 'Salsa Hub',
       footerPlaylists: 'Social Playlists',
       footerDance: 'Dance Notes',
@@ -522,9 +528,17 @@
     const q = normalizeText(state.searchQuery);
     return state.tracks.filter((track) => {
       if (state.onlySelected && !state.selectedIds.includes(track.id)) return false;
-      if (state.activeStyle !== 'all' && track.style !== state.activeStyle) return false;
+      // Latin Grammy 篩選是跨曲風的榮譽屬性，必須在一般曲風比對前先行判斷
+      if (state.activeStyle === 'latin-grammy') {
+        if (!track.latinGrammy) return false;
+      } else if (state.activeStyle !== 'all' && track.style !== state.activeStyle) {
+        return false;
+      }
       if (!q) return true;
-      const hay = normalizeText(`${track.title} ${track.artist} ${track.album} ${STYLE_LABELS[track.style] || ''}`);
+      const awardHay = track.latinGrammy
+        ? `latin grammy 葛萊美 ${track.latinGrammy.zh || ''} ${track.latinGrammy.en || ''}`
+        : '';
+      const hay = normalizeText(`${track.title} ${track.artist} ${track.album} ${STYLE_LABELS[track.style] || ''} ${awardHay}`);
       return hay.includes(q);
     });
   }
@@ -632,6 +646,17 @@
       albumEl.className = 'track-album';
       albumEl.textContent = track.album;
       info.append(titleEl, artistEl, albumEl);
+      // 僅以低調銅金標籤標示第 27 屆 Latin Grammy 關聯曲目，避免搶走歌名主視覺或過度引導投票
+      if (track.latinGrammy) {
+        const awardBadge = document.createElement('div');
+        awardBadge.className = 'award-badge';
+        awardBadge.dataset.status = track.latinGrammy.status || 'nominee';
+        awardBadge.textContent = track.latinGrammy.status === 'winner'
+          ? t('awardWinnerBadge')
+          : t('awardNomineeBadge');
+        awardBadge.title = track.latinGrammy[state.lang] || track.latinGrammy.zh || '';
+        info.appendChild(awardBadge);
+      }
 
       // 雙平台一鍵直接播放列（Spotify 30s MP3 秒播 + YouTube 頁內自動播放）
       const mediaRow = document.createElement('div');
