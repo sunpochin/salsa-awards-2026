@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!--
+    為何直接替換 favicon.svg 而非逐頁改寫 HTML：
+    全站頁面與 scripts/check-brand.sh 皆統一引用根目錄的 favicon.svg，更新單一檔案即可讓全站同步換成 💃。
+    為何設定 font-size="82" 與置中屬性：
+    💃 表情符號縱向比例較高，預留邊距並置中可避免不同作業系統與瀏覽器字體渲染時裁切到舉起的手部或裙擺。
+  -->
+  <text x="50%" y="54%" dominant-baseline="central" text-anchor="middle" font-size="82">💃</text>
+</svg>

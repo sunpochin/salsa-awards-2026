@@ -1,0 +1,370 @@
+{
+  "edition": {
+    "year": 2026,
+    "number": 1,
+    "maxPicks": 3,
+    "votingPeriod": {
+      "zh": "2026.12.22 – 12.31",
+      "en": "Dec 22 – 31, 2026"
+    },
+    "announcementDate": {
+      "zh": "2027.01.03 公布年度 Top 10",
+      "en": "Jan 3, 2027 · Top 10 Reveal"
+    },
+    "curatorPlaylistsUrl": "https://open.spotify.com/user/31najcm7lqqqx4bfzlawsmh22p2i"
+  },
+  "tracks": [
+    {
+      "id": "5-minutos",
+      "catalogNo": "01",
+      "title": "5 Minutos",
+      "artist": "Luis Figueroa",
+      "album": "El Relevo",
+      "releaseDate": "2026-05-28",
+      "style": "romantica",
+      "spotifyId": "5lG4taz1TiWRzGgiMIwJaL",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0234788508b417b7b400803367",
+      "previewUrl": "https://p.scdn.co/mp3-preview/da4db24cd623b8d391bcba7c5b367f49559005d1",
+      "youtubeId": "hr3BLzoI1F8",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳 Salsa 專輯入圍",
+        "en": "27th Latin Grammy · Best Salsa Album Nominee"
+      }
+    },
+    {
+      "id": "azucar",
+      "catalogNo": "02",
+      "title": "Azúcar (feat. Arturo Sandoval)",
+      "artist": "Tony Succar, Mimy Succar, Kenyi, Celia Cruz, Arturo Sandoval",
+      "album": "ASUCCAR",
+      "releaseDate": "2026-02-13",
+      "style": "charanga",
+      "spotifyId": "60lrbfoOGbDhSb9hfYrtdg",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020e13437ee0f1a3eef8e37247",
+      "previewUrl": "https://p.scdn.co/mp3-preview/a4982921a5c849332ddce1a0ffda6cc92b089cea",
+      "youtubeId": "4QiowqD5AXg"
+    },
+    {
+      "id": "borracho",
+      "catalogNo": "03",
+      "title": "Borracho",
+      "artist": "Alexis Valdés, Alexander Abreu",
+      "album": "Borracho",
+      "releaseDate": "2026-05-27",
+      "style": "charanga",
+      "spotifyId": "7muOJSqoQ23H6bN0CmKjvj",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029bbe7b588bfd7eccf6709bca",
+      "previewUrl": "https://p.scdn.co/mp3-preview/88cf202736485a211d7a8462ffde9ec8c4aa799f",
+      "youtubeId": "9ckdhVsOGDc"
+    },
+    {
+      "id": "cambiare",
+      "catalogNo": "04",
+      "title": "CAMBIARÉ",
+      "artist": "Luis Fonsi, Feid",
+      "album": "CAMBIARÉ",
+      "releaseDate": "2026-01-21",
+      "style": "modern",
+      "spotifyId": "0DHkA97Q6SWz7uanmsCy8u",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0236e15d4687d4a8f025994650",
+      "previewUrl": "https://p.scdn.co/mp3-preview/093e7a0ad3b954800ec8bddc87650b98809a8ba2",
+      "youtubeId": "GjZ0Mr1awig"
+    },
+    {
+      "id": "charangueando-con-la-orquesta-fuego",
+      "catalogNo": "05",
+      "title": "Charangueando Con La Orquesta Fuego",
+      "artist": "Orchestra Fuego",
+      "album": "Venimos Con Sandunga",
+      "releaseDate": "2026-07-15",
+      "style": "charanga",
+      "spotifyId": "0G6asffOVFFqmLYBPQ4c40",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02babdbd20f0708fd59ee6eccd",
+      "previewUrl": "https://p.scdn.co/mp3-preview/7decbfb3e2a0e0acacd41ff9caf467ba8eec9630",
+      "youtubeId": "-MhZGPddmnY"
+    },
+    {
+      "id": "como-en-el-idilio",
+      "catalogNo": "06",
+      "title": "Como en el Idilio",
+      "artist": "Marc Anthony, NATHY PELUSO",
+      "album": "Como en el Idilio",
+      "releaseDate": "2026-02-05",
+      "style": "romantica",
+      "spotifyId": "3a4qpvbWmBF82u72x3nBOZ",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021670628f5e7e9488044e393a",
+      "previewUrl": "https://p.scdn.co/mp3-preview/3c11f52c73f3f23522da5a37f2f5e26d0769bf4a",
+      "youtubeId": "OYtHvS7n7ic",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳 Salsa 專輯入圍（Malportada 擴充收錄）",
+        "en": "27th Latin Grammy · Best Salsa Album Nominee (Malportada Ed.)"
+      }
+    },
+    {
+      "id": "escucha-este-son-montuno",
+      "catalogNo": "07",
+      "title": "Escucha Este Son Montuno",
+      "artist": "La Maxima 79, DJ Fabrizio Zoro",
+      "album": "Escucha Este Son Montuno",
+      "releaseDate": "2026-01-30",
+      "style": "dura",
+      "spotifyId": "7lb9jeaUxvf0dS3t6NEOSQ",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02bc20d54dce83622136636c60",
+      "previewUrl": "https://p.scdn.co/mp3-preview/7218c8c14e4c1ce0b237870a81e6ef6e2308c635",
+      "youtubeId": "sRzZlRT4tN8"
+    },
+    {
+      "id": "everybody-wants-salsa",
+      "catalogNo": "08",
+      "title": "Everybody Wants Salsa",
+      "artist": "Guayacán Orquesta",
+      "album": "Salsa de Barrio Caleño",
+      "releaseDate": "2026-04-29",
+      "style": "dura",
+      "spotifyId": "0xhHN5slZEB4DUxXdtnnom",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f2cbc98a9cefa20f283977fb",
+      "previewUrl": "https://p.scdn.co/mp3-preview/45bcefdffc2bf1382819eada6636daee9f0c2b71",
+      "youtubeId": "Mo1pw34-qPA"
+    },
+    {
+      "id": "fantasia",
+      "catalogNo": "09",
+      "title": "Fantasía",
+      "artist": "Alexander Abreu, Havana D’Primera",
+      "album": "Fantasía",
+      "releaseDate": "2026-01-24",
+      "style": "timba",
+      "spotifyId": "65MTKBhgSvgFrp1WCQcM4p",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ed4fb86333ebfb08ba446c02",
+      "previewUrl": "https://p.scdn.co/mp3-preview/a1e4c31d1a3da1a86a97f99af930acd7a046072a",
+      "youtubeId": "PZiFfBwfID4"
+    },
+    {
+      "id": "gitana",
+      "catalogNo": "10",
+      "title": "Gitana",
+      "artist": "Niña Pastori",
+      "album": "Color Fania",
+      "releaseDate": "2026-05-29",
+      "style": "dura",
+      "spotifyId": "1hnzlNk3bQNkmGGJqkM7HD",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e5ad5f433f413f45fb950cf9",
+      "previewUrl": "https://p.scdn.co/mp3-preview/ccd2a27f6357424397ce960589e47dfaf77a3d74",
+      "youtubeId": "zL-GVQUeHtU",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳當代熱帶專輯入圍",
+        "en": "27th Latin Grammy · Best Contemporary Tropical Album Nominee"
+      }
+    },
+    {
+      "id": "idilio",
+      "catalogNo": "11",
+      "title": "Idilio",
+      "artist": "Neutro Shorty, Oscar D'León",
+      "album": "El Disco de Salsa",
+      "releaseDate": "2026-05-21",
+      "style": "dura",
+      "spotifyId": "3dk6l75ljYtal64pun5mtr",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02de1452efdca8feee7af25858",
+      "previewUrl": "https://p.scdn.co/mp3-preview/ac4495165e1cfcc6a51d14a4391d5768cb49235c",
+      "youtubeId": "9LJQ96l_Ap0"
+    },
+    {
+      "id": "invicto",
+      "catalogNo": "12",
+      "title": "Invicto",
+      "artist": "Charlie Cruz",
+      "album": "Invicto",
+      "releaseDate": "2026-05-28",
+      "style": "romantica",
+      "spotifyId": "240Zxkdg3jdZbVeDLHnbAg",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02c626402c1a85a579d3346a0d",
+      "previewUrl": "https://p.scdn.co/mp3-preview/f495d4ba2bd3adeb156fdf2960db37ff4ff9da88",
+      "youtubeId": "Do7B5XcXex4",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳 Salsa 專輯入圍",
+        "en": "27th Latin Grammy · Best Salsa Album Nominee"
+      }
+    },
+    {
+      "id": "latino",
+      "catalogNo": "13",
+      "title": "Latino (feat. Manolito Simonet & Ricardo Amaray)",
+      "artist": "Yeisy Rojas, Manolito Simonet, Ricardo Amaray",
+      "album": "Inmigrante",
+      "releaseDate": "2026-05-25",
+      "style": "timba",
+      "spotifyId": "6kJw701Yog0XbWzKrUpkEL",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02d2bad590043e0e3424ae8e5c",
+      "previewUrl": "https://p.scdn.co/mp3-preview/43b1cff9668bffb46415a0680c02110a2f73082a",
+      "youtubeId": "8QONMd6NocQ",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳熱帶歌曲入圍",
+        "en": "27th Latin Grammy · Best Tropical Song Nominee"
+      }
+    },
+    {
+      "id": "mi-buen-amor",
+      "catalogNo": "14",
+      "title": "Mi Buen Amor",
+      "artist": "Tony Succar, Jolie",
+      "album": "ASUCCAR",
+      "releaseDate": "2026-05-28",
+      "style": "romantica",
+      "spotifyId": "7Emo4ftcw5CceRmWWMSBTF",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e020e13437ee0f1a3eef8e37247",
+      "previewUrl": "https://p.scdn.co/mp3-preview/d5bc5e9efef36908b86b98059e1f7297ea55c2a2",
+      "youtubeId": "bnK9uCWMguM"
+    },
+    {
+      "id": "mia-salsa-version",
+      "catalogNo": "15",
+      "title": "Mia - Salsa Versión",
+      "artist": "Grupo Contento",
+      "album": "Mia (Salsa Versión)",
+      "releaseDate": "2026-03-07",
+      "style": "modern",
+      "spotifyId": "1PC1dH2irRRQ5bStuAeSgF",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0288492cd618f4455c21bc1014",
+      "previewUrl": "https://p.scdn.co/mp3-preview/72b90107a95b2694d2dc0e8e286c68bdd107a47c",
+      "youtubeId": "w7kiBiHyWZQ"
+    },
+    {
+      "id": "moonlit-caribbean-night",
+      "catalogNo": "16",
+      "title": "Moonlit Caribbean Night",
+      "artist": "Mark Towns",
+      "album": "Moonlit Caribbean Night",
+      "releaseDate": "2026-05-13",
+      "style": "modern",
+      "spotifyId": "41eWyFVzV7pxhnP9egqwQv",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0273a37a135eba53b423ab16d3",
+      "previewUrl": "https://p.scdn.co/mp3-preview/d149925ff5be4ec14480671ddc487f85c2ddb15a",
+      "youtubeId": "LygAPVW8hlE"
+    },
+    {
+      "id": "no-es-tarde-pal-son",
+      "catalogNo": "17",
+      "title": "No Es Tarde Pa'l Son'",
+      "artist": "Manana Club, Yosander Estevez",
+      "album": "No Es Tarde Pa'l Son'",
+      "releaseDate": "2026-08-28",
+      "style": "timba",
+      "spotifyId": "3StCo8bCVRDkgcv5KWBSPe",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e025673fc955b5b8cc39fc19f82",
+      "previewUrl": "https://p.scdn.co/mp3-preview/7ff670e70d7a342e608771592ea2f824bb302124",
+      "youtubeId": "Zv2EZIi8KyQ"
+    },
+    {
+      "id": "noche-de-amor",
+      "catalogNo": "18",
+      "title": "Noche De Amor",
+      "artist": "DJ Henrix",
+      "album": "Noche De Amor",
+      "releaseDate": "2026-03-13",
+      "style": "romantica",
+      "spotifyId": "6NWbAg55cLW2NoZ891XWSY",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0242407ff49b380e6ed1276f6e",
+      "previewUrl": "https://p.scdn.co/mp3-preview/13dfaafd680d3377d8f891c2c267dc57ac63534d",
+      "youtubeId": "ul6l4FNv-Ms"
+    },
+    {
+      "id": "nombre-y-apellido",
+      "catalogNo": "19",
+      "title": "Nombre y Apellido",
+      "artist": "Luis Enrique, De La Ghetto",
+      "album": "El Alma en Clave",
+      "releaseDate": "2026-05-29",
+      "style": "modern",
+      "spotifyId": "0a89Geue5u7WVC0HnB6cOR",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02205252171af04c238f0e3be2",
+      "previewUrl": "https://p.scdn.co/mp3-preview/a7cf1ee2957b4ec479c30ae01cff66a56f404ce3",
+      "youtubeId": "2barD5vkRJs",
+      "latinGrammy": {
+        "status": "winner",
+        "zh": "第 27 屆 Latin Grammy 最佳 Salsa 專輯 & 熱帶歌曲雙料得獎",
+        "en": "27th Latin Grammy · Best Salsa Album & Tropical Song Winner"
+      }
+    },
+    {
+      "id": "periodico-de-ayer",
+      "catalogNo": "20",
+      "title": "Periódico de ayer",
+      "artist": "Niña Pastori",
+      "album": "Periódico de ayer",
+      "releaseDate": "2026-04-24",
+      "style": "dura",
+      "spotifyId": "51ynmw58ulwFtMkQAwQSLK",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02052be97974f326ead9e40a20",
+      "previewUrl": "https://p.scdn.co/mp3-preview/4250a3f415a1d5c1927c7d0bd23fa0095e1f3dba",
+      "youtubeId": "NPkDWllvr10",
+      "latinGrammy": {
+        "status": "nominee",
+        "zh": "第 27 屆 Latin Grammy 最佳當代熱帶專輯入圍",
+        "en": "27th Latin Grammy · Best Contemporary Tropical Album Nominee"
+      }
+    },
+    {
+      "id": "realidad-es",
+      "catalogNo": "21",
+      "title": "Realidad-Es",
+      "artist": "Grupo Niche",
+      "album": "Más Que Palabras",
+      "releaseDate": "2026-05-15",
+      "style": "dura",
+      "spotifyId": "6uVysg0pDcgNl4LOIpG8Kt",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0203556bd56a62774cf6bfa1ee",
+      "previewUrl": "https://p.scdn.co/mp3-preview/5fd9b3deae8e5c0162ae7103ccc60d8f19dfd1be",
+      "youtubeId": "xZjQMLP-1MY",
+      "latinGrammy": {
+        "status": "winner",
+        "zh": "第 27 屆 Latin Grammy 最佳熱帶歌曲得獎 · Salsa 專輯入圍",
+        "en": "27th Latin Grammy · Best Tropical Song Winner · Salsa Album Nominee"
+      }
+    },
+    {
+      "id": "te-voy-a-dar-candela",
+      "catalogNo": "22",
+      "title": "TE VOY A DAR CANDELA",
+      "artist": "Dj Ricky Campanelli, Ariel Arguelles",
+      "album": "TE VOY A DAR CANDELA",
+      "releaseDate": "2026-01-16",
+      "style": "dura",
+      "spotifyId": "3oOPMtHybDvgKqi1gqKYy6",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023c892f4202eed9556764f4b0",
+      "previewUrl": "https://p.scdn.co/mp3-preview/234087a8b15c5f75152579b39f9be8f49866ef93",
+      "youtubeId": "g3dvMxo90uA"
+    },
+    {
+      "id": "toki-no-nagare-ni-mi-o-makase",
+      "catalogNo": "23",
+      "title": "Toki no Nagare ni Mi o Makase",
+      "artist": "Tony Succar, Mimy Succar",
+      "album": "ASUCCAR",
+      "releaseDate": "2026-05-28",
+      "style": "modern",
+      "spotifyId": "2lAgFL0Vh2UlcOimU8uaLZ",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020e13437ee0f1a3eef8e37247",
+      "previewUrl": "https://p.scdn.co/mp3-preview/de11e4df12f9961a1338d07d54f1dc3e45a8c960",
+      "youtubeId": "4yGB2AKN3cQ"
+    },
+    {
+      "id": "un-consejo",
+      "catalogNo": "24",
+      "title": "Un Consejo",
+      "artist": "Neutro Shorty, Gilberto Santa Rosa",
+      "album": "El Disco de Salsa",
+      "releaseDate": "2026-05-21",
+      "style": "romantica",
+      "spotifyId": "2W4axaQ0cAiEYn9FFvrnXk",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02de1452efdca8feee7af25858",
+      "previewUrl": "https://p.scdn.co/mp3-preview/700c1ebcb4ee30a5f43e3f97cbcf5652df695a2e",
+      "youtubeId": "1M8n391NE4M"
+    }
+  ]
+}
