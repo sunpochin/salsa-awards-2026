@@ -24,11 +24,10 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 
 ### 2.2 Vinyl Club Editorial 獨立 UI/UX 與效能策略
 - **視覺區隔**：不同於參考站點 BBMA 的森林綠與雙欄文字清單，本專案採用「午夜黑膠炭灰 `#14110f`＋陶紅 `#e54d35`＋暖銅金 `#eab349`」視覺，並以底部 **3 格黑膠選票槽（Crate Dock）**、探出式黑膠碟片與曲風篩選膠囊強化 Salsa 選碟體驗。
-- **雙軌一鍵直播試聽（取代原本需點兩次的 Spotify Embed）**：
-  - Spotify Embed iframe 會刻意忽略 `autoplay` 參數，導致使用者點完卡片播放後還要在懸浮視窗內再點一次播放。
-  - 改在每張卡片直接提供兩顆按鈕：
-    1. **`Spotify 30s`**：使用從 Spotify 預覽資訊驗證取得的 32 筆 `https://p.scdn.co/mp3-preview/...` 直鏈，在點擊事件當下同步呼叫原生 HTML5 `audio.play()`，達成真正「按一下立刻出聲」並顯示即時進度細條與浮動控制列（零 iframe）。
-    2. **`YouTube`**：點擊後暫停 `<audio>` 並開啟 `<dialog>` 動態掛載 `https://www.youtube-nocookie.com/embed/<youtubeId>?autoplay=1&playsinline=1&rel=0`，按一下即可於頁內自動播放完整官方音軌／MV；關閉立即移除 `<iframe>` 停播。
+- **預設 YouTube 全首非阻塞浮動迷你播放器 ＋ 次要 30 秒速聽（取代原先阻塞畫面的彈窗）**：
+  - 由於舞者選歌時常需要聽完超過 30 秒的副歌或 Solo 段落，改以 **YouTube 全首播放作為預設主體驗**：
+    1. **`封面一鍵播 / YouTube 全首`**：每張卡片封面本身（`.cover-play-btn`）與卡片第一顆主按鈕皆可一鍵開啟／停止右下角（手機版靠底）的非阻塞浮動迷你播放器 `#yt-mini-player`，動態掛載單一 `https://www.youtube-nocookie.com/embed/<youtubeId>?autoplay=1&playsinline=1&rel=0`（明確設定 `referrerPolicy = 'strict-origin-when-cross-origin'` 避免嵌入錯誤 153）。使用者可一邊聽完整首曲目、一邊捲動清單、切換曲風篩選或勾選 Top 3 而不中斷；影片區支援「縮小收合」（以 `max-height: 0; overflow: hidden` 裁切，不設 `display: none` 以免瀏覽器暫停 iframe 音訊），關閉時立即清空 `ytEmbedSlot` 卸載停播。
+    2. **`Spotify 30s` / `30s 試聽`（次要輔助）**：保留原生 HTML5 `audio.play()` 單實例 30 秒即時試聽與底部輕量音訊列，供網路或情境不適合看影片時快速瀏覽（與 YouTube 迷你播放器互斥，切換時自動停播另一軌）。
   - 初始 HTML 維持零 `<iframe>`，兼顧首屏速度與最佳試聽手感。
 - **CORS 安全的 IG 限動 9:16 分享圖卡**：投後使用 Canvas 1080×1920 繪製專屬 Top 3 分享卡；若外部專輯封面拒絶跨域讀取造成 tainted canvas，自動改用向量黑膠碟徽章重繪，確保 PNG 下載永遠不會失敗。
 
@@ -76,7 +75,9 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 | **GitHub Pages 純靜態 + 外部 Google Apps Script / Supabase** | 需額外管理外部試算表或第三方專案金鑰，且無法同網域核發 `HttpOnly` Cookie 與讀取 Cloudflare 邊緣 `request.cf.country`。 |
 | **在戰況 API 回傳原始 `ballots` 逐列明細給前端統計** | 即使去掉 IP 仍可能暴露 `voter_token` 或時間序關聯，改由 Pages Function 在伺服器端先完成 SQL `GROUP BY` 聚合後僅回傳統計數字。 |
 | **在戰況頁引入 Chart.js / ECharts 等前端圖表庫** | 增加首屏體積且難以與黑膠唱片編輯風完全融合；以純 CSS 比例條與 DOM API 即可達成高幀率、零依賴且 XSS 安全的視覺呈現。 |
-| **在 32 張卡片上直接嵌入 32 個 Spotify `<iframe>`** | 會造成行動裝置首屏大量下載第三方播放器資源並拖慢互動體驗。 |
+| **在 32/50 張卡片上直接嵌入多個 Spotify / YouTube `<iframe>`** | 首屏即載入大量第三方播放器 JS 與沙盒環境，會拖慢載入、暴增記憶體且在行動裝置上極易卡頓；改為點擊封面或按鈕時動態掛載唯一 1 個 YouTube iframe，關閉即卸載。 |
+| **將 YouTube `<iframe>` 直接原地塞進單張 `.track-card` 內部** | 本站切換曲風、搜尋或篩選時會呼叫 `trackGrid.replaceChildren()` 重排卡片節點，一旦卡片移出 DOM 就會立刻斷歌，且往下滑瀏覽其他曲目時播放器控制項也會跟著捲出視窗外；改採頁面角落非阻塞浮動迷你播放器維持播放不斷線。 |
+| **保留 `<dialog id="youtube-dialog">` 阻塞式彈窗播放 YouTube** | Modal 會鎖住背景捲動與其他卡片點擊，聽完整首歌曲期間無法同時繼續逛歌單或比較其他曲目；改為非阻塞浮動迷你播放器（並提供不中斷播放的縮小收合鈕）。 |
 | **抽換既有 20 首中的重複藝人以維持 20 首上限** | D1 資料庫已有正式投票紀錄，移除既有 track ID 會破壞已投回執顯示與統計一致性；改採保留原有 ID 擴編為 50 首並動態計算前端首數。 |
 | **一口氣擴編至 100 首入圍曲目** | 單輪「選 3 首」賽制下，100 首會造成嚴重選擇疲勞（投票者滑不到一半即流失）、票數過度分散導致 Top 10 出現大量 1 票並列，且被迫混入過多節慶／湊數曲目；50 首為覆蓋全年度與各舞圈的最佳甜蜜點。 |
 | **維持全站常駐 `backdrop-filter: blur()` 與每次全量 `innerHTML` 重繪** | 在 Firefox WebRender 上會於每幀捲動與點擊時造成大範圍離屏模糊重算與整批卡片重新排版；移除高不透明度條列的毛玻璃並改為 DOM 快取原地更新，在幾乎不影響視覺的前提下消除了捲動與互動卡頓。 |
