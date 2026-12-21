@@ -122,6 +122,15 @@ body.has-drawer {
   padding-bottom: calc(var(--dock-safe-bottom) + 92px + env(safe-area-inset-bottom));
 }
 
+/* 浮動 YouTube 迷你播放器展開與收合時預留底部捲動緩衝，避免最底列卡片被遮擋 */
+body.has-yt-player {
+  padding-bottom: calc(var(--dock-safe-bottom) + 120px + env(safe-area-inset-bottom));
+}
+
+body.has-yt-player.has-yt-player-collapsed {
+  padding-bottom: calc(var(--dock-safe-bottom) + 92px + env(safe-area-inset-bottom));
+}
+
 img {
   max-width: 100%;
   display: block;
@@ -1101,11 +1110,63 @@ h1, h2, h3, h4 {
   color: var(--text-primary);
 }
 
+/* 整張專輯封面作為預設 YouTube 全首一鍵播放熱區，減少使用者尋找小按鈕的視覺負擔 */
+.cover-play-btn {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: linear-gradient(180deg, transparent 52%, rgba(14, 11, 9, 0.56) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.18s ease;
+}
+
+.cover-play-btn:focus-visible {
+  outline: 2px solid var(--accent-brass);
+  outline-offset: -2px;
+}
+
+.cover-play-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(14, 11, 9, 0.82);
+  border: 1px solid rgba(246, 240, 230, 0.35);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.cover-play-btn:hover .cover-play-badge,
+.cover-play-btn:focus-visible .cover-play-badge {
+  background: var(--brand-youtube);
+  border-color: var(--brand-youtube);
+  transform: scale(1.07);
+}
+
+.track-card.is-playing-youtube {
+  border-color: var(--brand-youtube);
+}
+
+.track-card.is-playing-youtube .cover-play-badge {
+  background: var(--brand-youtube);
+  border-color: var(--brand-youtube);
+}
+
 .picked-rank-badge {
   position: absolute;
   top: 0.6rem;
   right: 0.6rem;
-  z-index: 3;
+  z-index: 4;
+  pointer-events: none;
   display: none;
   align-items: center;
   justify-content: center;
@@ -1243,6 +1304,12 @@ h1, h2, h3, h4 {
   border-color: var(--brand-spotify);
   background: var(--brand-spotify-soft);
   color: var(--brand-spotify);
+}
+
+/* 將 YouTube 全首按鈕設為主推播放視覺，30 秒試聽退居次要輔助 */
+.media-btn-youtube {
+  border-color: var(--brand-youtube-border);
+  background: rgba(255, 78, 69, 0.08);
 }
 
 .media-btn-youtube:hover {
@@ -1861,35 +1928,106 @@ h1, h2, h3, h4 {
   filter: brightness(1.08);
 }
 
-/* YouTube 頁內自動播放視窗 */
-.youtube-dialog {
-  width: min(calc(100% - 1.5rem), 780px);
-  padding: 1.1rem;
-}
-
-.yt-dialog-header {
+/* 非阻塞浮動 YouTube 全首迷你播放器（不設 backdrop-filter 以維持 Firefox WebRender 捲動流暢度） */
+.yt-mini-player {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(92px + env(safe-area-inset-bottom));
+  width: 360px;
+  max-width: calc(100vw - 2rem);
+  z-index: 49;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.85rem;
+  flex-direction: column;
+  background: var(--bg-drawer);
+  border: 1px solid var(--brand-youtube-border);
+  border-radius: var(--radius-lg);
+  padding: 0.7rem 0.75rem;
+  box-shadow: var(--shadow-elevated);
 }
 
-.yt-dialog-meta {
+.yt-mini-player[hidden] {
+  display: none;
+}
+
+.yt-mini-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.yt-mini-meta {
   min-width: 0;
   flex: 1;
 }
 
-.yt-dialog-title {
-  margin-top: 0.2rem;
-  font-size: 1.2rem;
-  font-weight: 800;
-  color: var(--text-primary);
+.yt-mini-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-youtube);
 }
 
-.yt-dialog-artist {
-  font-size: 0.84rem;
-  color: var(--text-secondary);
+.yt-mini-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yt-mini-artist {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yt-mini-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.drawer-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-default);
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.drawer-icon-btn:hover {
+  border-color: var(--accent-brass);
+  color: var(--accent-brass);
+}
+
+/* 縮小影片時以 max-height: 0 裁切而非 display: none 或 visibility: hidden，避免瀏覽器暫停 iframe 音訊播放 */
+.yt-mini-stage {
+  margin-top: 0.55rem;
+  max-height: 220px;
+  overflow: hidden;
+  opacity: 1;
+  transition: max-height 0.22s ease, opacity 0.18s ease, margin-top 0.22s ease;
+}
+
+.yt-mini-player.is-collapsed .yt-mini-stage {
+  max-height: 0;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .yt-embed-slot {
@@ -1908,24 +2046,17 @@ h1, h2, h3, h4 {
   border: 0;
 }
 
-.yt-dialog-footer {
-  margin-top: 0.95rem;
+.yt-mini-footer {
+  margin-top: 0.6rem;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem;
-}
-
-.yt-pick-btn {
-  flex: 0 1 200px;
-  padding: 0 1.1rem;
-}
-
-.yt-dialog-links {
-  display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.yt-mini-pick-btn {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  font-size: 0.78rem;
 }
 
 .drawer-ext-btn {
@@ -2354,13 +2485,22 @@ h1, h2, h3, h4 {
     display: none;
   }
 
-  .yt-pick-btn {
-    flex: 1 1 100%;
+  .cover-play-badge {
+    width: 38px;
+    height: 38px;
   }
 
-  .yt-dialog-links {
-    width: 100%;
-    justify-content: flex-end;
+  .yt-mini-player {
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+    padding: 0.6rem 0.65rem;
+  }
+
+  .yt-mini-stage {
+    max-height: 200px;
   }
 
   .share-actions {
@@ -2373,6 +2513,14 @@ h1, h2, h3, h4 {
 
   body.has-drawer {
     padding-bottom: calc(182px + env(safe-area-inset-bottom));
+  }
+
+  body.has-yt-player {
+    padding-bottom: calc(360px + env(safe-area-inset-bottom));
+  }
+
+  body.has-yt-player.has-yt-player-collapsed {
+    padding-bottom: calc(200px + env(safe-area-inset-bottom));
   }
 }
 

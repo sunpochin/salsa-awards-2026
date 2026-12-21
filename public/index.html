@@ -3,8 +3,8 @@
   所在層：salsa-awards-2026/public/index.html
   設計說明：
   1. 沿用高信任單輪決選格式（無登入、單輪選 3 首、頁內試聽不中斷進度、搜尋保留已選、必填地區統計、確認彈窗與完成回執）。
-  2. UI/UX 全面採獨立「Vinyl Club Editorial」黑膠唱片選碟風格，結合 3 格黑膠選票槽、曲風篩選標籤、滑出式 Spotify 試聽抽屜與投後 9:16 IG 限動圖卡生成。
-  3. 恪遵效能規範，初始 HTML 零 iframe，僅在點擊播放時才動態掛載 Spotify Embed。
+  2. UI/UX 全面採獨立「Vinyl Club Editorial」黑膠唱片選碟風格，結合 3 格黑膠選票槽、曲風篩選標籤、非阻塞浮動 YouTube 迷你播放器、輕量 30 秒試聽列與投後 9:16 IG 限動圖卡生成。
+  3. 恪遵效能規範，初始 HTML 零 iframe，僅在點擊封面或播放鈕時才動態掛載單一 YouTube 播放器實例。
   4. 恪遵謙遜原則，自我介紹與頁面文案不使用 DJ 稱謂，統一使用「現場播歌」與「年度舞池歌單」。
 -->
 <!DOCTYPE html>
@@ -167,8 +167,8 @@
           <div class="roadmap-step">
             <span class="step-num">01</span>
             <div>
-              <h2 class="step-title" data-i18n="step1Title">一鍵直接試聽</h2>
-              <p class="step-desc" data-i18n="step1Desc">每首歌皆提供 Spotify 30 秒秒播與 YouTube 頁內播放，切換歌曲不中斷勾選。</p>
+              <h2 class="step-title" data-i18n="step1Title">點擊封面聽完整首</h2>
+              <p class="step-desc" data-i18n="step1Desc">點擊專輯封面或 YouTube 鈕即於浮動迷你視窗播全首，邊聽邊滑、切換篩選都不中斷（亦附 30 秒速聽）。</p>
             </div>
           </div>
           <div class="roadmap-step">
@@ -332,31 +332,33 @@
     </div>
     <div class="audio-bar-actions">
       <button type="button" id="audio-bar-toggle" class="audio-circle-btn is-primary" aria-label="Pause or play preview">❚❚</button>
-      <button type="button" id="audio-bar-yt-btn" class="drawer-ext-btn hide-mobile" data-i18n="switchToYoutube">▶ YouTube</button>
+      <button type="button" id="audio-bar-yt-btn" class="drawer-ext-btn hide-mobile" data-i18n="switchToYoutube">▶ YouTube 全首</button>
       <a id="audio-bar-spotify-link" class="drawer-ext-btn hide-mobile" href="#" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
       <button type="button" id="audio-bar-close" class="drawer-close-btn" aria-label="Stop and close player">×</button>
     </div>
   </aside>
 
-  <!-- YouTube 頁內自動播放視窗（初始零 iframe，關閉即卸載停播） -->
-  <dialog id="youtube-dialog" class="awards-dialog youtube-dialog" aria-labelledby="yt-dialog-title">
-    <div class="yt-dialog-header">
-      <div class="yt-dialog-meta">
-        <div class="dialog-kicker">YOUTUBE · FULL TRACK</div>
-        <h2 id="yt-dialog-title" class="yt-dialog-title"></h2>
-        <div id="yt-dialog-artist" class="yt-dialog-artist"></div>
+  <!-- 非阻塞浮動 YouTube 全首迷你播放器（初始零 iframe，關閉即卸載，邊聽邊選不中斷） -->
+  <aside id="yt-mini-player" class="yt-mini-player" aria-label="YouTube full track player" hidden>
+    <div class="yt-mini-header">
+      <div class="yt-mini-meta">
+        <div class="yt-mini-kicker" data-i18n="ytMiniKicker">YOUTUBE · 全首播放</div>
+        <div id="yt-player-title" class="yt-mini-title"></div>
+        <div id="yt-player-artist" class="yt-mini-artist"></div>
       </div>
-      <button type="button" id="yt-dialog-close-x" class="drawer-close-btn" aria-label="Close YouTube player">×</button>
-    </div>
-    <div id="yt-embed-slot" class="yt-embed-slot"></div>
-    <div class="yt-dialog-footer">
-      <button type="button" id="yt-dialog-pick-btn" class="pick-btn yt-pick-btn"></button>
-      <div class="yt-dialog-links">
-        <a id="yt-dialog-ext-link" class="btn-secondary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openOnYoutube">在 YouTube 開啟 ↗</a>
-        <button type="button" id="yt-dialog-close-btn" class="btn-secondary" data-i18n="closeBtn">關閉</button>
+      <div class="yt-mini-controls">
+        <button type="button" id="yt-player-collapse" class="drawer-icon-btn" aria-expanded="true" aria-label="縮小影片（保持播放）">▾</button>
+        <button type="button" id="yt-player-close" class="drawer-close-btn" aria-label="關閉並停止播放">×</button>
       </div>
     </div>
-  </dialog>
+    <div class="yt-mini-stage">
+      <div id="yt-embed-slot" class="yt-embed-slot"></div>
+    </div>
+    <div class="yt-mini-footer">
+      <button type="button" id="yt-player-pick-btn" class="pick-btn yt-mini-pick-btn"></button>
+      <a id="yt-player-ext-link" class="drawer-ext-btn" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openOnYoutubeShort">YouTube ↗</a>
+    </div>
+  </aside>
 
   <!-- 底部常駐「3 格黑膠選票槽」Crate Dock -->
   <div class="crate-dock" role="region" aria-label="Selected tracks crate">

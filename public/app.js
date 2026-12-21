@@ -2,7 +2,8 @@
  * 2026 年度 Salsa 音樂獎票選 — 前端互動主程式
  * 關鍵設計決策：
  * 1. 零第三方框架與建置步驟，直接以原生 ES6+ 運作於 GitHub Pages。
- * 2. 試聽播放器採動態掛載 Spotify Embed iframe，關閉即移除節點，確保首屏零額外負載且關閉立即停播。
+ * 2. 預設採點擊封面／按鈕即開的非阻塞浮動 YouTube 全首迷你播放器，全頁僅動態掛載單一 iframe、關閉立即卸載，
+ *    並保留 HTML5 Audio 30 秒速聽作為次要輔助，兼顧首屏零 iframe 負載與邊聽邊滑不斷歌體驗。
  * 3. IG 限動 9:16 Canvas 圖卡內建 CORS 安全降級：若封面圖拒絕跨域讀取導致 tainted canvas，
  *    自動改以向量黑膠碟與排名字體重繪，確保 PNG 下載按鈕在所有瀏覽器皆可成功輸出。
  */
@@ -38,8 +39,8 @@
       heroPlaylistsCta: '瀏覽年度舞池歌單 ↗',
       vinylIdle: (n) => `READY · ${n} TRACKS`,
       vinylPlayingPrefix: 'NOW PLAYING · ',
-      step1Title: '一鍵直接試聽',
-      step1Desc: '每首歌皆提供 Spotify 30 秒秒播與 YouTube 頁內播放，切換歌曲不中斷勾選。',
+      step1Title: '點擊封面聽完整首',
+      step1Desc: '點擊專輯封面或 YouTube 鈕即於浮動迷你視窗播全首，邊聽邊滑、切換篩選都不中斷（亦附 30 秒速聽）。',
       step2Title: '放入 3 格黑膠槽',
       step2Desc: '可依曲風篩選或搜尋歌名藝人，選出剛滿 3 首年度最愛。',
       step3Title: '領取 IG 限動圖卡',
@@ -63,9 +64,17 @@
       playSpotifyBtn: 'Spotify 30s',
       playPreviewBtn: '30s 試聽',
       pauseSpotifyBtn: '暫停試聽',
-      playYoutubeBtn: 'YouTube',
-      switchToYoutube: '▶ YouTube',
+      playYoutubeBtn: 'YouTube 全首',
+      stopYoutubeBtn: '停止播放',
+      switchToYoutube: '▶ YouTube 全首',
       openOnYoutube: '在 YouTube 開啟 ↗',
+      openOnYoutubeShort: 'YouTube ↗',
+      ytMiniKicker: 'YOUTUBE · 全首播放',
+      ytMinimizeLabel: '縮小影片（保持播放）',
+      ytExpandLabel: '展開影片',
+      ytCloseLabel: '關閉並停止播放',
+      coverPlayAria: (title) => `播放 YouTube 完整版：${title}`,
+      coverStopAria: (title) => `停止播放：${title}`,
       closeBtn: '關閉',
       errPreviewFailed: '這首歌的 30 秒試聽暫時無法播放，幫你準備好 YouTube 完整版。',
       pickBtn: '選入選票',
@@ -172,8 +181,8 @@
       heroPlaylistsCta: 'Curated Social Playlists ↗',
       vinylIdle: (n) => `READY · ${n} TRACKS`,
       vinylPlayingPrefix: 'NOW PLAYING · ',
-      step1Title: '1-Click Instant Preview',
-      step1Desc: 'Play Spotify 30s previews instantly or launch YouTube full tracks inside the page without losing your picks.',
+      step1Title: 'Click Cover for Full Track',
+      step1Desc: 'Tap any cover or YouTube button to play the full track in a floating mini player while browsing and voting (30s preview also available).',
       step2Title: 'Fill the 3-Slot Crate',
       step2Desc: 'Filter by style or search artist/title, then lock in your exact 3 favorites.',
       step3Title: 'Get Your Story Card',
@@ -197,9 +206,17 @@
       playSpotifyBtn: 'Spotify 30s',
       playPreviewBtn: '30s Preview',
       pauseSpotifyBtn: 'Pause',
-      playYoutubeBtn: 'YouTube',
-      switchToYoutube: '▶ YouTube',
+      playYoutubeBtn: 'YouTube Full',
+      stopYoutubeBtn: 'Stop',
+      switchToYoutube: '▶ YouTube Full',
       openOnYoutube: 'Open on YouTube ↗',
+      openOnYoutubeShort: 'YouTube ↗',
+      ytMiniKicker: 'YOUTUBE · FULL TRACK',
+      ytMinimizeLabel: 'Minimize video (keep playing)',
+      ytExpandLabel: 'Expand video',
+      ytCloseLabel: 'Close and stop playback',
+      coverPlayAria: (title) => `Play full track on YouTube: ${title}`,
+      coverStopAria: (title) => `Stop playback: ${title}`,
       closeBtn: 'Close',
       errPreviewFailed: '30s preview failed to play here. Try the YouTube button for the full track.',
       pickBtn: 'Add to Crate',
@@ -367,6 +384,7 @@
     playingTrackId: null,
     playingMode: null, // 'spotify' | 'youtube' | null
     isAudioPlaying: false,
+    ytCollapsed: false,
     submittedBallot: null,
     connectionCountry: null,
     activeOptionIdx: -1,
@@ -567,6 +585,10 @@
     }
 
     updateVinylStatus();
+    syncYoutubeCollapseState();
+    if (state.playingMode === 'youtube' && state.playingTrackId) {
+      syncYoutubePickButton(state.playingTrackId);
+    }
     renderRegionChips();
     syncCountryInputDisplay();
     renderTracks();
@@ -696,6 +718,15 @@
     img.loading = 'lazy';
     img.decoding = 'async';
 
+    const coverPlayBtn = document.createElement('button');
+    coverPlayBtn.type = 'button';
+    coverPlayBtn.className = 'cover-play-btn';
+    const coverPlayBadge = document.createElement('span');
+    coverPlayBadge.className = 'cover-play-badge';
+    coverPlayBadge.setAttribute('aria-hidden', 'true');
+    coverPlayBtn.appendChild(coverPlayBadge);
+    coverPlayBtn.addEventListener('click', () => toggleYoutubePlayer(track));
+
     const rankBadge = document.createElement('span');
     rankBadge.className = 'picked-rank-badge';
     rankBadge.setAttribute('aria-hidden', 'true');
@@ -707,7 +738,7 @@
     progFill.className = 'cover-progress-fill';
     progTrack.appendChild(progFill);
 
-    coverStage.append(peek, img, rankBadge, progTrack);
+    coverStage.append(peek, img, coverPlayBtn, rankBadge, progTrack);
 
     // 曲名、藝人與專輯
     const info = document.createElement('div');
@@ -751,9 +782,10 @@
     ytBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>';
     const ytLabel = document.createElement('span');
     ytBtn.appendChild(ytLabel);
-    ytBtn.addEventListener('click', () => openYoutubePlayer(track));
+    ytBtn.addEventListener('click', () => toggleYoutubePlayer(track));
 
-    mediaRow.append(spBtn, ytBtn);
+    // YouTube 全首放第一位作為預設推薦，30s 速聽放右側輔助
+    mediaRow.append(ytBtn, spBtn);
 
     // 選票操作按鈕列
     const actions = document.createElement('div');
@@ -778,6 +810,8 @@
     return {
       card,
       awardBadge,
+      coverPlayBtn,
+      coverPlayBadge,
       rankBadge,
       progFill,
       spBtn,
@@ -798,7 +832,18 @@
 
     entry.card.classList.toggle('is-selected', isSelected);
     entry.card.classList.toggle('is-playing', isPlaying);
+    entry.card.classList.toggle('is-playing-youtube', isPlayingYoutube);
+    entry.card.classList.toggle('is-playing-spotify', isPlayingSpotify);
     entry.card.classList.toggle('is-locked', isLockedAll || (isFull && !isSelected));
+
+    entry.coverPlayBtn.setAttribute('aria-pressed', isPlayingYoutube ? 'true' : 'false');
+    entry.coverPlayBtn.setAttribute(
+      'aria-label',
+      isPlayingYoutube ? t('coverStopAria', track.title) : t('coverPlayAria', track.title)
+    );
+    entry.coverPlayBadge.innerHTML = isPlayingYoutube
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="8,5 20,12 8,19"/></svg>';
 
     entry.rankBadge.textContent = isSelected ? String(rankIdx + 1) : '';
 
@@ -822,7 +867,11 @@
 
     entry.ytBtn.classList.toggle('is-active', isPlayingYoutube);
     entry.ytBtn.setAttribute('aria-pressed', isPlayingYoutube ? 'true' : 'false');
-    entry.ytLabel.textContent = t('playYoutubeBtn');
+    entry.ytBtn.setAttribute(
+      'aria-label',
+      `${isPlayingYoutube ? t('stopYoutubeBtn') : t('playYoutubeBtn')} ${track.title}`
+    );
+    entry.ytLabel.textContent = isPlayingYoutube ? `■ ${t('stopYoutubeBtn')}` : t('playYoutubeBtn');
 
     entry.pickBtn.disabled = disablePick;
     entry.pickBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
@@ -900,6 +949,9 @@
     saveDraft();
     renderTracks();
     updateCrateDock();
+    if (state.playingMode === 'youtube' && state.playingTrackId) {
+      syncYoutubePickButton(state.playingTrackId);
+    }
   }
 
   // 更新底部 3 格黑膠選票槽
@@ -970,8 +1022,8 @@
       return;
     }
 
-    // 若 YouTube 正在播放，先關閉以防雙軌重疊
-    if (el.youtubeDialog.open) {
+    // 若 YouTube 迷你播放器正在開啟，先關閉以防雙軌重疊
+    if (state.playingMode === 'youtube') {
       closeYoutubePlayer();
     }
 
@@ -1043,7 +1095,15 @@
     renderTracks();
   }
 
-  // 1-Click YouTube 頁內自動播放視窗（初始零 iframe，關閉即卸載停播）
+  function toggleYoutubePlayer(track) {
+    if (state.playingMode === 'youtube' && state.playingTrackId === track.id) {
+      closeYoutubePlayer();
+      return;
+    }
+    openYoutubePlayer(track);
+  }
+
+  // 非阻塞浮動 YouTube 全首迷你播放器（初始零 iframe，關閉即卸載停播）
   function openYoutubePlayer(track) {
     // 若 HTML5 Audio 正在播放，立即停播以免聲音重疊
     if (state.playingMode === 'spotify' || !audio.paused) {
@@ -1052,13 +1112,14 @@
 
     state.playingTrackId = track.id;
     state.playingMode = 'youtube';
-    el.ytDialogTitle.textContent = track.title;
-    el.ytDialogArtist.textContent = track.artist;
-    el.ytDialogExtLink.href = track.youtubeId
+    el.ytPlayerTitle.textContent = track.title;
+    el.ytPlayerArtist.textContent = track.artist;
+    el.ytPlayerExtLink.href = track.youtubeId
       ? `https://www.youtube.com/watch?v=${track.youtubeId}`
       : `https://www.youtube.com/results?search_query=${encodeURIComponent(`${track.artist} ${track.title} salsa`)}`;
 
     syncYoutubePickButton(track.id);
+    syncYoutubeCollapseState();
 
     el.ytEmbedSlot.innerHTML = '';
     if (track.youtubeId) {
@@ -1066,15 +1127,36 @@
       iframe.src = `https://www.youtube-nocookie.com/embed/${track.youtubeId}?autoplay=1&playsinline=1&rel=0`;
       iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       iframe.allowFullscreen = true;
+      // 明確送出同源 referrer，避免嚴格來源策略觸發 YouTube 嵌入錯誤 153
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       iframe.title = `${track.title} — YouTube`;
       el.ytEmbedSlot.appendChild(iframe);
     }
 
-    if (!el.youtubeDialog.open) {
-      el.youtubeDialog.showModal();
-    }
+    el.ytMiniPlayer.hidden = false;
+    document.body.classList.add('has-yt-player');
+    document.body.classList.toggle('has-yt-player-collapsed', state.ytCollapsed);
     updateVinylStatus();
     renderTracks();
+  }
+
+  function syncYoutubeCollapseState() {
+    if (!el.ytMiniPlayer) return;
+    el.ytMiniPlayer.classList.toggle('is-collapsed', state.ytCollapsed);
+    el.ytPlayerCollapse.setAttribute('aria-expanded', state.ytCollapsed ? 'false' : 'true');
+    el.ytPlayerCollapse.textContent = state.ytCollapsed ? '▴' : '▾';
+    const collapseLabel = state.ytCollapsed ? t('ytExpandLabel') : t('ytMinimizeLabel');
+    el.ytPlayerCollapse.setAttribute('aria-label', collapseLabel);
+    el.ytPlayerCollapse.title = collapseLabel;
+    el.ytPlayerClose.setAttribute('aria-label', t('ytCloseLabel'));
+    if (!el.ytMiniPlayer.hidden) {
+      document.body.classList.toggle('has-yt-player-collapsed', state.ytCollapsed);
+    }
+  }
+
+  function toggleYoutubeCollapse() {
+    state.ytCollapsed = !state.ytCollapsed;
+    syncYoutubeCollapseState();
   }
 
   function syncYoutubePickButton(trackId) {
@@ -1082,24 +1164,23 @@
     const isSelected = rankIdx !== -1;
     const isLockedAll = Boolean(state.submittedBallot);
     const isFull = state.selectedIds.length >= state.maxPicks;
-    el.ytDialogPickBtn.disabled = isLockedAll || (!isSelected && isFull);
+    el.ytPlayerPickBtn.disabled = isLockedAll || (!isSelected && isFull);
     if (isSelected) {
-      el.ytDialogPickBtn.textContent = `✓ ${t('pickedBtn', rankIdx + 1)}`;
+      el.ytPlayerPickBtn.textContent = `✓ ${t('pickedBtn', rankIdx + 1)}`;
     } else if (isFull && !isLockedAll) {
-      el.ytDialogPickBtn.textContent = t('lockedBtn');
+      el.ytPlayerPickBtn.textContent = t('lockedBtn');
     } else {
-      el.ytDialogPickBtn.textContent = `+ ${t('pickBtn')}`;
+      el.ytPlayerPickBtn.textContent = `+ ${t('pickBtn')}`;
     }
   }
 
   function closeYoutubePlayer() {
     el.ytEmbedSlot.innerHTML = '';
+    el.ytMiniPlayer.hidden = true;
+    document.body.classList.remove('has-yt-player', 'has-yt-player-collapsed');
     if (state.playingMode === 'youtube') {
       state.playingTrackId = null;
       state.playingMode = null;
-    }
-    if (el.youtubeDialog.open) {
-      el.youtubeDialog.close();
     }
     updateVinylStatus();
     renderTracks();
@@ -1265,6 +1346,9 @@
       renderTracks();
       updateCrateDock();
       updateBanners();
+      if (state.playingMode === 'youtube' && state.playingTrackId) {
+        syncYoutubePickButton(state.playingTrackId);
+      }
       await openThanksAndRenderCard();
     } catch (err) {
       el.confirmError.textContent = err.code === 'DUPLICATE' ? t('errDuplicate') : t('errNetwork');
@@ -1967,25 +2051,12 @@
 
     el.audioBarClose.addEventListener('click', stopAndCloseAudioBar);
 
-    // YouTube Modal 控制事件
-    el.ytDialogCloseX.addEventListener('click', closeYoutubePlayer);
-    el.ytDialogCloseBtn.addEventListener('click', closeYoutubePlayer);
-    el.ytDialogPickBtn.addEventListener('click', () => {
+    // 浮動 YouTube 迷你播放器控制事件
+    el.ytPlayerCollapse.addEventListener('click', toggleYoutubeCollapse);
+    el.ytPlayerClose.addEventListener('click', closeYoutubePlayer);
+    el.ytPlayerPickBtn.addEventListener('click', () => {
       if (!state.playingTrackId) return;
       toggleTrackSelection(state.playingTrackId);
-      syncYoutubePickButton(state.playingTrackId);
-    });
-    el.youtubeDialog.addEventListener('click', (evt) => {
-      if (evt.target === el.youtubeDialog) closeYoutubePlayer();
-    });
-    el.youtubeDialog.addEventListener('close', () => {
-      el.ytEmbedSlot.innerHTML = '';
-      if (state.playingMode === 'youtube') {
-        state.playingTrackId = null;
-        state.playingMode = null;
-        updateVinylStatus();
-        renderTracks();
-      }
     });
 
     // 國家搜尋 Combobox（支援 IME 組字與鍵盤操作）
@@ -2056,6 +2127,9 @@
       renderTracks();
       updateCrateDock();
       updateBanners();
+      if (state.playingMode === 'youtube' && state.playingTrackId) {
+        syncYoutubePickButton(state.playingTrackId);
+      }
       showToast(t('toastDemoReset'));
     });
 
@@ -2120,14 +2194,14 @@
     el.audioBarYtBtn = document.getElementById('audio-bar-yt-btn');
     el.audioBarSpotifyLink = document.getElementById('audio-bar-spotify-link');
     el.audioBarClose = document.getElementById('audio-bar-close');
-    el.youtubeDialog = document.getElementById('youtube-dialog');
-    el.ytDialogTitle = document.getElementById('yt-dialog-title');
-    el.ytDialogArtist = document.getElementById('yt-dialog-artist');
+    el.ytMiniPlayer = document.getElementById('yt-mini-player');
+    el.ytPlayerTitle = document.getElementById('yt-player-title');
+    el.ytPlayerArtist = document.getElementById('yt-player-artist');
     el.ytEmbedSlot = document.getElementById('yt-embed-slot');
-    el.ytDialogPickBtn = document.getElementById('yt-dialog-pick-btn');
-    el.ytDialogExtLink = document.getElementById('yt-dialog-ext-link');
-    el.ytDialogCloseX = document.getElementById('yt-dialog-close-x');
-    el.ytDialogCloseBtn = document.getElementById('yt-dialog-close-btn');
+    el.ytPlayerPickBtn = document.getElementById('yt-player-pick-btn');
+    el.ytPlayerExtLink = document.getElementById('yt-player-ext-link');
+    el.ytPlayerCollapse = document.getElementById('yt-player-collapse');
+    el.ytPlayerClose = document.getElementById('yt-player-close');
     el.crateSlots = document.getElementById('crate-slots');
     el.crateStatusMain = document.getElementById('crate-status-main');
     el.crateStatusSub = document.getElementById('crate-status-sub');
