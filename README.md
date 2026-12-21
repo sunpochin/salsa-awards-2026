@@ -1,0 +1,54 @@
+# 2026 Salsa Music Award Voting App
+
+2026 年度 Salsa 音樂獎票選網站，部署於 **Cloudflare Pages + Pages Functions + D1 SQLite**。
+
+- **正式網址**：https://salsa-awards-2026.pages.dev
+- **候選名單來源**：整理自 2026 年發行並收錄於 SunPoChin (Pachinko) 現場播歌歌單之 20 首 Salsa、Timba、Son 與 Charanga 曲目。
+
+## 核心特色
+
+- **單輪無須登入票選**：從 20 首 2026 新曲選出 3 首，送出後由 Cloudflare Pages Functions 寫入 D1，搭配 HttpOnly Cookie 與 `UNIQUE(voter_token)` 防止同一瀏覽器重複投票。
+- **Vinyl Club Editorial 介面**：午夜黑膠炭灰＋陶紅＋暖銅金視覺風格，配備 3 格黑膠選票槽、曲風篩選膠囊、去除重音符號的即時搜尋，以及投後 9:16 IG 限動 Top 3 分享圖卡。
+- **輕量頁內試聽**：初始 HTML 零 `<iframe>`，點擊封面播放後才動態掛載 Spotify Embed 抽屜，關閉立即卸載停播。
+- **雙語切換與邊緣地區偵測**：支援繁體中文／English 即時切換，並顯示 Cloudflare 邊緣偵測的連線地區。
+
+## 專案結構
+
+```text
+salsa-awards-2026/
+├── public/                 # Cloudflare Pages 靜態前端
+│   ├── index.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── config.js
+│   ├── tracks.json         # 20 首入圍曲目（可直接抽換）
+│   └── favicon.svg
+├── functions/
+│   └── api/
+│       └── ballot.js       # GET/POST /api/ballot（D1 + HttpOnly Cookie）
+├── migrations/
+│   └── 0001_init.sql       # D1 ballots 資料表 schema
+├── scripts/
+│   └── tally.sh            # 管理者唯讀計票查詢腳本
+├── tests/
+│   └── ballot-api.test.mjs # Node 內建 test runner API 單元測試
+├── wrangler.jsonc
+└── TECHNICAL.md
+```
+
+## 常用指令
+
+```bash
+# 執行 API 單元測試
+node --test tests/ballot-api.test.mjs
+
+# 部署至 Cloudflare Pages
+npx wrangler pages deploy public --project-name salsa-awards-2026 --branch main
+
+# 查詢 D1 即時總票數、曲目排行與地區分布（唯讀）
+./scripts/tally.sh
+```
+
+## 抽換入圍曲目
+
+直接修改 `public/tracks.json` 中的曲目陣列，並同步更新 `functions/api/ballot.js` 中的 `VALID_TRACK_IDS` 後重新部署即可。
