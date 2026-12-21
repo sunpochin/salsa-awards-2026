@@ -34,9 +34,13 @@ export const OFFICIAL_TRACK_REFS = [
   { id: 'besame-bonito-salsa-version', artist: 'Carmen DeLeon, Sergio George', title: 'Besame Bonito - Salsa Version', spotifyId: '4r1hTJRAH30yJdqMaLBpey', youtubeId: '3M80EVlKM0o' },
   { id: 'borracho', artist: 'Alexis Valdés, Alexander Abreu', title: 'Borracho', spotifyId: '7muOJSqoQ23H6bN0CmKjvj', youtubeId: '9ckdhVsOGDc' },
   { id: 'cambiare', artist: 'Luis Fonsi, Feid', title: 'CAMBIARÉ', spotifyId: '0DHkA97Q6SWz7uanmsCy8u', youtubeId: 'GjZ0Mr1awig' },
+  { id: 'cepillo-y-pasta', artist: 'Maykel Blanco y su Salsa Mayor', title: 'Cepillo y Pasta', spotifyId: null, youtubeId: '_B_Ye6owujE' },
   { id: 'charangueando-con-la-orquesta-fuego', artist: 'Orchestra Fuego', title: 'Charangueando Con La Orquesta Fuego', spotifyId: '0G6asffOVFFqmLYBPQ4c40', youtubeId: '-MhZGPddmnY' },
   { id: 'como-en-el-idilio', artist: 'Marc Anthony, NATHY PELUSO', title: 'Como en el Idilio', spotifyId: '3a4qpvbWmBF82u72x3nBOZ', youtubeId: 'OYtHvS7n7ic' },
+  { id: 'cronica-de-un-viejo-amor', artist: "Leo D'barrio", title: 'Crónica de un viejo amor', spotifyId: null, youtubeId: 'D0HaquCmJ1c' },
+  { id: 'de-cali-pegao', artist: 'LA LLAVE', title: 'De Cali Pegao', spotifyId: null, youtubeId: '77n58u7pGtg' },
   { id: 'demasiado-fuerte', artist: 'MARIANA Y LA MAKYNARIA, Camilo Bonne', title: 'Demasiado Fuerte', spotifyId: '27lEpanrPk7rEbJxAM7WqJ', youtubeId: 'EsN773Y-TG0' },
+  { id: 'elegia-para-un-corazon', artist: 'Eduardo Moreno & Okocán', title: 'Elegía Para Un Corazón', spotifyId: null, youtubeId: 'ac_jIEGNREA' },
   { id: 'escucha-este-son-montuno', artist: 'La Maxima 79, DJ Fabrizio Zoro', title: 'Escucha Este Son Montuno', spotifyId: '7lb9jeaUxvf0dS3t6NEOSQ', youtubeId: 'sRzZlRT4tN8' },
   { id: 'everybody-wants-salsa', artist: 'Guayacán Orquesta', title: 'Everybody Wants Salsa', spotifyId: '0xhHN5slZEB4DUxXdtnnom', youtubeId: 'Mo1pw34-qPA' },
   { id: 'fantasia', artist: 'Alexander Abreu, Havana D’Primera', title: 'Fantasía', spotifyId: '65MTKBhgSvgFrp1WCQcM4p', youtubeId: 'PZiFfBwfID4' },
@@ -44,25 +48,39 @@ export const OFFICIAL_TRACK_REFS = [
   { id: 'goza-mi-ritmo', artist: 'Dj Moreno salsa', title: "GOZA MI RITMO (Salsa Pa'l Bailador)", spotifyId: '46DgXbvnnqJjrGCRJLwuUK', youtubeId: 'PysVNbmZ_nY' },
   { id: 'idilio', artist: "Neutro Shorty, Oscar D'León", title: 'Idilio', spotifyId: '3dk6l75ljYtal64pun5mtr', youtubeId: '9LJQ96l_Ap0' },
   { id: 'invicto', artist: 'Charlie Cruz', title: 'Invicto', spotifyId: '240Zxkdg3jdZbVeDLHnbAg', youtubeId: 'Do7B5XcXex4' },
+  { id: 'la-lucha', artist: 'La Excelencia, Mr Sonic & Eddy Zervigon', title: 'La Lucha', spotifyId: null, youtubeId: 'rJgktqc5hW4' },
   { id: 'la-piragua', artist: 'ALBERTO PUERTO, Eduardo Moreno & Okocán', title: 'La Piragua', spotifyId: '58PHjSoDIJqTlvHhslaBEm', youtubeId: 'XqJnanyRiIM' },
+  { id: 'la-reina-del-tambor', artist: 'Aymée Nuviola & QUEEN DAY', title: 'La Reina del Tambor', spotifyId: null, youtubeId: 'dlLPMuzNGpM' },
   { id: 'latino', artist: 'Yeisy Rojas, Manolito Simonet, Ricardo Amaray', title: 'Latino (feat. Manolito Simonet & Ricardo Amaray)', spotifyId: '6kJw701Yog0XbWzKrUpkEL', youtubeId: '8QONMd6NocQ' },
+  { id: 'llego-la-puertorriquena', artist: 'Don Perignon & La Puertorriqueña', title: 'Llegó La Puertorriqueña', spotifyId: null, youtubeId: 'NZk4FuO2JF0' },
+  { id: 'mambo-zambo', artist: 'Carlos Pérez y Su Orquesta', title: 'MAMBO ZAMBO', spotifyId: null, youtubeId: 'Hw-fHs7xmUg' },
+  { id: 'me-quede', artist: 'Colectivo Manteca', title: 'Me Quedé (feat. Jan Félix Quintana)', spotifyId: null, youtubeId: 'yKsMalKG64s' },
   { id: 'mi-buen-amor', artist: 'Tony Succar, Jolie', title: 'Mi Buen Amor', spotifyId: '7Emo4ftcw5CceRmWWMSBTF', youtubeId: 'bnK9uCWMguM' },
+  { id: 'mi-melao', artist: 'Dj Lindo', title: 'Mi Melao (feat. Nestor Pacheco)', spotifyId: null, youtubeId: 'mh1bENbyJxY' },
   { id: 'mia-salsa-version', artist: 'Grupo Contento', title: 'Mia - Salsa Versión', spotifyId: '1PC1dH2irRRQ5bStuAeSgF', youtubeId: 'w7kiBiHyWZQ' },
   { id: 'moonlit-caribbean-night', artist: 'Mark Towns', title: 'Moonlit Caribbean Night', spotifyId: '41eWyFVzV7pxhnP9egqwQv', youtubeId: 'LygAPVW8hlE' },
   { id: 'nada-que-me-pagan', artist: 'La-33, Juan Pablo Vega', title: 'Nada Que Me Pagan', spotifyId: '4pH4hyu6sNdcZBCllIbo1u', youtubeId: 'ly2HdVWuZ_M' },
   { id: 'no-es-tarde-pal-son', artist: 'Manana Club, Yosander Estevez', title: "No Es Tarde Pa'l Son'", spotifyId: '3StCo8bCVRDkgcv5KWBSPe', youtubeId: 'Zv2EZIi8KyQ' },
   { id: 'noche-de-amor', artist: 'DJ Henrix', title: 'Noche De Amor', spotifyId: '6NWbAg55cLW2NoZ891XWSY', youtubeId: 'ul6l4FNv-Ms' },
   { id: 'nombre-y-apellido', artist: 'Luis Enrique, De La Ghetto', title: 'Nombre y Apellido', spotifyId: '0a89Geue5u7WVC0HnB6cOR', youtubeId: '2barD5vkRJs' },
+  { id: 'oiga-mire-vea-guayacan', artist: 'Guayacán Orquesta', title: 'Oiga, Miré, Vea - Guayacán', spotifyId: null, youtubeId: 'xm9T4PbzTTs' },
   { id: 'pasion-mundial', artist: 'Cuba Libre Son Band', title: 'Pasión Mundial', spotifyId: '584jwpDZR3lxru6HFwMRer', youtubeId: 'kCgeiLmSuNs' },
   { id: 'periodico-de-ayer', artist: 'Niña Pastori', title: 'Periódico de ayer', spotifyId: '51ynmw58ulwFtMkQAwQSLK', youtubeId: 'NPkDWllvr10' },
+  { id: 'que-le-digo-al-amor', artist: 'El Niño y La Verdad & Lenier', title: 'QUE LE DIGO AL AMOR', spotifyId: null, youtubeId: '2vKOvxd2AJU' },
+  { id: 'quien', artist: 'Daniela Darcourt', title: 'Quién', spotifyId: null, youtubeId: 'eevUmmq2G8s' },
+  { id: 'quiero-parranda', artist: 'Victor Manuelle & José Alberto "El Canario"', title: 'Quiero Parranda (Versión 2026)', spotifyId: null, youtubeId: 'MOcE4DIpHnE' },
   { id: 'realidad-es', artist: 'Grupo Niche', title: 'Realidad-Es', spotifyId: '6uVysg0pDcgNl4LOIpG8Kt', youtubeId: 'xZjQMLP-1MY' },
+  { id: 'sincronia', artist: 'Nikki Alva', title: 'Sincronía', spotifyId: null, youtubeId: '68yUyAGOvI8' },
+  { id: 'son-go', artist: 'Rafa Tena & Alain Pérez', title: 'SON & GO', spotifyId: null, youtubeId: 'TH9brvnh9MA' },
+  { id: 'sonerito-guarachero', artist: 'Rafi Marrero y Su Orquesta', title: 'SONERITO GUARACHERO', spotifyId: null, youtubeId: '6ihbfJEW-II' },
   { id: 'te-voy-a-dar-candela', artist: 'Dj Ricky Campanelli, Ariel Arguelles', title: 'TE VOY A DAR CANDELA', spotifyId: '3oOPMtHybDvgKqi1gqKYy6', youtubeId: 'g3dvMxo90uA' },
   { id: 'toki-no-nagare-ni-mi-o-makase', artist: 'Tony Succar, Mimy Succar', title: 'Toki no Nagare ni Mi o Makase', spotifyId: '2lAgFL0Vh2UlcOimU8uaLZ', youtubeId: '4yGB2AKN3cQ' },
-  { id: 'un-consejo', artist: 'Neutro Shorty, Gilberto Santa Rosa', title: 'Un Consejo', spotifyId: '2W4axaQ0cAiEYn9FFvrnXk', youtubeId: '1M8n391NE4M' }
+  { id: 'un-consejo', artist: 'Neutro Shorty, Gilberto Santa Rosa', title: 'Un Consejo', spotifyId: '2W4axaQ0cAiEYn9FFvrnXk', youtubeId: '1M8n391NE4M' },
+  { id: 'yo-te-sigo', artist: 'Timbalive & Jimmy Rodriguez', title: 'Yo Te Sigo', spotifyId: null, youtubeId: 'bN73UcBxAAM' }
 ];
 
-export const OFFICIAL_SPOTIFY_IDS = new Set(OFFICIAL_TRACK_REFS.map((t) => t.spotifyId));
-export const OFFICIAL_YOUTUBE_IDS = new Set(OFFICIAL_TRACK_REFS.map((t) => t.youtubeId));
+export const OFFICIAL_SPOTIFY_IDS = new Set(OFFICIAL_TRACK_REFS.map((t) => t.spotifyId).filter(Boolean));
+export const OFFICIAL_YOUTUBE_IDS = new Set(OFFICIAL_TRACK_REFS.map((t) => t.youtubeId).filter(Boolean));
 
 export function normalizeNominationText(value) {
   return String(value || '')

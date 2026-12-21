@@ -10,7 +10,7 @@
 
 export const VOTER_COOKIE_NAME = 'sma2026_voter';
 
-// 保留原本 20 首、第 27 屆 Latin Grammy 補入的 4 首，加上站內新曲樂評庫補入的 8 首（共 32 首），確保既有 D1 選票回執仍可正常對應
+// 保留原本 20 首、Latin Grammy 4 首、站內新曲樂評 8 首與 2026 下半年／區域舞圈擴編 18 首（共 50 首），確保既有 D1 選票回執仍可正常對應
 export const VALID_TRACK_IDS = new Set([
   '5-minutos',
   'aqui-se-baila-de-to',
@@ -19,9 +19,13 @@ export const VALID_TRACK_IDS = new Set([
   'besame-bonito-salsa-version',
   'borracho',
   'cambiare',
+  'cepillo-y-pasta',
   'charangueando-con-la-orquesta-fuego',
   'como-en-el-idilio',
+  'cronica-de-un-viejo-amor',
+  'de-cali-pegao',
   'demasiado-fuerte',
+  'elegia-para-un-corazon',
   'escucha-este-son-montuno',
   'everybody-wants-salsa',
   'fantasia',
@@ -29,21 +33,35 @@ export const VALID_TRACK_IDS = new Set([
   'goza-mi-ritmo',
   'idilio',
   'invicto',
+  'la-lucha',
   'la-piragua',
+  'la-reina-del-tambor',
   'latino',
+  'llego-la-puertorriquena',
+  'mambo-zambo',
+  'me-quede',
   'mi-buen-amor',
+  'mi-melao',
   'mia-salsa-version',
   'moonlit-caribbean-night',
   'nada-que-me-pagan',
   'no-es-tarde-pal-son',
   'noche-de-amor',
   'nombre-y-apellido',
+  'oiga-mire-vea-guayacan',
   'pasion-mundial',
   'periodico-de-ayer',
+  'que-le-digo-al-amor',
+  'quien',
+  'quiero-parranda',
   'realidad-es',
+  'sincronia',
+  'son-go',
+  'sonerito-guarachero',
   'te-voy-a-dar-candela',
   'toki-no-nagare-ni-mi-o-makase',
-  'un-consejo'
+  'un-consejo',
+  'yo-te-sigo'
 ]);
 
 export function parseCookies(header) {

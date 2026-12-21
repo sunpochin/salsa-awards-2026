@@ -61,6 +61,7 @@
       matchCount: (n) => `${n} 首符合篩選`,
       emptyFiltered: '找不到符合條件的曲目，試試清除搜尋關鍵字或切換曲風。',
       playSpotifyBtn: 'Spotify 30s',
+      playPreviewBtn: '30s 試聽',
       pauseSpotifyBtn: '暫停試聽',
       playYoutubeBtn: 'YouTube',
       switchToYoutube: '▶ YouTube',
@@ -117,7 +118,7 @@
       nomKicker: 'COMMUNITY RADAR · 2026',
       nomTitle: '2026 遺珠提名池',
       nomOpenBtn: '＋ 提名 2026 遺珠',
-      nomDesc: '發現 2026 年發行卻沒在 32 首名單內的 Salsa、Timba、Son 或 Charanga 嗎？歡迎貼上 Spotify / YouTube 連結提名，或幫舞友的遺珠按 +1 附議！',
+      nomDesc: (n) => `發現 2026 年發行卻沒在 ${n} 首名單內的 Salsa、Timba、Son 或 Charanga 嗎？歡迎貼上 Spotify / YouTube 連結提名，或幫舞友的遺珠按 +1 附議！`,
       nomEmpty: '目前還沒有遺珠提名，歡迎搶頭香推薦你心中的 2026 遺珠！',
       nomSupportBtn: (cnt) => `+1 附議 (${cnt})`,
       nomSupportedBtn: (cnt) => `✓ 已附議 (${cnt})`,
@@ -149,7 +150,7 @@
       nomErrEmptyUrl: '請先貼上 Spotify 或 YouTube 連結再按自動帶入。',
       nomErrResolve: '無法自動讀取這條連結，你可以直接手動輸入歌名與藝人。',
       nomErrRequired: '請填寫曲名與藝人，並勾選確認為 2026 年首次發行。',
-      nomErrOfficial: '這首歌已經在正式 32 首票選名單裡面囉！可以直接在上方投票。',
+      nomErrOfficial: (n) => `這首歌已經在正式 ${n} 首票選名單裡面囉！可以直接在上方投票。`,
       nomErrAlreadySupported: '你已經附議過這首遺珠囉！',
       nomErrRateLimit: '為避免洗版，每個瀏覽器最多可新增 5 首遺珠提名。',
       nomErrInvalidUrl: '請輸入合法的 https:// 音樂連結（例如 Spotify、YouTube、Apple Music 或 Bandcamp）。'
@@ -194,6 +195,7 @@
       matchCount: (n) => `${n} track${n === 1 ? '' : 's'} shown`,
       emptyFiltered: 'No matching tracks. Try clearing your search or switching style pills.',
       playSpotifyBtn: 'Spotify 30s',
+      playPreviewBtn: '30s Preview',
       pauseSpotifyBtn: 'Pause',
       playYoutubeBtn: 'YouTube',
       switchToYoutube: '▶ YouTube',
@@ -250,7 +252,7 @@
       nomKicker: 'COMMUNITY RADAR · 2026',
       nomTitle: 'Missing 2026 Tracks Pool',
       nomOpenBtn: '+ Nominate 2026 Track',
-      nomDesc: 'Know a 2026 Salsa, Timba, Son, or Charanga release not in the 32 nominees? Paste a Spotify or YouTube link to nominate it, or +1 tracks suggested by fellow dancers!',
+      nomDesc: (n) => `Know a 2026 Salsa, Timba, Son, or Charanga release not in the ${n} nominees? Paste a Spotify or YouTube link to nominate it, or +1 tracks suggested by fellow dancers!`,
       nomEmpty: 'No nominations yet. Be the first to suggest a hidden 2026 gem!',
       nomSupportBtn: (cnt) => `+1 Support (${cnt})`,
       nomSupportedBtn: (cnt) => `✓ Supported (${cnt})`,
@@ -282,7 +284,7 @@
       nomErrEmptyUrl: 'Paste a Spotify or YouTube link first.',
       nomErrResolve: 'Could not auto-fill from this link — please enter title and artist manually.',
       nomErrRequired: 'Please enter both title and artist, and confirm 2026 release.',
-      nomErrOfficial: 'This track is already in the official 32 nominees above!',
+      nomErrOfficial: (n) => `This track is already in the official ${n} nominees above!`,
       nomErrAlreadySupported: 'You have already supported this nomination.',
       nomErrRateLimit: 'Limit reached: up to 5 new nominations per browser.',
       nomErrInvalidUrl: 'Please enter a valid https:// music link (Spotify, YouTube, Apple Music, or Bandcamp).'
@@ -547,7 +549,7 @@
     });
 
     // 依 tracks.json 實際長度動態帶入首數，日後增減入圍曲目無須逐處修改前端文案
-    const trackCount = state.tracks.length || 32;
+    const trackCount = state.tracks.length || 50;
     document.querySelectorAll('[data-i18n]').forEach((node) => {
       node.textContent = t(node.dataset.i18n, trackCount);
     });
@@ -624,7 +626,7 @@
     } else {
       el.heroVinyl.classList.remove('is-playing');
       el.vinylStatusPill.classList.remove('is-playing');
-      el.vinylStatusText.textContent = t('vinylIdle', state.tracks.length || 32);
+      el.vinylStatusText.textContent = t('vinylIdle', state.tracks.length || 50);
     }
   }
 
@@ -645,6 +647,14 @@
       const hay = normalizeText(`${track.title} ${track.artist} ${track.album} ${STYLE_LABELS[track.style] || ''} ${awardHay}`);
       return hay.includes(q);
     });
+  }
+
+  // 若暫無精確 Spotify Track ID，改連至 Spotify 搜尋結果頁，避免產生無效網址
+  function getSpotifyUrl(track) {
+    if (track && track.spotifyId) {
+      return `https://open.spotify.com/track/${track.spotifyId}`;
+    }
+    return `https://open.spotify.com/search/${encodeURIComponent(`${(track && track.artist) || ''} ${(track && track.title) || ''}`.trim())}`;
   }
 
   function createTrackCard(track) {
@@ -756,7 +766,7 @@
 
     const extLink = document.createElement('a');
     extLink.className = 'spotify-ext-link';
-    extLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
+    extLink.href = getSpotifyUrl(track);
     extLink.target = '_blank';
     extLink.rel = 'noopener noreferrer';
     extLink.setAttribute('aria-label', `Open ${track.title} on Spotify`);
@@ -804,10 +814,11 @@
       entry.awardBadge.title = track.latinGrammy[state.lang] || track.latinGrammy.zh || '';
     }
 
+    const previewLabel = track.spotifyId ? t('playSpotifyBtn') : t('playPreviewBtn');
     entry.spBtn.classList.toggle('is-active', isPlayingSpotify);
     entry.spBtn.setAttribute('aria-pressed', isPlayingSpotify ? 'true' : 'false');
-    entry.spBtn.setAttribute('aria-label', `${isPlayingSpotify ? t('pauseSpotifyBtn') : t('playSpotifyBtn')} ${track.title}`);
-    entry.spLabel.textContent = isPlayingSpotify ? `❚❚ ${t('pauseSpotifyBtn')}` : t('playSpotifyBtn');
+    entry.spBtn.setAttribute('aria-label', `${isPlayingSpotify ? t('pauseSpotifyBtn') : previewLabel} ${track.title}`);
+    entry.spLabel.textContent = isPlayingSpotify ? `❚❚ ${t('pauseSpotifyBtn')}` : previewLabel;
 
     entry.ytBtn.classList.toggle('is-active', isPlayingYoutube);
     entry.ytBtn.setAttribute('aria-pressed', isPlayingYoutube ? 'true' : 'false');
@@ -1009,7 +1020,7 @@
     el.audioBarCover.alt = track.title;
     el.audioBarTitle.textContent = track.title;
     el.audioBarArtist.textContent = track.artist;
-    el.audioBarSpotifyLink.href = `https://open.spotify.com/track/${track.spotifyId}`;
+    el.audioBarSpotifyLink.href = getSpotifyUrl(track);
     el.audioBarToggle.textContent = state.isAudioPlaying ? '❚❚' : '▶';
     const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 30;
     el.audioBarSeek.max = String(dur);
@@ -1658,7 +1669,7 @@
 
   function mapNominationApiError(code) {
     switch (code) {
-      case 'ALREADY_IN_BALLOT': return t('nomErrOfficial');
+      case 'ALREADY_IN_BALLOT': return t('nomErrOfficial', state.tracks.length || 50);
       case 'ALREADY_SUPPORTED': return t('nomErrAlreadySupported');
       case 'RATE_LIMITED': return t('nomErrRateLimit');
       case 'INVALID_URL': return t('nomErrInvalidUrl');

@@ -111,8 +111,21 @@
       "youtubeId": "GjZ0Mr1awig"
     },
     {
-      "id": "charangueando-con-la-orquesta-fuego",
+      "id": "cepillo-y-pasta",
       "catalogNo": "08",
+      "title": "Cepillo y Pasta",
+      "artist": "Maykel Blanco y su Salsa Mayor",
+      "album": "Cepillo y Pasta - Single",
+      "releaseDate": "2026-08-14",
+      "style": "timba",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d6/9a/84/d69a84da-a90e-46ae-faae-3c018340ae09/885288238013.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/f7/01/c8f701a2-a8c6-b5ce-7655-cd556388d360/mzaf_9401662568512784526.plus.aac.p.m4a",
+      "youtubeId": "_B_Ye6owujE"
+    },
+    {
+      "id": "charangueando-con-la-orquesta-fuego",
+      "catalogNo": "09",
       "title": "Charangueando Con La Orquesta Fuego",
       "artist": "Orchestra Fuego",
       "album": "Venimos Con Sandunga",
@@ -125,7 +138,7 @@
     },
     {
       "id": "como-en-el-idilio",
-      "catalogNo": "09",
+      "catalogNo": "10",
       "title": "Como en el Idilio",
       "artist": "Marc Anthony, NATHY PELUSO",
       "album": "Como en el Idilio",
@@ -142,8 +155,34 @@
       }
     },
     {
+      "id": "cronica-de-un-viejo-amor",
+      "catalogNo": "11",
+      "title": "Crónica de un viejo amor",
+      "artist": "Leo D'barrio",
+      "album": "Crónica de un viejo amor - Single",
+      "releaseDate": "2026-12-18",
+      "style": "romantica",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/74/15/77741507-4954-d9b9-21c3-6913bc099d9b/708208582532_cover.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ff/c0/54/ffc05491-f744-522a-b741-08e628c0301e/mzaf_16544464156988413332.plus.aac.p.m4a",
+      "youtubeId": "D0HaquCmJ1c"
+    },
+    {
+      "id": "de-cali-pegao",
+      "catalogNo": "12",
+      "title": "De Cali Pegao",
+      "artist": "LA LLAVE",
+      "album": "De Cali Pegao - Single",
+      "releaseDate": "2026-12-15",
+      "style": "dura",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/00/0e/75/000e7570-7b69-4188-8f75-972938d3b646/713400156955.png/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/60/1d/8c/601d8cf7-9198-26f0-0674-f6ab4324d144/mzaf_8919445040415512514.plus.aac.p.m4a",
+      "youtubeId": "77n58u7pGtg"
+    },
+    {
       "id": "demasiado-fuerte",
-      "catalogNo": "10",
+      "catalogNo": "13",
       "title": "Demasiado Fuerte",
       "artist": "MARIANA Y LA MAKYNARIA, Camilo Bonne",
       "album": "Demasiado Fuerte",
@@ -155,8 +194,21 @@
       "youtubeId": "EsN773Y-TG0"
     },
     {
+      "id": "elegia-para-un-corazon",
+      "catalogNo": "14",
+      "title": "Elegía Para Un Corazón",
+      "artist": "Eduardo Moreno & Okocán",
+      "album": "Elegía Para Un Corazón - Single",
+      "releaseDate": "2026-12-18",
+      "style": "timba",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d9/a9/89/d9a989a3-c61b-a55f-4dea-3e35b9ad0706/8721639882677.png/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/2a/ab/3c2aab81-0938-c793-4e25-882d3cc8db3e/mzaf_16434154734669480492.plus.aac.p.m4a",
+      "youtubeId": "ac_jIEGNREA"
+    },
+    {
       "id": "escucha-este-son-montuno",
-      "catalogNo": "11",
+      "catalogNo": "15",
       "title": "Escucha Este Son Montuno",
       "artist": "La Maxima 79, DJ Fabrizio Zoro",
       "album": "Escucha Este Son Montuno",
@@ -169,7 +221,7 @@
     },
     {
       "id": "everybody-wants-salsa",
-      "catalogNo": "12",
+      "catalogNo": "16",
       "title": "Everybody Wants Salsa",
       "artist": "Guayacán Orquesta",
       "album": "Salsa de Barrio Caleño",
@@ -182,7 +234,7 @@
     },
     {
       "id": "fantasia",
-      "catalogNo": "13",
+      "catalogNo": "17",
       "title": "Fantasía",
       "artist": "Alexander Abreu, Havana D’Primera",
       "album": "Fantasía",
@@ -195,7 +247,7 @@
     },
     {
       "id": "gitana",
-      "catalogNo": "14",
+      "catalogNo": "18",
       "title": "Gitana",
       "artist": "Niña Pastori",
       "album": "Color Fania",
@@ -213,7 +265,7 @@
     },
     {
       "id": "goza-mi-ritmo",
-      "catalogNo": "15",
+      "catalogNo": "19",
       "title": "GOZA MI RITMO (Salsa Pa'l Bailador)",
       "artist": "Dj Moreno salsa",
       "album": "LA SALSA VIVE (Salsa Pa'l Bailador)",
@@ -226,7 +278,7 @@
     },
     {
       "id": "idilio",
-      "catalogNo": "16",
+      "catalogNo": "20",
       "title": "Idilio",
       "artist": "Neutro Shorty, Oscar D'León",
       "album": "El Disco de Salsa",
@@ -239,7 +291,7 @@
     },
     {
       "id": "invicto",
-      "catalogNo": "17",
+      "catalogNo": "21",
       "title": "Invicto",
       "artist": "Charlie Cruz",
       "album": "Invicto",
@@ -256,8 +308,21 @@
       }
     },
     {
+      "id": "la-lucha",
+      "catalogNo": "22",
+      "title": "La Lucha",
+      "artist": "La Excelencia, Mr Sonic & Eddy Zervigon",
+      "album": "20th Anniversary",
+      "releaseDate": "2026-12-18",
+      "style": "dura",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2a/5c/f8/2a5cf89a-840b-b8b3-feb2-08354d2bec71/711641437154.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1f/9b/25/1f9b251a-6655-8a2f-a590-352170cbf4b7/mzaf_16153426465374350290.plus.aac.p.m4a",
+      "youtubeId": "rJgktqc5hW4"
+    },
+    {
       "id": "la-piragua",
-      "catalogNo": "18",
+      "catalogNo": "23",
       "title": "La Piragua",
       "artist": "ALBERTO PUERTO, Eduardo Moreno & Okocán",
       "album": "La Piragua",
@@ -269,8 +334,21 @@
       "youtubeId": "XqJnanyRiIM"
     },
     {
+      "id": "la-reina-del-tambor",
+      "catalogNo": "24",
+      "title": "La Reina del Tambor",
+      "artist": "Aymée Nuviola & QUEEN DAY",
+      "album": "La Reina del Tambor - Single",
+      "releaseDate": "2026-12-18",
+      "style": "timba",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f7/db/f5/f7dbf58a-95bc-dbdf-e024-407e03139fb5/820200998774.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/f7/47/c5f74729-d353-b9e7-122b-1eb3f13c1044/mzaf_13090906493622322392.plus.aac.p.m4a",
+      "youtubeId": "dlLPMuzNGpM"
+    },
+    {
       "id": "latino",
-      "catalogNo": "19",
+      "catalogNo": "25",
       "title": "Latino (feat. Manolito Simonet & Ricardo Amaray)",
       "artist": "Yeisy Rojas, Manolito Simonet, Ricardo Amaray",
       "album": "Inmigrante",
@@ -287,8 +365,47 @@
       }
     },
     {
+      "id": "llego-la-puertorriquena",
+      "catalogNo": "26",
+      "title": "Llegó La Puertorriqueña",
+      "artist": "Don Perignon & La Puertorriqueña",
+      "album": "Llegó La Puertorriqueña - Single",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/66/dc/c6/66dcc6cc-45da-8857-a4a4-cf64a8e076c4/artwork.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/b7/d5/edb7d5ed-920b-1037-4116-5b0d0f7be12e/mzaf_14203350807736387982.plus.aac.p.m4a",
+      "youtubeId": "NZk4FuO2JF0"
+    },
+    {
+      "id": "mambo-zambo",
+      "catalogNo": "27",
+      "title": "MAMBO ZAMBO",
+      "artist": "Carlos Pérez y Su Orquesta",
+      "album": "MAMBO ZAMBO - Single",
+      "releaseDate": "2026-12-11",
+      "style": "charanga",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ac/13/84/ac13846e-27d5-60f8-1dd4-b7b070c1db27/5064159870728_cover.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/f4/75/b9f475d3-740b-500d-2bfc-124e8082b0f3/mzaf_4560122824742017965.plus.aac.p.m4a",
+      "youtubeId": "Hw-fHs7xmUg"
+    },
+    {
+      "id": "me-quede",
+      "catalogNo": "28",
+      "title": "Me Quedé (feat. Jan Félix Quintana)",
+      "artist": "Colectivo Manteca",
+      "album": "Me Quedé (feat. Jan Félix Quintana) - Single",
+      "releaseDate": "2026-12-17",
+      "style": "dura",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c2/e7/09/c2e709b9-6ae7-72b2-962b-a2c42fbcbd79/artwork.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0d/87/43/0d874384-4c37-b088-f5c7-d5c9bd32b431/mzaf_10703682374363118404.plus.aac.p.m4a",
+      "youtubeId": "yKsMalKG64s"
+    },
+    {
       "id": "mi-buen-amor",
-      "catalogNo": "20",
+      "catalogNo": "29",
       "title": "Mi Buen Amor",
       "artist": "Tony Succar, Jolie",
       "album": "ASUCCAR",
@@ -300,8 +417,21 @@
       "youtubeId": "bnK9uCWMguM"
     },
     {
+      "id": "mi-melao",
+      "catalogNo": "30",
+      "title": "Mi Melao (feat. Nestor Pacheco)",
+      "artist": "Dj Lindo",
+      "album": "Blackout (feat. Nestor Pacheco)",
+      "releaseDate": "2026-10-28",
+      "style": "dura",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/29/3d/d1/293dd1d1-398f-baa4-7b19-eea916797d3d/199999761532.png/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0a/32/71/0a327190-dcfb-2ebd-1525-cd67203e4255/mzaf_1950607732867564730.plus.aac.p.m4a",
+      "youtubeId": "mh1bENbyJxY"
+    },
+    {
       "id": "mia-salsa-version",
-      "catalogNo": "21",
+      "catalogNo": "31",
       "title": "Mia - Salsa Versión",
       "artist": "Grupo Contento",
       "album": "Mia (Salsa Versión)",
@@ -314,7 +444,7 @@
     },
     {
       "id": "moonlit-caribbean-night",
-      "catalogNo": "22",
+      "catalogNo": "32",
       "title": "Moonlit Caribbean Night",
       "artist": "Mark Towns",
       "album": "Moonlit Caribbean Night",
@@ -327,7 +457,7 @@
     },
     {
       "id": "nada-que-me-pagan",
-      "catalogNo": "23",
+      "catalogNo": "33",
       "title": "Nada Que Me Pagan",
       "artist": "La-33, Juan Pablo Vega",
       "album": "Nada Que Me Pagan",
@@ -340,7 +470,7 @@
     },
     {
       "id": "no-es-tarde-pal-son",
-      "catalogNo": "24",
+      "catalogNo": "34",
       "title": "No Es Tarde Pa'l Son'",
       "artist": "Manana Club, Yosander Estevez",
       "album": "No Es Tarde Pa'l Son'",
@@ -353,7 +483,7 @@
     },
     {
       "id": "noche-de-amor",
-      "catalogNo": "25",
+      "catalogNo": "35",
       "title": "Noche De Amor",
       "artist": "DJ Henrix",
       "album": "Noche De Amor",
@@ -366,7 +496,7 @@
     },
     {
       "id": "nombre-y-apellido",
-      "catalogNo": "26",
+      "catalogNo": "36",
       "title": "Nombre y Apellido",
       "artist": "Luis Enrique, De La Ghetto",
       "album": "El Alma en Clave",
@@ -383,8 +513,21 @@
       }
     },
     {
+      "id": "oiga-mire-vea-guayacan",
+      "catalogNo": "37",
+      "title": "Oiga, Miré, Vea - Guayacán",
+      "artist": "Guayacán Orquesta",
+      "album": "Guayacán 40 Años Después",
+      "releaseDate": "2026-10-23",
+      "style": "dura",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/c0/b6/ddc0b6bc-377d-35fe-ff1c-43c0eb0de1c3/0.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/8f/a5/c58fa5f3-d0f8-6da8-b7a8-5f3fe7cd14c5/mzaf_10345601436940857589.plus.aac.p.m4a",
+      "youtubeId": "xm9T4PbzTTs"
+    },
+    {
       "id": "pasion-mundial",
-      "catalogNo": "27",
+      "catalogNo": "38",
       "title": "Pasión Mundial",
       "artist": "Cuba Libre Son Band",
       "album": "Pasión Mundial",
@@ -397,7 +540,7 @@
     },
     {
       "id": "periodico-de-ayer",
-      "catalogNo": "28",
+      "catalogNo": "39",
       "title": "Periódico de ayer",
       "artist": "Niña Pastori",
       "album": "Periódico de ayer",
@@ -414,8 +557,47 @@
       }
     },
     {
+      "id": "que-le-digo-al-amor",
+      "catalogNo": "40",
+      "title": "QUE LE DIGO AL AMOR",
+      "artist": "El Niño y La Verdad & Lenier",
+      "album": "QUE LE DIGO AL AMOR - Single",
+      "releaseDate": "2026-03-06",
+      "style": "timba",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/14/99/7e/14997ee5-72e1-beb7-70d2-c56dead54f09/5cd574a8-a178-4f2c-811b-3507f8254640.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/1c/9e/0f1c9ebf-677c-f0ca-89f9-5f90c185ab2d/mzaf_17462999374917509072.plus.aac.p.m4a",
+      "youtubeId": "2vKOvxd2AJU"
+    },
+    {
+      "id": "quien",
+      "catalogNo": "41",
+      "title": "Quién",
+      "artist": "Daniela Darcourt",
+      "album": "Quién - Single",
+      "releaseDate": "2026-01-30",
+      "style": "romantica",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8c/53/30/8c5330c5-280c-fd6f-1fb4-8a1faafbd1eb/0.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/54/1e/fd/541efda4-c498-0164-4f7a-461002244295/mzaf_6838307437745044082.plus.aac.p.m4a",
+      "youtubeId": "eevUmmq2G8s"
+    },
+    {
+      "id": "quiero-parranda",
+      "catalogNo": "42",
+      "title": "Quiero Parranda (Versión 2026)",
+      "artist": "Victor Manuelle & José Alberto \"El Canario\"",
+      "album": "La Parranda Es Nuestra",
+      "releaseDate": "2026-10-22",
+      "style": "dura",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/5c/c6/a2/5cc6a210-4c0b-c7ff-3f14-8fc429361b37/196874708170.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9c/02/03/9c020309-e4fa-4d77-44bc-713868b4f455/mzaf_16323711055355511014.plus.aac.p.m4a",
+      "youtubeId": "MOcE4DIpHnE"
+    },
+    {
       "id": "realidad-es",
-      "catalogNo": "29",
+      "catalogNo": "43",
       "title": "Realidad-Es",
       "artist": "Grupo Niche",
       "album": "Más Que Palabras",
@@ -432,8 +614,47 @@
       }
     },
     {
+      "id": "sincronia",
+      "catalogNo": "44",
+      "title": "Sincronía",
+      "artist": "Nikki Alva",
+      "album": "Sincronía - Single",
+      "releaseDate": "2026-08-28",
+      "style": "modern",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/52/62/37/526237ca-3a9e-704f-01d7-59021f933117/663899166471_cover.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b6/3d/bd/b63dbdb9-7095-5c80-cce6-42813c682ca9/mzaf_15376738952667538212.plus.aac.p.m4a",
+      "youtubeId": "68yUyAGOvI8"
+    },
+    {
+      "id": "son-go",
+      "catalogNo": "45",
+      "title": "SON & GO",
+      "artist": "Rafa Tena & Alain Pérez",
+      "album": "SON & GO - Single",
+      "releaseDate": "2026-07-03",
+      "style": "timba",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fa/d0/1e/fad01e92-e077-90b4-21ba-ec0b7220bb77/663899166068_cover.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b2/1f/d8/b21fd876-123f-3605-eae4-08b62aa605b3/mzaf_3365930145106896195.plus.aac.p.m4a",
+      "youtubeId": "TH9brvnh9MA"
+    },
+    {
+      "id": "sonerito-guarachero",
+      "catalogNo": "46",
+      "title": "SONERITO GUARACHERO",
+      "artist": "Rafi Marrero y Su Orquesta",
+      "album": "SONERITO GUARACHERO - Single",
+      "releaseDate": "2026-10-30",
+      "style": "dura",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/f2/5c/71f25c13-ef01-45e2-f695-57cdb5d5c738/708208173631_cover.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d2/d7/b9/d2d7b93b-16e5-7b38-5b8f-61469690b9ca/mzaf_7132673392040982020.plus.aac.p.m4a",
+      "youtubeId": "6ihbfJEW-II"
+    },
+    {
       "id": "te-voy-a-dar-candela",
-      "catalogNo": "30",
+      "catalogNo": "47",
       "title": "TE VOY A DAR CANDELA",
       "artist": "Dj Ricky Campanelli, Ariel Arguelles",
       "album": "TE VOY A DAR CANDELA",
@@ -446,7 +667,7 @@
     },
     {
       "id": "toki-no-nagare-ni-mi-o-makase",
-      "catalogNo": "31",
+      "catalogNo": "48",
       "title": "Toki no Nagare ni Mi o Makase",
       "artist": "Tony Succar, Mimy Succar",
       "album": "ASUCCAR",
@@ -459,7 +680,7 @@
     },
     {
       "id": "un-consejo",
-      "catalogNo": "32",
+      "catalogNo": "49",
       "title": "Un Consejo",
       "artist": "Neutro Shorty, Gilberto Santa Rosa",
       "album": "El Disco de Salsa",
@@ -469,6 +690,19 @@
       "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02de1452efdca8feee7af25858",
       "previewUrl": "https://p.scdn.co/mp3-preview/700c1ebcb4ee30a5f43e3f97cbcf5652df695a2e",
       "youtubeId": "1M8n391NE4M"
+    },
+    {
+      "id": "yo-te-sigo",
+      "catalogNo": "50",
+      "title": "Yo Te Sigo",
+      "artist": "Timbalive & Jimmy Rodriguez",
+      "album": "Yo Te Sigo - Single",
+      "releaseDate": "2026-03-06",
+      "style": "timba",
+      "spotifyId": null,
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c8/35/b7/c835b777-7cda-93c4-2bd8-8f30526089ad/792278137327.jpg/600x600bb.jpg",
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/11/f7/8611f7f0-2bc9-f19b-8380-7b7c05edb15a/mzaf_3150248390916200187.plus.aac.p.m4a",
+      "youtubeId": "bN73UcBxAAM"
     }
   ]
 }

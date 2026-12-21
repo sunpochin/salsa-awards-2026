@@ -32,17 +32,17 @@ test('mergeAndRankCandidates deduplicates accents across sources and marks ballo
       source: 'itunes-us'
     },
     {
-      title: 'Elegía Para Un Corazón',
-      artist: 'Eduardo Moreno & Okocán',
-      releaseDate: '2026-12-18',
+      title: 'Guajira del Caney',
+      artist: 'Septeto Naborí & Maikel Dinza',
+      releaseDate: '2026-12-14',
       source: 'solar-latin-club',
       editorialHits: 1
     },
     {
-      title: 'Elegia Para Un Corazon',
-      artist: 'Eduardo Moreno',
-      album: 'Elegía Para Un Corazón - Single',
-      releaseDate: '2026-12-18',
+      title: 'Guajira del Caney',
+      artist: 'Septeto Nabori',
+      album: 'Guajira del Caney - Single',
+      releaseDate: '2026-12-14',
       source: 'deezer',
       playlistCount: 3,
       deezerRank: 420000
@@ -60,7 +60,7 @@ test('mergeAndRankCandidates deduplicates accents across sources and marks ballo
   assert.equal(ranked.length, 2, 'Should filter remaster and merge accented duplicates');
 
   const top = ranked[0];
-  assert.equal(top.artist, 'Eduardo Moreno & Okocán');
+  assert.equal(top.artist, 'Septeto Naborí & Maikel Dinza');
   assert.equal(top.alreadyInBallot, false);
   assert.equal(top.isH2, true);
   assert.deepEqual(top.sources, ['solar-latin-club', 'deezer']);
