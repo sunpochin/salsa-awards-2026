@@ -42,8 +42,11 @@ salsa-awards-2026/
 ├── data/
 │   ├── candidates-2026.json# 多源自動探索產出之去重候選 JSON
 │   └── candidates-2026.md  # 多源自動探索產出之 Top 50 / 下半年焦點報告
+├── promo/
+│   └── ig-copy.md          # IG Reel 與限時動態宣傳文案套件（搭配 build-ig-reel.mjs 產出 mp4）
 ├── scripts/
 │   ├── discover-2026.mjs   # 多源 2026 Salsa 自動探索腳本（Deezer/iTunes/樂評等）
+│   ├── build-ig-reel.mjs   # IG Reel 9:16 宣傳影片與封面產生腳本（Chrome + FFmpeg）
 │   └── tally.sh            # 管理者唯讀計票與遺珠提名查詢腳本
 ├── tests/
 │   ├── ballot-api.test.mjs # /api/ballot API 單元測試
@@ -62,6 +65,9 @@ node --test tests/*.test.mjs
 
 # 執行 2026 多源新曲自動探索腳本（產出 data/candidates-2026.*）
 node scripts/discover-2026.mjs --limit 150
+
+# 產生 9:16 IG Reel 宣傳影片（有聲／無聲版）與封面（需本機 Chrome 與 ffmpeg）
+node scripts/build-ig-reel.mjs
 
 # 套用 D1 資料庫 Migration（首次啟用遺珠提名池前執行）
 npx wrangler d1 migrations apply salsa-awards-2026-db --remote
