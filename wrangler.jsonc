@@ -1,0 +1,12 @@
+{
+  "name": "salsa-awards-2026",
+  "compatibility_date": "2026-12-21",
+  "pages_build_output_dir": "public",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "salsa-awards-2026-db",
+      "database_id": "4d3e9f5f-f3dd-418d-b605-5779c7df62c3"
+    }
+  ]
+}

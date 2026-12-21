@@ -1,0 +1,358 @@
+<!--
+  檔案用途：2026 年度 Salsa 音樂獎票選專頁 (Standalone Cloudflare Pages + D1)
+  所在層：salsa-awards-2026/public/index.html
+  設計說明：
+  1. 沿用高信任單輪決選格式（無登入、20 首選 3 首、頁內試聽不中斷進度、搜尋保留已選、必填地區統計、確認彈窗與完成回執）。
+  2. UI/UX 全面採獨立「Vinyl Club Editorial」黑膠唱片選碟風格，結合 3 格黑膠選票槽、曲風篩選標籤、滑出式 Spotify 試聽抽屜與投後 9:16 IG 限動圖卡生成。
+  3. 恪遵效能規範，初始 HTML 零 iframe，僅在點擊播放時才動態掛載 Spotify Embed。
+  4. 恪遵謙遜原則，自我介紹與頁面文案不使用 DJ 稱謂，統一使用「現場播歌」與「年度舞池歌單」。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>2026 年度 Salsa 音樂獎票選 | Salsa Music Award 2026</title>
+  <meta name="description" content="從 2026 年發行且於現場播歌清單精選出的 20 首 Salsa、Timba、Son、Charanga 代表曲目中，選出你今年最愛的 3 首，投完即可產生專屬 IG 限動分享卡！">
+  <meta name="keywords" content="Salsa Music Award 2026, 2026 Salsa 音樂獎, Salsa 票選, Salsa 歌單, Timba, Salsa Dura, Salsa Romántica, 台灣社交舞, SunPoChin">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://salsa-awards-2026.pages.dev/">
+  <meta property="og:title" content="2026 年度 Salsa 音樂獎票選 — 選出你的年度 Top 3">
+  <meta property="og:description" content="邊聽邊投、不用登入！從 20 首 2026 年度 Salsa 精選新曲選出 3 首，完成後自動生成你的 IG 限動 Top 3 黑膠圖卡。">
+  <meta property="og:image" content="https://sunpochin.github.io/assets/images/sunpochin-dj.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 年度 Salsa 音樂獎票選 — 選出你的年度 Top 3">
+  <meta name="twitter:description" content="邊聽邊投、不用登入！從 20 首 2026 年度 Salsa 精選新曲選出 3 首。">
+  <meta name="twitter:image" content="https://sunpochin.github.io/assets/images/sunpochin-dj.jpg">
+
+  <link rel="canonical" href="https://salsa-awards-2026.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "2026 年度 Salsa 音樂獎票選",
+        "url": "https://salsa-awards-2026.pages.dev/",
+        "description": "從 2026 年發行且於現場播歌清單精選出的 20 首 Salsa 新曲中，投票選出你的年度 Top 3。",
+        "inLanguage": ["zh-Hant", "en"],
+        "author": {
+          "@type": "Person",
+          "name": "孫柏青 SunPoChin (Pachinko)",
+          "url": "https://sunpochin.github.io/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首頁", "item": "https://sunpochin.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "2026 年度 Salsa 音樂獎票選", "item": "https://salsa-awards-2026.pages.dev/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="https://sunpochin.github.io/salsa/" target="_blank" rel="noopener noreferrer" class="back-link">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="navBack">Salsa 專區</span>
+      </a>
+
+      <div class="masthead-brand" aria-hidden="true">
+        <span class="masthead-dot"></span>
+        <span>SALSA VINYL VOTE · 2026</span>
+      </div>
+
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- 試投模式提示與已完成回執橫幅 -->
+      <div class="status-banners">
+        <div id="demo-banner" class="notice-banner" hidden>
+          <div class="notice-banner-copy">
+            <span aria-hidden="true">🧪</span>
+            <span data-i18n="demoBanner">目前為前端試投預覽模式（選票僅記錄於你的瀏覽器本機，未傳送至外部伺服器）。</span>
+          </div>
+        </div>
+
+        <div id="submitted-banner" class="notice-banner is-submitted" hidden>
+          <div class="notice-banner-copy">
+            <span aria-hidden="true">✓</span>
+            <span id="submitted-banner-text"></span>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="reopen-share-btn" class="notice-reset-btn" data-i18n="reopenShare">查看分享圖卡</button>
+            <button type="button" id="demo-reset-btn" class="notice-reset-btn" data-i18n="demoReset" hidden>重設試投</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 主視覺 Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow-row">
+              <span class="pill-edition" data-i18n="editionBadge">1st Edition · Final Round</span>
+              <span class="pill-meta" data-i18n="heroMeta">2026 發行精選 20 首 · 單輪票選</span>
+            </div>
+
+            <h1 id="hero-title" class="hero-title">
+              <span data-i18n="heroTitleMain">2026 年度 Salsa</span><br>
+              <span class="hero-title-accent" data-i18n="heroTitleAccent">音樂獎票選</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              名單整理自今年（2026）發行並收錄於現場播歌歌單的 Salsa、Timba、Son 與 Charanga 代表曲目。邊聽邊選，挑出今年最打動你的 3 首歌！
+            </p>
+
+            <div class="hero-actions">
+              <a href="#ballot-section" class="btn-primary">
+                <span data-i18n="heroCta">開始挑選 3 首歌</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a id="curator-playlists-link" href="https://open.spotify.com/user/31najcm7lqqqx4bfzlawsmh22p2i" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                <span data-i18n="heroPlaylistsCta">瀏覽年度舞池歌單 ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-vinyl-stage" aria-hidden="true">
+            <div class="vinyl-turntable">
+              <div id="hero-vinyl" class="vinyl-disc">
+                <div class="vinyl-label">
+                  <span class="vinyl-label-year">2026</span>
+                  <span class="vinyl-label-sub">SALSA TOP 3</span>
+                </div>
+              </div>
+            </div>
+            <div id="vinyl-status-pill" class="vinyl-now-playing-pill">
+              <span class="eq-bars"><span></span><span></span><span></span></span>
+              <span id="vinyl-status-text" data-i18n="vinylIdle">READY · 20 TRACKS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三步驟投票導覽條 -->
+        <div class="roadmap-strip" aria-label="Voting steps">
+          <div class="roadmap-step">
+            <span class="step-num">01</span>
+            <div>
+              <h2 class="step-title" data-i18n="step1Title">頁內即時試聽</h2>
+              <p class="step-desc" data-i18n="step1Desc">點擊封面播放鈕開啟下方試聽抽屜，切換歌曲不中斷勾選。</p>
+            </div>
+          </div>
+          <div class="roadmap-step">
+            <span class="step-num">02</span>
+            <div>
+              <h2 class="step-title" data-i18n="step2Title">放入 3 格黑膠槽</h2>
+              <p class="step-desc" data-i18n="step2Desc">可依曲風篩選或搜尋歌名藝人，選出剛滿 3 首年度最愛。</p>
+            </div>
+          </div>
+          <div class="roadmap-step">
+            <span class="step-num">03</span>
+            <div>
+              <h2 class="step-title" data-i18n="step3Title">領取 IG 限動圖卡</h2>
+              <p class="step-desc" data-i18n="step3Desc">選擇地區並送出選票，自動產生 9:16 專屬 Top 3 分享圖片。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 時程資訊膠囊 -->
+        <div class="schedule-row">
+          <span class="schedule-chip">
+            <span data-i18n="schedPeriodLabel">投票期間</span>
+            <strong id="sched-period">2026.12.22 – 12.31</strong>
+          </span>
+          <span class="schedule-chip">
+            <span data-i18n="schedRevealLabel">揭曉時間</span>
+            <strong id="sched-reveal">2027.01.03 公布年度 Top 10</strong>
+          </span>
+          <span class="schedule-chip">
+            <span data-i18n="schedRuleLabel">投票規則</span>
+            <strong data-i18n="schedRuleValue">無須登入 · 每瀏覽器限投 1 次</strong>
+          </span>
+        </div>
+      </section>
+
+      <!-- 候選曲目票選區 -->
+      <section id="ballot-section" class="ballot-section" aria-labelledby="ballot-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="ballotKicker">FINAL ROUND · 20 NOMINEES</div>
+            <h2 id="ballot-heading" class="section-title" data-i18n="ballotTitle">挑選你的 2026 年度 Top 3</h2>
+          </div>
+          <span id="selection-counter" class="selection-counter" aria-live="polite">0 / 3</span>
+        </div>
+
+        <!-- 搜尋與曲風篩選列 -->
+        <div class="controls-panel">
+          <div class="search-row">
+            <div class="search-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+              </svg>
+              <label for="track-search" class="sr-only" data-i18n="searchLabel">搜尋歌名或藝人</label>
+              <input id="track-search" class="search-input" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="搜尋歌名、藝人或專輯（例：Tony Succar, Idilio）">
+              <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" hidden>×</button>
+            </div>
+            <button type="button" id="only-selected-btn" class="only-selected-btn" aria-pressed="false" data-i18n="onlySelected">僅看已選 (0)</button>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Style filter">
+            <button type="button" class="filter-pill" data-style="all" aria-pressed="true" data-i18n="styleAll">全部 20 首</button>
+            <button type="button" class="filter-pill" data-style="dura" aria-pressed="false">Salsa Dura</button>
+            <button type="button" class="filter-pill" data-style="romantica" aria-pressed="false">Romántica</button>
+            <button type="button" class="filter-pill" data-style="timba" aria-pressed="false">Timba / Son</button>
+            <button type="button" class="filter-pill" data-style="charanga" aria-pressed="false">Charanga</button>
+            <button type="button" class="filter-pill" data-style="modern" aria-pressed="false">Modern / Pop</button>
+          </div>
+        </div>
+
+        <div class="match-status-bar">
+          <span id="match-status" aria-live="polite">20 首符合篩選</span>
+          <span data-i18n="searchHint">篩選或搜尋時會保留你已勾選的曲目</span>
+        </div>
+
+        <!-- 候選黑膠唱片卡片網格 -->
+        <div id="track-grid" class="track-grid" aria-live="polite"></div>
+      </section>
+
+      <!-- 地區／國家選擇區 -->
+      <section id="region-section" class="region-section" aria-labelledby="region-heading">
+        <div class="region-card">
+          <div class="region-header">
+            <h2 id="region-heading" class="section-title" style="font-size:1.25rem;margin:0;" data-i18n="regionTitle">所在地區 / 國家</h2>
+            <span class="required-pill" data-i18n="requiredBadge">必填</span>
+            <span id="connection-country-pill" class="connection-pill" hidden></span>
+          </div>
+          <p class="region-hint" data-i18n="regionHint">僅用於統計各地區舞圈的投票分布，不會蒐集個人身分資訊。</p>
+
+          <div id="region-chips" class="region-chips" role="group" aria-label="Quick region selection"></div>
+
+          <div class="combobox-wrap">
+            <label for="country-input" class="sr-only" data-i18n="countryInputLabel">搜尋國家或地區</label>
+            <input
+              id="country-input"
+              class="combobox-input"
+              type="text"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="country-listbox"
+              autocomplete="off"
+              data-i18n-placeholder="countryPlaceholder"
+              placeholder="或輸入其他國家 / 地區（支援中英文與縮寫）"
+            >
+            <ul id="country-listbox" class="combobox-list" role="listbox" hidden></ul>
+          </div>
+          <p id="region-error" class="region-error" hidden></p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footerCredit">名單彙整自 SunPoChin (Pachinko) 現場播歌年度歌單 · 音樂版權歸各發行藝人與廠牌所有</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://sunpochin.github.io/salsa/" target="_blank" rel="noopener noreferrer" data-i18n="footerSalsa">Salsa 專區</a>
+        <a href="https://sunpochin.github.io/dance/playlist.html" target="_blank" rel="noopener noreferrer" data-i18n="footerPlaylists">現場播歌紀錄</a>
+        <a href="https://sunpochin.github.io/dance/" target="_blank" rel="noopener noreferrer" data-i18n="footerDance">雙人舞筆記</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- 滑出式 Spotify 試聽抽屜（初始空白，點擊播放才動態建立 iframe） -->
+  <aside id="player-drawer" class="player-drawer" aria-label="Track preview player" hidden>
+    <div class="drawer-header">
+      <div class="drawer-track-meta">
+        <div id="drawer-title" class="drawer-title"></div>
+        <div id="drawer-artist" class="drawer-artist"></div>
+      </div>
+      <div class="drawer-links">
+        <a id="drawer-spotify-link" class="drawer-ext-btn" href="#" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+        <a id="drawer-youtube-link" class="drawer-ext-btn hide-mobile" href="#" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <button type="button" id="drawer-close-btn" class="drawer-close-btn" aria-label="Close player">×</button>
+      </div>
+    </div>
+    <div id="drawer-embed-slot" class="drawer-embed-slot"></div>
+  </aside>
+
+  <!-- 底部常駐「3 格黑膠選票槽」Crate Dock -->
+  <div class="crate-dock" role="region" aria-label="Selected tracks crate">
+    <div class="container crate-dock-inner">
+      <div id="crate-slots" class="crate-slots"></div>
+      <div class="crate-status">
+        <div id="crate-status-main" class="crate-status-main">還需要再選 3 首歌</div>
+        <div id="crate-status-sub" class="crate-status-sub">尚未選擇地區</div>
+      </div>
+      <button type="button" id="crate-submit-btn" class="crate-submit-btn" disabled>送出選票 (0/3)</button>
+    </div>
+  </div>
+
+  <!-- 確認送出視窗 -->
+  <dialog id="confirm-dialog" class="awards-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-kicker" data-i18n="confirmKicker">FINAL CHECK</div>
+    <h2 id="confirm-title" class="dialog-title" data-i18n="confirmTitle">確認送出這 3 首選曲？</h2>
+    <p class="dialog-desc" data-i18n="confirmDesc">送出後將無法修改內容，每個瀏覽器限投一次以維持公平性。</p>
+    <ul id="confirm-track-list" class="confirm-track-list"></ul>
+    <div id="confirm-region-badge" class="confirm-region-badge"></div>
+    <div id="confirm-error" class="dialog-error" hidden></div>
+    <div class="dialog-actions">
+      <button type="button" id="confirm-cancel-btn" class="btn-secondary" data-i18n="confirmCancel">返回調整</button>
+      <button type="button" id="confirm-submit-btn" class="btn-primary" data-i18n="confirmSubmit">確認送出選票</button>
+    </div>
+  </dialog>
+
+  <!-- 投票完成與 IG 限動分享圖卡視窗 -->
+  <dialog id="thanks-dialog" class="awards-dialog" aria-labelledby="thanks-title">
+    <div class="dialog-kicker" data-i18n="thanksKicker">BALLOT RECORDED</div>
+    <h2 id="thanks-title" class="dialog-title" data-i18n="thanksTitle">感謝投票！這是你的年度 Top 3</h2>
+    <p class="dialog-desc" id="thanks-desc" data-i18n="thanksDesc">可以下載下方 9:16 分享圖卡發佈到 IG 限動，邀請更多舞友一起來投票。</p>
+
+    <div class="share-card-preview">
+      <canvas id="share-card-canvas" class="share-card-canvas" width="1080" height="1920" aria-label="My 2026 Salsa Top 3 share card"></canvas>
+    </div>
+
+    <div class="share-actions">
+      <button type="button" id="download-card-btn" class="btn-primary" data-i18n="downloadCard">下載 IG 限動圖卡</button>
+      <button type="button" id="copy-link-btn" class="btn-secondary" data-i18n="copyLink">複製投票連結</button>
+    </div>
+
+    <div class="dialog-actions">
+      <button type="button" id="thanks-close-btn" class="btn-secondary" data-i18n="thanksClose">完成</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

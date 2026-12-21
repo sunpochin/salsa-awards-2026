@@ -1,0 +1,238 @@
+{
+  "edition": {
+    "year": 2026,
+    "number": 1,
+    "maxPicks": 3,
+    "votingPeriod": {
+      "zh": "2026.12.22 – 12.31",
+      "en": "Dec 22 – 31, 2026"
+    },
+    "announcementDate": {
+      "zh": "2027.01.03 公布年度 Top 10",
+      "en": "Jan 3, 2027 · Top 10 Reveal"
+    },
+    "curatorPlaylistsUrl": "https://open.spotify.com/user/31najcm7lqqqx4bfzlawsmh22p2i"
+  },
+  "tracks": [
+    {
+      "id": "5-minutos",
+      "catalogNo": "01",
+      "title": "5 Minutos",
+      "artist": "Luis Figueroa",
+      "album": "El Relevo",
+      "releaseDate": "2026-05-28",
+      "style": "romantica",
+      "spotifyId": "5lG4taz1TiWRzGgiMIwJaL",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0234788508b417b7b400803367"
+    },
+    {
+      "id": "azucar",
+      "catalogNo": "02",
+      "title": "Azúcar (feat. Arturo Sandoval)",
+      "artist": "Tony Succar, Mimy Succar, Kenyi, Celia Cruz, Arturo Sandoval",
+      "album": "ASUCCAR",
+      "releaseDate": "2026-02-13",
+      "style": "charanga",
+      "spotifyId": "60lrbfoOGbDhSb9hfYrtdg",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020e13437ee0f1a3eef8e37247"
+    },
+    {
+      "id": "borracho",
+      "catalogNo": "03",
+      "title": "Borracho",
+      "artist": "Alexis Valdés, Alexander Abreu",
+      "album": "Borracho",
+      "releaseDate": "2026-05-27",
+      "style": "charanga",
+      "spotifyId": "7muOJSqoQ23H6bN0CmKjvj",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029bbe7b588bfd7eccf6709bca"
+    },
+    {
+      "id": "cambiare",
+      "catalogNo": "04",
+      "title": "CAMBIARÉ",
+      "artist": "Luis Fonsi, Feid",
+      "album": "CAMBIARÉ",
+      "releaseDate": "2026-01-21",
+      "style": "modern",
+      "spotifyId": "0DHkA97Q6SWz7uanmsCy8u",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0236e15d4687d4a8f025994650"
+    },
+    {
+      "id": "charangueando-con-la-orquesta-fuego",
+      "catalogNo": "05",
+      "title": "Charangueando Con La Orquesta Fuego",
+      "artist": "Orchestra Fuego",
+      "album": "Venimos Con Sandunga",
+      "releaseDate": "2026-07-15",
+      "style": "charanga",
+      "spotifyId": "0G6asffOVFFqmLYBPQ4c40",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02babdbd20f0708fd59ee6eccd"
+    },
+    {
+      "id": "como-en-el-idilio",
+      "catalogNo": "06",
+      "title": "Como en el Idilio",
+      "artist": "Marc Anthony, NATHY PELUSO",
+      "album": "Como en el Idilio",
+      "releaseDate": "2026-02-05",
+      "style": "romantica",
+      "spotifyId": "3a4qpvbWmBF82u72x3nBOZ",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021670628f5e7e9488044e393a"
+    },
+    {
+      "id": "escucha-este-son-montuno",
+      "catalogNo": "07",
+      "title": "Escucha Este Son Montuno",
+      "artist": "La Maxima 79, DJ Fabrizio Zoro",
+      "album": "Escucha Este Son Montuno",
+      "releaseDate": "2026-01-30",
+      "style": "dura",
+      "spotifyId": "7lb9jeaUxvf0dS3t6NEOSQ",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02bc20d54dce83622136636c60"
+    },
+    {
+      "id": "everybody-wants-salsa",
+      "catalogNo": "08",
+      "title": "Everybody Wants Salsa",
+      "artist": "Guayacán Orquesta",
+      "album": "Salsa de Barrio Caleño",
+      "releaseDate": "2026-04-29",
+      "style": "dura",
+      "spotifyId": "0xhHN5slZEB4DUxXdtnnom",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f2cbc98a9cefa20f283977fb"
+    },
+    {
+      "id": "fantasia",
+      "catalogNo": "09",
+      "title": "Fantasía",
+      "artist": "Alexander Abreu, Havana D’Primera",
+      "album": "Fantasía",
+      "releaseDate": "2026-01-24",
+      "style": "timba",
+      "spotifyId": "65MTKBhgSvgFrp1WCQcM4p",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ed4fb86333ebfb08ba446c02"
+    },
+    {
+      "id": "gitana",
+      "catalogNo": "10",
+      "title": "Gitana",
+      "artist": "Niña Pastori",
+      "album": "Color Fania",
+      "releaseDate": "2026-05-29",
+      "style": "dura",
+      "spotifyId": "1hnzlNk3bQNkmGGJqkM7HD",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02e5ad5f433f413f45fb950cf9"
+    },
+    {
+      "id": "idilio",
+      "catalogNo": "11",
+      "title": "Idilio",
+      "artist": "Neutro Shorty, Oscar D'León",
+      "album": "El Disco de Salsa",
+      "releaseDate": "2026-05-21",
+      "style": "dura",
+      "spotifyId": "3dk6l75ljYtal64pun5mtr",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02de1452efdca8feee7af25858"
+    },
+    {
+      "id": "mi-buen-amor",
+      "catalogNo": "12",
+      "title": "Mi Buen Amor",
+      "artist": "Tony Succar, Jolie",
+      "album": "ASUCCAR",
+      "releaseDate": "2026-05-28",
+      "style": "romantica",
+      "spotifyId": "7Emo4ftcw5CceRmWWMSBTF",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e020e13437ee0f1a3eef8e37247"
+    },
+    {
+      "id": "mia-salsa-version",
+      "catalogNo": "13",
+      "title": "Mia - Salsa Versión",
+      "artist": "Grupo Contento",
+      "album": "Mia (Salsa Versión)",
+      "releaseDate": "2026-03-07",
+      "style": "modern",
+      "spotifyId": "1PC1dH2irRRQ5bStuAeSgF",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0288492cd618f4455c21bc1014"
+    },
+    {
+      "id": "moonlit-caribbean-night",
+      "catalogNo": "14",
+      "title": "Moonlit Caribbean Night",
+      "artist": "Mark Towns",
+      "album": "Moonlit Caribbean Night",
+      "releaseDate": "2026-05-13",
+      "style": "modern",
+      "spotifyId": "41eWyFVzV7pxhnP9egqwQv",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0273a37a135eba53b423ab16d3"
+    },
+    {
+      "id": "no-es-tarde-pal-son",
+      "catalogNo": "15",
+      "title": "No Es Tarde Pa'l Son'",
+      "artist": "Manana Club, Yosander Estevez",
+      "album": "No Es Tarde Pa'l Son'",
+      "releaseDate": "2026-08-28",
+      "style": "timba",
+      "spotifyId": "3StCo8bCVRDkgcv5KWBSPe",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e025673fc955b5b8cc39fc19f82"
+    },
+    {
+      "id": "noche-de-amor",
+      "catalogNo": "16",
+      "title": "Noche De Amor",
+      "artist": "DJ Henrix",
+      "album": "Noche De Amor",
+      "releaseDate": "2026-03-13",
+      "style": "romantica",
+      "spotifyId": "6NWbAg55cLW2NoZ891XWSY",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0242407ff49b380e6ed1276f6e"
+    },
+    {
+      "id": "periodico-de-ayer",
+      "catalogNo": "17",
+      "title": "Periódico de ayer",
+      "artist": "Niña Pastori",
+      "album": "Periódico de ayer",
+      "releaseDate": "2026-04-24",
+      "style": "dura",
+      "spotifyId": "51ynmw58ulwFtMkQAwQSLK",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02052be97974f326ead9e40a20"
+    },
+    {
+      "id": "te-voy-a-dar-candela",
+      "catalogNo": "18",
+      "title": "TE VOY A DAR CANDELA",
+      "artist": "Dj Ricky Campanelli, Ariel Arguelles",
+      "album": "TE VOY A DAR CANDELA",
+      "releaseDate": "2026-01-16",
+      "style": "dura",
+      "spotifyId": "3oOPMtHybDvgKqi1gqKYy6",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023c892f4202eed9556764f4b0"
+    },
+    {
+      "id": "toki-no-nagare-ni-mi-o-makase",
+      "catalogNo": "19",
+      "title": "Toki no Nagare ni Mi o Makase",
+      "artist": "Tony Succar, Mimy Succar",
+      "album": "ASUCCAR",
+      "releaseDate": "2026-05-28",
+      "style": "modern",
+      "spotifyId": "2lAgFL0Vh2UlcOimU8uaLZ",
+      "cover": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e020e13437ee0f1a3eef8e37247"
+    },
+    {
+      "id": "un-consejo",
+      "catalogNo": "20",
+      "title": "Un Consejo",
+      "artist": "Neutro Shorty, Gilberto Santa Rosa",
+      "album": "El Disco de Salsa",
+      "releaseDate": "2026-05-21",
+      "style": "romantica",
+      "spotifyId": "2W4axaQ0cAiEYn9FFvrnXk",
+      "cover": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02de1452efdca8feee7af25858"
+    }
+  ]
+}
