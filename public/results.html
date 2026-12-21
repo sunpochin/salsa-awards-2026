@@ -1,0 +1,308 @@
+<!--
+  檔案用途：2026 年度 Salsa 音樂獎公開即時戰況頁 (Live Standings /results)
+  所在層：salsa-awards-2026/public/results.html
+  設計說明：
+  1. 沿用主票選頁的「Vinyl Club Editorial」午夜黑膠炭灰＋陶紅＋暖銅金視覺語彙，確保全站風格一致。
+  2. 資料來源為去識別化聚合端點 GET /api/stats，不暴露任何個人投票憑證或逐筆紀錄。
+  3. 維持零前端框架與零繁重圖表套件，以純 CSS 比例條與語義 DOM 打造高幀率、低延遲的桌機與手機體驗。
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>2026 年度 Salsa 音樂獎即時戰況 | Live Standings</title>
+  <meta name="description" content="即時查看 2026 年度 Salsa 音樂獎票選戰況：Top 3 領先曲目、32 首完整即時排行榜、Top 10 入選門檻、全球舞圈投票地區與曲風熱度分布。">
+  <meta name="author" content="孫柏青 SunPoChin (Pachinko)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://salsa-awards-2026.pages.dev/results">
+  <meta property="og:title" content="2026 年度 Salsa 音樂獎即時戰況 — Live Standings">
+  <meta property="og:description" content="看看哪 3 首 2026 Salsa、Timba、Son 新曲正領先年度排行榜！即時查看總票數、舞圈地區分布與 32 首完整戰況。">
+  <meta property="og:image" content="https://sunpochin.github.io/assets/images/sunpochin-dj.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2026 年度 Salsa 音樂獎即時戰況 — Live Standings">
+  <meta name="twitter:description" content="即時查看 2026 年度 Salsa 音樂獎 Top 3 領先曲目、32 首完整排行與舞圈地區分布。">
+  <meta name="twitter:image" content="https://sunpochin.github.io/assets/images/sunpochin-dj.jpg">
+
+  <link rel="canonical" href="https://salsa-awards-2026.pages.dev/results">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="results.css">
+</head>
+<body class="page-results">
+
+  <!-- 頂部導覽列 -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="./" class="back-link">
+        <span aria-hidden="true">←</span>
+        <span data-i18n="navBackBallot">返回投票頁</span>
+      </a>
+
+      <div class="masthead-brand" aria-hidden="true">
+        <span class="masthead-dot is-live"></span>
+        <span>LIVE STANDINGS · 2026</span>
+      </div>
+
+      <div class="masthead-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- 狀態與錯誤橫幅 -->
+      <div class="status-banners">
+        <div id="results-demo-banner" class="notice-banner" hidden>
+          <div class="notice-banner-copy">
+            <span aria-hidden="true">🧪</span>
+            <span data-i18n="demoBanner">目前為前端預覽示範戰況（正式模式將即時讀取 Cloudflare D1 投票統計）。</span>
+          </div>
+        </div>
+
+        <div id="results-error-banner" class="notice-banner is-error" hidden>
+          <div class="notice-banner-copy">
+            <span aria-hidden="true">⚠</span>
+            <span id="results-error-text" data-i18n="errLoadStats">目前無法讀取即時統計，請稍後再試。</span>
+          </div>
+          <button type="button" id="retry-stats-btn" class="notice-reset-btn" data-i18n="retryBtn">重新讀取</button>
+        </div>
+
+        <div id="my-picks-banner" class="notice-banner is-submitted my-picks-banner" hidden>
+          <div class="my-picks-top">
+            <div class="notice-banner-copy">
+              <span aria-hidden="true">✓</span>
+              <span id="my-picks-title"></span>
+            </div>
+            <a href="./?share=1" class="notice-reset-btn" data-i18n="myShareCardBtn">查看我的 IG 分享卡</a>
+          </div>
+          <div id="my-picks-chips" class="my-picks-chips"></div>
+        </div>
+      </div>
+
+      <!-- 主視覺與即時 KPI -->
+      <section class="results-hero" aria-labelledby="results-title">
+        <div class="results-hero-top">
+          <div>
+            <div class="hero-eyebrow-row">
+              <span class="pill-live">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span data-i18n="liveBadge">即時統計中</span>
+              </span>
+              <span class="pill-edition" data-i18n="editionBadge">1st Edition · 2026</span>
+            </div>
+
+            <h1 id="results-title" class="hero-title results-title">
+              <span data-i18n="heroTitleMain">2026 年度 Salsa</span><br>
+              <span class="hero-title-accent" data-i18n="heroTitleAccent">即時投票戰況</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              每位舞友可從 32 首 2026 Salsa、Timba、Son 與 Charanga 新曲中選出 3 首最愛。以下為目前即時累計排行，最終 Top 10 名單將於 2027.01.03 正式揭曉。
+            </p>
+
+            <div class="results-hero-actions">
+              <a id="hero-vote-cta" href="./" class="btn-primary">
+                <span data-i18n="goVoteCta">前往投票</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <button type="button" id="refresh-stats-btn" class="btn-secondary">
+                <span aria-hidden="true">↻</span>
+                <span data-i18n="refreshBtn">立即更新</span>
+              </button>
+              <span id="last-updated-text" class="results-updated-meta" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="results-schedule-box">
+            <div class="schedule-chip">
+              <span data-i18n="schedPeriodLabel">投票期間</span>
+              <strong id="res-sched-period">2026.12.22 – 12.31</strong>
+            </div>
+            <div class="schedule-chip">
+              <span data-i18n="schedRevealLabel">揭曉時間</span>
+              <strong id="res-sched-reveal">2027.01.03 公布年度 Top 10</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四項核心 KPI 數據卡 -->
+        <div class="kpi-grid" aria-label="Live voting metrics">
+          <article class="kpi-card is-accent">
+            <div class="kpi-label" data-i18n="kpiBallotsLabel">總參與票數</div>
+            <div id="kpi-ballots" class="kpi-value">—</div>
+            <div class="kpi-sub" data-i18n="kpiBallotsSub">每支瀏覽器限投 1 張選票</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpiPicksLabel">累計投出曲次</div>
+            <div id="kpi-picks" class="kpi-value">—</div>
+            <div class="kpi-sub" data-i18n="kpiPicksSub">每張選票選出 3 首曲目</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpiRegionsLabel">參與舞圈地區</div>
+            <div id="kpi-regions" class="kpi-value">—</div>
+            <div class="kpi-sub" data-i18n="kpiRegionsSub">跨越城市與國家統計</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-label" data-i18n="kpiLeaderLabel">第一名得票率</div>
+            <div id="kpi-leader-rate" class="kpi-value">—</div>
+            <div id="kpi-leader-sub" class="kpi-sub" data-i18n="kpiLeaderSubDefault">佔全體選票支持比例</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 零票數空狀態（尚未開張時顯示） -->
+      <section id="empty-standings" class="empty-standings-card" hidden aria-live="polite">
+        <div class="empty-vinyl-icon" aria-hidden="true">
+          <div class="vinyl-disc is-static">
+            <div class="vinyl-label">
+              <span class="vinyl-label-year">2026</span>
+              <span class="vinyl-label-sub">SALSA</span>
+            </div>
+          </div>
+        </div>
+        <h2 class="empty-standings-title" data-i18n="emptyTitle">投票剛開跑，尚待第一張黑膠選票投入！</h2>
+        <p class="empty-standings-desc" data-i18n="emptyDesc">目前尚未收到任何正式選票。搶先成為第一位投票的舞友，幫你最愛的 3 首 2026 Salsa 新曲搶下開門紅。</p>
+        <a href="./" class="btn-primary">
+          <span data-i18n="emptyCta">立即投下第一票</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </section>
+
+      <!-- Top 3 黑膠頒獎台 -->
+      <section id="podium-section" class="podium-section" aria-labelledby="podium-heading" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="podiumKicker">CURRENT PODIUM · TOP 3</div>
+            <h2 id="podium-heading" class="section-title" data-i18n="podiumTitle">目前前三名領先曲目</h2>
+          </div>
+          <span class="podium-note" data-i18n="podiumNote">依即時票數排序，同票並列名次</span>
+        </div>
+
+        <div id="podium-grid" class="podium-grid"></div>
+      </section>
+
+      <!-- 完整 32 首即時排行榜 -->
+      <section id="leaderboard-section" class="leaderboard-section" aria-labelledby="leaderboard-heading">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="leaderboardKicker">FULL STANDINGS · 32 NOMINEES</div>
+            <h2 id="leaderboard-heading" class="section-title" data-i18n="leaderboardTitle">完整 32 首即時排行</h2>
+          </div>
+          <span id="lb-summary-pill" class="selection-counter" aria-live="polite">32 首</span>
+        </div>
+
+        <div class="controls-panel results-controls">
+          <div class="filter-pills" role="group" aria-label="Style filter">
+            <button type="button" class="filter-pill" data-style="all" aria-pressed="true" data-i18n="styleAll">全部 32 首</button>
+            <button type="button" class="filter-pill" data-style="dura" aria-pressed="false">Salsa Dura</button>
+            <button type="button" class="filter-pill" data-style="romantica" aria-pressed="false">Romántica</button>
+            <button type="button" class="filter-pill" data-style="timba" aria-pressed="false">Timba / Son</button>
+            <button type="button" class="filter-pill" data-style="charanga" aria-pressed="false">Charanga</button>
+            <button type="button" class="filter-pill" data-style="modern" aria-pressed="false">Modern / Pop</button>
+            <button type="button" class="filter-pill filter-pill-award" data-style="latin-grammy" aria-pressed="false" data-i18n="styleLatinGrammy">✦ Latin Grammy '26</button>
+          </div>
+          <button type="button" id="only-voted-btn" class="only-selected-btn" aria-pressed="false" data-i18n="onlyVoted">僅看已獲票</button>
+        </div>
+
+        <div id="leaderboard-list" class="leaderboard-list" aria-live="polite">
+          <!-- 載入骨架占位 -->
+          <div class="lb-skeleton"></div>
+          <div class="lb-skeleton"></div>
+          <div class="lb-skeleton"></div>
+          <div class="lb-skeleton"></div>
+        </div>
+      </section>
+
+      <!-- 舞圈地區、曲風熱度與每日投票節奏 Bento 統計區 -->
+      <section id="insights-section" class="insights-section" aria-labelledby="insights-heading" hidden>
+        <div class="section-head">
+          <div>
+            <div class="section-kicker" data-i18n="insightsKicker">COMMUNITY PULSE</div>
+            <h2 id="insights-heading" class="section-title" data-i18n="insightsTitle">舞圈投票輪廓</h2>
+          </div>
+        </div>
+
+        <div class="insights-grid">
+          <article id="regions-panel" class="insight-card">
+            <div class="insight-card-head">
+              <h3 class="insight-card-title" data-i18n="regionsTitle">全球舞圈地區分布</h3>
+              <span id="regions-badge" class="insight-badge"></span>
+            </div>
+            <div id="regions-list" class="region-bars-list"></div>
+          </article>
+
+          <article id="styles-panel" class="insight-card">
+            <div class="insight-card-head">
+              <h3 class="insight-card-title" data-i18n="stylesTitle">曲風熱度分布</h3>
+              <span id="styles-badge" class="insight-badge"></span>
+            </div>
+            <div id="style-stack-bar" class="style-stack-bar" role="img" aria-label="Style vote share"></div>
+            <div id="styles-list" class="style-legend-list"></div>
+          </article>
+
+          <article id="daily-panel" class="insight-card is-wide">
+            <div class="insight-card-head">
+              <h3 class="insight-card-title" data-i18n="dailyTitle">每日投票節奏</h3>
+              <span id="daily-badge" class="insight-badge"></span>
+            </div>
+            <div id="daily-chart" class="daily-chart"></div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div data-i18n="footerCredit">名單彙整自 SunPoChin (Pachinko) 現場播歌年度歌單與 2026 Latin Grammy Salsa 候選 · 音樂版權歸各發行藝人與廠牌所有</div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="./" data-i18n="footerVote">返回投票頁</a>
+        <a href="https://sunpochin.github.io/salsa/" target="_blank" rel="noopener noreferrer" data-i18n="footerSalsa">Salsa 專區</a>
+        <a href="https://sunpochin.github.io/dance/playlist.html" target="_blank" rel="noopener noreferrer" data-i18n="footerPlaylists">現場播歌紀錄</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- 輕量浮動 HTML5 音訊列（Spotify 30 秒一鍵試聽） -->
+  <aside id="audio-bar" class="audio-bar" aria-label="Spotify 30-second preview player" hidden>
+    <img id="audio-bar-cover" class="audio-bar-cover" src="" alt="">
+    <div class="audio-bar-meta">
+      <div id="audio-bar-title" class="audio-bar-title"></div>
+      <div id="audio-bar-artist" class="audio-bar-artist"></div>
+      <div class="audio-bar-progress-row">
+        <span id="audio-bar-current" class="audio-bar-time">0:00</span>
+        <input id="audio-bar-seek" class="audio-bar-seek" type="range" min="0" max="30" step="0.1" value="0" aria-label="Preview progress">
+        <span id="audio-bar-duration" class="audio-bar-time">0:30</span>
+      </div>
+    </div>
+    <div class="audio-bar-actions">
+      <button type="button" id="audio-bar-toggle" class="audio-circle-btn is-primary" aria-label="Pause or play preview">❚❚</button>
+      <a id="audio-bar-spotify-link" class="drawer-ext-btn hide-mobile" href="#" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+      <button type="button" id="audio-bar-close" class="drawer-close-btn" aria-label="Stop and close player">×</button>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js" defer></script>
+  <script src="results.js" defer></script>
+</body>
+</html>

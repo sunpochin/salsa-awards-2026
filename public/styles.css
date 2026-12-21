@@ -235,6 +235,43 @@ h1, h2, h3, h4 {
   box-shadow: 0 0 10px var(--accent-salsa);
 }
 
+.masthead-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.masthead-results-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  padding: 0.4rem 0.8rem;
+  min-height: 36px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.masthead-results-link:hover {
+  border-color: var(--accent-mint-border);
+  background: var(--bg-surface-elevated);
+}
+
+.masthead-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-mint);
+  box-shadow: 0 0 8px var(--accent-mint);
+  flex-shrink: 0;
+}
+
 .lang-switch {
   display: inline-flex;
   align-items: center;
@@ -303,6 +340,10 @@ h1, h2, h3, h4 {
 }
 
 .notice-reset-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   border: 1px solid var(--border-strong);
   background: rgba(20, 17, 15, 0.55);
   color: var(--text-primary);
@@ -2104,6 +2145,49 @@ h1, h2, h3, h4 {
   }
 }
 
+@media (max-width: 480px) {
+  .masthead-inner {
+    gap: 0.4rem;
+  }
+
+  .masthead-actions {
+    gap: 0.35rem;
+  }
+
+  .back-link {
+    padding: 0.35rem 0.45rem;
+    font-size: 0.78rem;
+  }
+
+  .masthead-results-link {
+    padding: 0.35rem 0.62rem;
+    font-size: 0.74rem;
+  }
+
+  .lang-btn {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.74rem;
+  }
+
+  .crate-dock-inner {
+    gap: 0.55rem;
+  }
+
+  .crate-slots {
+    gap: 0.35rem;
+  }
+
+  .crate-slot {
+    width: 40px;
+    height: 40px;
+  }
+
+  .crate-submit-btn {
+    padding: 0 0.9rem;
+    font-size: 0.8rem;
+  }
+}
+
 @media (max-width: 360px) {
   .container {
     padding: 0 0.85rem;
@@ -2113,18 +2197,9 @@ h1, h2, h3, h4 {
     grid-template-columns: 92px minmax(0, 1fr);
   }
 
-  .crate-slots {
-    gap: 0.35rem;
-  }
-
   .crate-slot {
-    width: 38px;
-    height: 38px;
-  }
-
-  .lang-btn {
-    padding: 0.35rem 0.62rem;
-    font-size: 0.74rem;
+    width: 36px;
+    height: 36px;
   }
 }
 

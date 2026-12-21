@@ -22,6 +22,8 @@
     zh: {
       pageTitle: '2026 年度 Salsa 音樂獎票選 | Salsa Music Award 2026',
       navBack: 'Salsa 專區',
+      navResults: '即時戰況',
+      viewResultsBtn: '查看即時戰況 →',
       demoBanner: '目前為前端試投預覽模式（選票僅記錄於你的瀏覽器本機，未傳送至外部伺服器）。',
       reopenShare: '查看分享圖卡',
       demoReset: '重設試投',
@@ -74,6 +76,7 @@
       regionRequiredError: '請先選擇你的所在地區 / 國家再送出選票。',
       footerCredit: '名單彙整自 SunPoChin (Pachinko) 現場播歌年度歌單與 2026 Latin Grammy Salsa 候選 · 音樂版權歸各發行藝人與廠牌所有',
       footerSalsa: 'Salsa 專區',
+      footerResults: '即時投票戰況',
       footerPlaylists: '現場播歌紀錄',
       footerDance: '雙人舞筆記',
       crateNeedMore: (n) => `還需要再選 ${n} 首歌`,
@@ -97,7 +100,8 @@
       thanksDesc: '可以下載下方 9:16 分享圖卡發佈到 IG 限動，邀請更多舞友一起來投票。',
       downloadCard: '下載 IG 限動圖卡',
       copyLink: '複製投票連結',
-      thanksClose: '完成',
+      thanksClose: '留在本頁',
+      goResultsAfterVote: '前往即時戰況 →',
       toastCopied: '已複製投票連結！',
       toastDownloaded: '已下載你的 2026 Salsa Top 3 圖卡！',
       toastDemoReset: '已重設試投狀態，可重新挑選。',
@@ -110,6 +114,8 @@
     en: {
       pageTitle: 'Salsa Music Award 2026 | Vote for Your Top 3',
       navBack: 'Salsa Hub',
+      navResults: 'Standings',
+      viewResultsBtn: 'Live Standings →',
       demoBanner: 'Preview demo mode: ballots are stored only in this browser and not sent to an external server.',
       reopenShare: 'View Share Card',
       demoReset: 'Reset Demo',
@@ -162,6 +168,7 @@
       regionRequiredError: 'Please select your country or region before submitting.',
       footerCredit: 'Compiled from SunPoChin (Pachinko) social floor playlists & 2026 Latin Grammy Salsa nominees · Rights belong to respective artists & labels',
       footerSalsa: 'Salsa Hub',
+      footerResults: 'Live Standings',
       footerPlaylists: 'Social Playlists',
       footerDance: 'Dance Notes',
       crateNeedMore: (n) => `Pick ${n} more track${n === 1 ? '' : 's'}`,
@@ -185,7 +192,8 @@
       thanksDesc: 'Download the 9:16 card below to share your picks on Instagram Stories.',
       downloadCard: 'Download Story PNG',
       copyLink: 'Copy Ballot Link',
-      thanksClose: 'Done',
+      thanksClose: 'Stay Here',
+      goResultsAfterVote: 'See Live Standings →',
       toastCopied: 'Ballot link copied!',
       toastDownloaded: 'Your 2026 Salsa Top 3 card is downloaded!',
       toastDemoReset: 'Demo ballot cleared. Feel free to vote again.',
@@ -1753,6 +1761,17 @@
     }
 
     applyI18n();
+
+    // 若從戰況頁點擊「查看我的 IG 分享卡」返回（?share=1），直接為已投票者開啟 9:16 分享圖卡視窗
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('share') === '1') {
+      params.delete('share');
+      const cleaned = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}${window.location.hash}`;
+      window.history.replaceState({}, '', cleaned);
+      if (state.submittedBallot) {
+        await openThanksAndRenderCard();
+      }
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);

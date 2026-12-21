@@ -1,12 +1,14 @@
 # Technical Architecture — 2026 Salsa Music Award
 
 ## 1. 系統架構總覽
-本專案採用 **Cloudflare Pages（靜態資源）＋ Pages Functions（`/api/ballot`）＋ Cloudflare D1（APAC SQLite）** 的單倉全端無伺服器架構，免除外部資料庫憑證與跨網域 CORS 複雜度。
+本專案採用 **Cloudflare Pages（靜態資源）＋ Pages Functions（`/api/ballot`、`/api/stats`）＋ Cloudflare D1（APAC SQLite）** 的單倉全端無伺服器架構，免除外部資料庫憑證與跨網域 CORS 複雜度。
 
 ```text
 Browser ──GET /──────────────▶ Cloudflare Pages CDN (public/)
+Browser ──GET /results───────▶ Cloudflare Pages CDN (public/results.html)
 Browser ──GET /api/ballot────▶ Pages Function (functions/api/ballot.js) ──▶ D1 (ballots)
 Browser ──POST /api/ballot───▶ Pages Function (HttpOnly Cookie + UNIQUE) ─▶ D1 (ballots)
+Browser ──GET /api/stats─────▶ Pages Function (functions/api/stats.js)  ──▶ D1 (去識別化聚合查詢)
 Admin   ──./scripts/tally.sh─▶ wrangler d1 execute --remote (唯讀統計)
 ```
 
@@ -47,12 +49,19 @@ Admin   ──./scripts/tally.sh─▶ wrangler d1 execute --remote (唯讀統�
   - `.vinyl-turntable` 將 `box-shadow` 抽離至不旋轉的外框，且黑膠溝槽與探出碟片改用單層多色階 `radial-gradient` 取代高頻 `repeating-radial-gradient`。
   - `.track-card` 套用 `contain: layout style paint` 與 `content-visibility: auto; contain-intrinsic-size: auto 440px`，並將 `body` 裝飾性輻射漸層鎖定於首屏 720px。
 
+### 2.6 公開即時戰況頁（`/results` ＋ `GET /api/stats`）
+- **去識別化聚合端點**：`functions/api/stats.js` 並行執行 4 筆 SQL 聚合查詢（總票數、曲目累計得票、宣告國家／地區分布、每日投票節奏），並透過 `VALID_TRACK_IDS` 過濾非名單曲目，回傳 `Cache-Control: no-store` 且絕不暴露 `voter_token`、`id` 或 `cf_country` 逐列明細。
+- **標準競爭排名與 Top 10 入選線**：前端 `public/results.js` 以標準競爭排名（同票並列名次，如 `1, 1, 3`）呈現 Top 3 黑膠頒獎台與 32 首完整排行，並在未篩選狀態下於第 10 名下方加入 `TOP 10 REVEAL CUTOFF` 虛線標示，方便舞友追蹤入榜門檻。
+- **投後兩段式引導與個人化戰況**：送出選票後先開啟 `#thanks-dialog` 保留 9:16 IG 限動圖卡下載時刻（避免硬跳轉導致無法領卡），並將主行動鈕設為「前往即時戰況 →」（`/results?justVoted=1`）；戰況頁透過同源 `GET /api/ballot` 識別投票者選曲，顯示「你的 3 首目前排名」與 `✓ 你投的歌` 徽章，並提供 `./?share=1` 深連結隨時返回重新開啟 IG 分享卡。
+- **視覺一致性與輕量圖表**：複用 `styles.css` 午夜黑膠 `:root` 設計語言，不引入外部圖表套件，以純 CSS 比例條與 Flex 柱狀圖繪製地區分布、曲風堆疊條與每日趨勢，同時支援頁內 30 秒 Spotify 試聽與零票數空狀態引導。
+
 ## 3. 排除的替代方案 (Rejected Alternatives)
 
 | 替代方案 | 排除原因 (Why Rejected) |
 | :--- | :--- |
 | **GitHub Pages 純靜態 + 外部 Google Apps Script / Supabase** | 需額外管理外部試算表或第三方專案金鑰，且無法同網域核發 `HttpOnly` Cookie 與讀取 Cloudflare 邊緣 `request.cf.country`。 |
-| **公開即時排行榜與總票數 API** | 匿名公開票數容易引發從眾效應或針對特定曲目灌票；改由管理者透過 `scripts/tally.sh` 唯讀查詢並在揭曉日統一公布 Top 10。 |
+| **在戰況 API 回傳原始 `ballots` 逐列明細給前端統計** | 即使去掉 IP 仍可能暴露 `voter_token` 或時間序關聯，改由 Pages Function 在伺服器端先完成 SQL `GROUP BY` 聚合後僅回傳統計數字。 |
+| **在戰況頁引入 Chart.js / ECharts 等前端圖表庫** | 增加首屏體積且難以與黑膠唱片編輯風完全融合；以純 CSS 比例條與 DOM API 即可達成高幀率、零依賴且 XSS 安全的視覺呈現。 |
 | **在 32 張卡片上直接嵌入 32 個 Spotify `<iframe>`** | 會造成行動裝置首屏大量下載第三方播放器資源並拖慢互動體驗。 |
 | **抽換既有 20 首中的重複藝人以維持 20 首上限** | D1 資料庫已有正式投票紀錄，移除既有 track ID 會破壞已投回執顯示與統計一致性；改採擴增為 32 首並動態計算前端首數，同時保留舞池常播曲目、新曲樂評精選與獎項代表作。 |
 | **維持全站常駐 `backdrop-filter: blur()` 與每次全量 `innerHTML` 重繪** | 在 Firefox WebRender 上會於每幀捲動與點擊時造成大範圍離屏模糊重算與整批卡片重新排版；移除高不透明度條列的毛玻璃並改為 DOM 快取原地更新，在幾乎不影響視覺的前提下消除了捲動與互動卡頓。 |
