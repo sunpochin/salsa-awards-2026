@@ -69,6 +69,9 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 - **SSRF 安全防護的 oEmbed 自動帶入**：`GET /api/nominations?resolve=...` 嚴格用正則萃取 22 碼 Spotify Track ID 或 11 碼 YouTube Video ID，再由伺服器端重新組裝成白名單官方 URL 去呼叫 oEmbed，絕不直接 `fetch()` 使用者傳入的任意網址；其他合法 `https://` 網址則僅保存連結不做伺服器端抓取。
 - **防洗版與自動合併**：複用 `sma2026_voter` HttpOnly Cookie 與 `nomination_supporters(nomination_id, voter_token)` 複合主鍵，同一瀏覽器最多新增 5 筆提名且每首僅能 `+1` 一次；若重複提名官方 32 首曲目回傳 `409 ALREADY_IN_BALLOT`，若提名已被其他舞友提過的曲目則自動合併為 `+1` 附議。前端嚴格採用 `document.createElement` + `textContent` 渲染，杜絕社群輸入造成的 XSS。
 
+### 2.9 社群宣傳影片自動化產線（`scripts/build-ig-reel.mjs`）
+- **HTML/CSS + Chrome Headless + FFmpeg 管線**：由於本機 FFmpeg 未編譯 `drawtext` 且純命令列濾鏡難以呈現 Vinyl Club Editorial 黑膠光澤與繁中排版，改由腳本動態注入 Base64 專輯封面並以 Chrome Headless 輸出 7 張 1080×1920（預留 IG Reels 安全邊距）圖卡，再由 FFmpeg 以 2 倍超取樣 `zoompan` 與 `xfade` 合成 H.264 30fps MP4；同時輸出「2026 串燒混音有聲版」與「適合套用 IG 內建音樂的無聲版」，避免把大型二進位影片提交進 Git 歷史。
+
 ## 3. 排除的替代方案 (Rejected Alternatives)
 
 | 替代方案 | 排除原因 (Why Rejected) |

@@ -4,3 +4,6 @@ node_modules/
 .dev.vars
 .env*
 *.log
+promo/*.mp4
+promo/*.png
+promo/.tmp/
