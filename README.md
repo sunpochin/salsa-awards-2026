@@ -4,6 +4,7 @@
 
 - **正式網址**：https://salsa-awards-2026.pages.dev
 - **公開即時戰況**：https://salsa-awards-2026.pages.dev/results
+- **2026 遺珠提名池**：站內支援舞者貼上 Spotify / YouTube 連結提名漏網 2026 新曲並對既有提名按 `+1` 附議。
 - **候選名單來源**：整合 2026 年 SunPoChin (Pachinko) 現場播歌歌單、站內 2026 新發行樂評精選與第 27 屆 Latin Grammy Awards（2026）Best Salsa Album／Best Tropical Song 入圍及得獎代表作，共 32 首 Salsa、Timba、Son 與 Charanga 曲目。
 
 ## 核心特色
@@ -31,14 +32,24 @@ salsa-awards-2026/
 ├── functions/
 │   └── api/
 │       ├── ballot.js       # GET/POST /api/ballot（D1 + HttpOnly Cookie）
-│       └── stats.js        # GET /api/stats（去識別化即時聚合統計）
+│       ├── stats.js        # GET /api/stats（去識別化即時聚合統計）
+│       └── nominations.js  # GET/POST /api/nominations（遺珠提名、+1 附議與安全 oEmbed）
 ├── migrations/
-│   └── 0001_init.sql       # D1 ballots 資料表 schema
+│   ├── 0001_init.sql       # D1 ballots 資料表 schema
+│   └── 0002_nominations.sql# D1 nominations 與 nomination_supporters 資料表 schema
+├── docs/
+│   └── 2026-h2-salsa-report.md # 2026 下半年（7–12 月）區域漏網代表作調查
+├── data/
+│   ├── candidates-2026.json# 多源自動探索產出之去重候選 JSON
+│   └── candidates-2026.md  # 多源自動探索產出之 Top 50 / 下半年焦點報告
 ├── scripts/
-│   └── tally.sh            # 管理者唯讀計票查詢腳本
+│   ├── discover-2026.mjs   # 多源 2026 Salsa 自動探索腳本（Deezer/iTunes/樂評等）
+│   └── tally.sh            # 管理者唯讀計票與遺珠提名查詢腳本
 ├── tests/
 │   ├── ballot-api.test.mjs # /api/ballot API 單元測試
-│   └── stats-api.test.mjs  # /api/stats API 單元測試
+│   ├── stats-api.test.mjs  # /api/stats API 單元測試
+│   ├── discover-2026.test.mjs # 探索腳本過濾與去重單元測試
+│   └── nominations-api.test.mjs # /api/nominations API 單元測試
 ├── wrangler.jsonc
 └── TECHNICAL.md
 ```
@@ -46,13 +57,19 @@ salsa-awards-2026/
 ## 常用指令
 
 ```bash
-# 執行 API 單元測試
+# 執行 API 與探索腳本單元測試
 node --test tests/*.test.mjs
+
+# 執行 2026 多源新曲自動探索腳本（產出 data/candidates-2026.*）
+node scripts/discover-2026.mjs --limit 150
+
+# 套用 D1 資料庫 Migration（首次啟用遺珠提名池前執行）
+npx wrangler d1 migrations apply salsa-awards-2026-db --remote
 
 # 部署至 Cloudflare Pages
 npx wrangler pages deploy public --project-name salsa-awards-2026 --branch main
 
-# 查詢 D1 即時總票數、曲目排行與地區分布（唯讀）
+# 查詢 D1 即時總票數、曲目排行、地區分布與社群遺珠提名（唯讀）
 ./scripts/tally.sh
 ```
 

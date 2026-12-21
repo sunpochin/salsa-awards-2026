@@ -26,3 +26,9 @@ echo ""
 echo "📡 4. Cloudflare 邊緣連線地區分布 (Connection Country)"
 npx --yes wrangler d1 execute "$DB_NAME" --remote --command \
   "SELECT COALESCE(cf_country, 'UNKNOWN') AS cf_country, COUNT(*) AS ballots FROM ballots GROUP BY cf_country ORDER BY ballots DESC, cf_country ASC;"
+
+echo ""
+echo "💡 5. 社群 2026 遺珠提名排行 (Community Nominations)"
+npx --yes wrangler d1 execute "$DB_NAME" --remote --command \
+  "SELECT id, artist, title, style, support_count, status, country, created_at FROM nominations ORDER BY support_count DESC, created_at DESC LIMIT 30;" \
+  || echo "（若尚未套用 migrations/0002_nominations.sql，可先執行 wrangler d1 migrations apply 後再查詢）"

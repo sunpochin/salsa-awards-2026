@@ -1,0 +1,3830 @@
+{
+  "generatedAt": "2026-12-21T19:06:49.990Z",
+  "existingCount": 32,
+  "totalRawItems": 607,
+  "totalCandidates": 506,
+  "sources": {
+    "deezer": {
+      "status": "ok",
+      "playlistsScanned": 14,
+      "albumsChecked": 240,
+      "verified2026": 22
+    },
+    "itunes": {
+      "status": "ok",
+      "queriesAttempted": 53,
+      "queriesSucceeded": 40,
+      "verified2026": 143
+    },
+    "editorial": {
+      "status": "ok",
+      "solarPosts": 100,
+      "newGenPosts": 40,
+      "extractedItems": 442
+    },
+    "musicbrainz": {
+      "status": "ok",
+      "count": 0
+    },
+    "spotify": {
+      "status": "skipped_no_credentials"
+    },
+    "discogs": {
+      "status": "skipped_no_token"
+    },
+    "bandcamp": {
+      "status": "ok",
+      "count": 0
+    }
+  },
+  "candidates": [
+    {
+      "key": "nikki alva::sincronia",
+      "title": "Sincronía",
+      "artist": "Nikki Alva",
+      "album": "Sincronía",
+      "releaseDate": "2026-08-28",
+      "style": "modern",
+      "sources": [
+        "deezer",
+        "newgensalsa-chart"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/4184882272",
+        "https://www.newgensalsa.com/newgensalsa-romantica-playlist-december-2026/"
+      ],
+      "playlistCount": 3,
+      "deezerRank": 107297,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/5076a0b6c0811adb591219493f3d8952/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 72.68
+    },
+    {
+      "key": "hector zalsumba rivera::a special love",
+      "title": "A Special Love",
+      "artist": "Héctor Zalsumba Rivera",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club",
+        "newgensalsa-chart"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/hector-zalsumba-rivera-a-special-love/",
+        "https://www.newgensalsa.com/newgensalsa-bolero-playlist-december-2026/",
+        "https://www.newgensalsa.com/newgensalsa-romantica-playlist-december-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 3,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 70
+    },
+    {
+      "key": "conjunto caribeno::abreme la puerta",
+      "title": "Ábreme la Puerta",
+      "artist": "Conjunto Caribeno Ft. Chany & Javy Y el Caribe",
+      "album": "",
+      "releaseDate": "2026-11-24",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-musica-navidena-playlist-december-2026/",
+        "https://www.newgensalsa.com/abreme-la-puerta-conjunto-caribeno-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 3,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 70
+    },
+    {
+      "key": "marc anthony::como en el idilio",
+      "title": "Como en el Idilio",
+      "artist": "Marc Anthony",
+      "album": "Como en el Idilio",
+      "releaseDate": "2026-02-05",
+      "style": "timba",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/3786707482"
+      ],
+      "playlistCount": 5,
+      "deezerRank": 551338,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/2ca2c9744b2c38f28cf991116467c1c6/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": true,
+      "score": 62.78
+    },
+    {
+      "key": "gabo aldahir::contrarreloj",
+      "title": "Contrarreloj",
+      "artist": "Gabo Aldahir",
+      "album": "",
+      "releaseDate": "2026-11-25",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/gabo-aldahir-contrarreloj/",
+        "https://www.newgensalsa.com/contrarreloj-gabo-aldahir-video-oficial-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "anthony colon::los reyes de juana diaz",
+      "title": "Los Reyes de Juana Diaz",
+      "artist": "Anthony Colòn",
+      "album": "",
+      "releaseDate": "2026-11-24",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-musica-navidena-playlist-december-2026/",
+        "https://www.newgensalsa.com/los-reyes-de-juana-diaz-anthony-colon-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "brenda k starr::feliz navidad",
+      "title": "Feliz Navidad",
+      "artist": "Brenda K Starr",
+      "album": "",
+      "releaseDate": "2026-11-24",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-musica-navidena-playlist-december-2026/",
+        "https://www.newgensalsa.com/feliz-navidad-brenda-k-starr-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "david atanacio::y nos vamos de parranda",
+      "title": "Y Nos Vamos De Parranda",
+      "artist": "David Atanacio y Omar Negron",
+      "album": "",
+      "releaseDate": "2026-11-24",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-musica-navidena-playlist-december-2026/",
+        "https://www.newgensalsa.com/y-nos-vamos-de-parranda-david-atanacio-y-omar-negron-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "grupo atabal::llego la navidad",
+      "title": "Llego la Navidad",
+      "artist": "Grupo Atabal",
+      "album": "",
+      "releaseDate": "2026-11-24",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-musica-navidena-playlist-december-2026/",
+        "https://www.newgensalsa.com/llego-la-navidad-grupo-atabal-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "la paris all stars orchestra::un santa claus boricua",
+      "title": "Un Santa Claus Boricua",
+      "artist": "La Paris All-Stars Orchestra Ft. Omar Negron",
+      "album": "",
+      "releaseDate": "2026-11-24",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-musica-navidena-playlist-december-2026/",
+        "https://www.newgensalsa.com/un-santa-claus-boricua-la-paris-all-stars-orchestra-ft-omar-negron-video-oficial-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "mayra bello::yo lo gasto todo",
+      "title": "Yo Lo Gasto Todo",
+      "artist": "Mayra Bello",
+      "album": "",
+      "releaseDate": "2026-11-24",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-musica-navidena-playlist-december-2026/",
+        "https://www.newgensalsa.com/yo-lo-gasto-todo-mayra-bello-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "noel vargas::tu angel",
+      "title": "Tu Angel",
+      "artist": "Noel Vargas y Su Orquesta",
+      "album": "",
+      "releaseDate": "2026-11-24",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-musica-navidena-playlist-december-2026/",
+        "https://www.newgensalsa.com/tu-angel-noel-vargas-y-su-orquesta-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "dj lindo::mi melao",
+      "title": "Mi Melao",
+      "artist": "DJ Lindo (feat. Nestor Pacheco)",
+      "album": "",
+      "releaseDate": "2026-11-23",
+      "style": "dura",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/the-newgensalsa-dura-international-club-playlist-december-2026/",
+        "https://www.newgensalsa.com/mi-melao-dj-lindo-ft-nestor-pacheco-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "echo park project::you should be dancing",
+      "title": "You Should Be Dancing",
+      "artist": "Echo Park Project Ft. Ricky Luis",
+      "album": "",
+      "releaseDate": "2026-11-23",
+      "style": "modern",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/the-newgensalsa-latin-jazz-playlist-december-2026/",
+        "https://www.newgensalsa.com/you-should-be-dancing-echo-park-project-ft-ricky-luis-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "frukito latin band::suenalo",
+      "title": "Suenalo",
+      "artist": "Frukito Latin Band",
+      "album": "",
+      "releaseDate": "2026-11-23",
+      "style": "dura",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/the-newgensalsa-dura-international-club-playlist-december-2026/",
+        "https://www.newgensalsa.com/suenalo-frukito-latin-band-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "rafi marrero::sonerito guarachero",
+      "title": "Sonerito Guarachero",
+      "artist": "Rafi Marrero Y Su Orquesta.",
+      "album": "",
+      "releaseDate": "2026-11-23",
+      "style": "dura",
+      "sources": [
+        "newgensalsa-chart",
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/the-newgensalsa-dura-international-club-playlist-december-2026/",
+        "https://www.newgensalsa.com/sonerito-guarachero-rafi-marrero-y-su-orquesta-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 58
+    },
+    {
+      "key": "grupo lo nuestro::amor fingido",
+      "title": "Amor Fingido",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "romantica",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/amor-fingido/1893218591?i=1893218596&uo=4",
+        "https://music.apple.com/co/album/amor-fingido/1893218591?i=1893218596&uo=4",
+        "https://music.apple.com/mx/album/amor-fingido/1893218591?i=1893218596&uo=4",
+        "https://music.apple.com/pe/album/amor-fingido/1893218591?i=1893218596&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/68/32/6f/68326f8d-46e5-433b-34cf-45a025ccaab6/mzaf_7058519285461493757.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "grupo lo nuestro::quadate en mi ritmo",
+      "title": "Quadate En Mi Ritmo",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/quadate-en-mi-ritmo/1893218591?i=1893218598&uo=4",
+        "https://music.apple.com/co/album/quadate-en-mi-ritmo/1893218591?i=1893218598&uo=4",
+        "https://music.apple.com/mx/album/quadate-en-mi-ritmo/1893218591?i=1893218598&uo=4",
+        "https://music.apple.com/pe/album/quadate-en-mi-ritmo/1893218591?i=1893218598&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/ba/fc/7cbafc2b-b3a9-28fa-c0c5-320fcc39505a/mzaf_14013907777653926252.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa adn::arde la pista",
+      "title": "Arde la Pista",
+      "artist": "Salsa ADN",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-02-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/arde-la-pista/1872373957?i=1872373961&uo=4",
+        "https://music.apple.com/co/album/arde-la-pista/1872373957?i=1872373961&uo=4",
+        "https://music.apple.com/mx/album/arde-la-pista/1872373957?i=1872373961&uo=4",
+        "https://music.apple.com/pe/album/arde-la-pista/1872373957?i=1872373961&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0c/8a/ed/0c8aed49-ebc8-0495-2100-b37ca4123e80/mzaf_1573997853470043050.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/8a/f8/f68af807-f874-ce14-4fb1-ecfa0d121644/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa adn::bailando en cuba",
+      "title": "Bailando en Cuba",
+      "artist": "Salsa ADN",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-02-06",
+      "style": "timba",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/bailando-en-cuba/1872373957?i=1872373963&uo=4",
+        "https://music.apple.com/co/album/bailando-en-cuba/1872373957?i=1872373963&uo=4",
+        "https://music.apple.com/mx/album/bailando-en-cuba/1872373957?i=1872373963&uo=4",
+        "https://music.apple.com/pe/album/bailando-en-cuba/1872373957?i=1872373963&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/55/9f/d6559f4d-1472-0671-c8d1-8715cce64f4c/mzaf_8066184482043811953.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/8a/f8/f68af807-f874-ce14-4fb1-ecfa0d121644/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa adn::sigue mi clave",
+      "title": "Sigue Mi Clave",
+      "artist": "Salsa ADN",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-02-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/sigue-mi-clave/1872373957?i=1872373962&uo=4",
+        "https://music.apple.com/co/album/sigue-mi-clave/1872373957?i=1872373962&uo=4",
+        "https://music.apple.com/mx/album/sigue-mi-clave/1872373957?i=1872373962&uo=4",
+        "https://music.apple.com/pe/album/sigue-mi-clave/1872373957?i=1872373962&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d6/be/83/d6be8348-7eea-0ebe-4a57-e3b8f3fa2e90/mzaf_4110910767781267174.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/8a/f8/f68af807-f874-ce14-4fb1-ecfa0d121644/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::la descarada",
+      "title": "La descarada",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/la-descarada/1866894543?i=1866894544&uo=4",
+        "https://music.apple.com/co/album/la-descarada/1866894543?i=1866894544&uo=4",
+        "https://music.apple.com/mx/album/la-descarada/1866894543?i=1866894544&uo=4",
+        "https://music.apple.com/pe/album/la-descarada/1866894543?i=1866894544&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/4e/85/c84e8568-4243-b723-d158-b2a077513889/mzaf_902686008845545189.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::la agenda",
+      "title": "La agenda",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/la-agenda/1866894543?i=1866894645&uo=4",
+        "https://music.apple.com/co/album/la-agenda/1866894543?i=1866894645&uo=4",
+        "https://music.apple.com/mx/album/la-agenda/1866894543?i=1866894645&uo=4",
+        "https://music.apple.com/pe/album/la-agenda/1866894543?i=1866894645&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/dc/d5/2cdcd55b-e796-c04f-3b44-4733a8cc8861/mzaf_9960562198189562484.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::el ritmo del reino",
+      "title": "El Ritmo del Reino",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/el-ritmo-del-reino/1866894543?i=1866894546&uo=4",
+        "https://music.apple.com/co/album/el-ritmo-del-reino/1866894543?i=1866894546&uo=4",
+        "https://music.apple.com/mx/album/el-ritmo-del-reino/1866894543?i=1866894546&uo=4",
+        "https://music.apple.com/pe/album/el-ritmo-del-reino/1866894543?i=1866894546&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/9b/1b/b19b1b3b-2491-d648-e956-616765aa4b08/mzaf_13640385438685990207.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::el retrato",
+      "title": "El retrato",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/el-retrato/1866894543?i=1866894642&uo=4",
+        "https://music.apple.com/co/album/el-retrato/1866894543?i=1866894642&uo=4",
+        "https://music.apple.com/mx/album/el-retrato/1866894543?i=1866894642&uo=4",
+        "https://music.apple.com/pe/album/el-retrato/1866894543?i=1866894642&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1a/3f/fb/1a3ffb95-67ee-5154-d805-f21136e6b1fd/mzaf_8870161950779328572.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::en linea",
+      "title": "En linea",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/en-linea/1866894543?i=1866894647&uo=4",
+        "https://music.apple.com/co/album/en-linea/1866894543?i=1866894647&uo=4",
+        "https://music.apple.com/mx/album/en-linea/1866894543?i=1866894647&uo=4",
+        "https://music.apple.com/pe/album/en-linea/1866894543?i=1866894647&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6f/4b/63/6f4b6322-5a9d-5b02-7edd-fba5b421582a/mzaf_7424431443352597322.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::en el asiento de atras",
+      "title": "En el asiento de atrás",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/en-el-asiento-de-atr%C3%A1s/1866894543?i=1866894648&uo=4",
+        "https://music.apple.com/co/album/en-el-asiento-de-atr%C3%A1s/1866894543?i=1866894648&uo=4",
+        "https://music.apple.com/mx/album/en-el-asiento-de-atr%C3%A1s/1866894543?i=1866894648&uo=4",
+        "https://music.apple.com/pe/album/en-el-asiento-de-atr%C3%A1s/1866894543?i=1866894648&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/4d/11/454d11bc-ac5a-7ea3-a7b0-a94a037d7e5f/mzaf_3273907329184680710.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::juramos sin saber",
+      "title": "Juramos sin saber",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/juramos-sin-saber/1866894543?i=1866894646&uo=4",
+        "https://music.apple.com/co/album/juramos-sin-saber/1866894543?i=1866894646&uo=4",
+        "https://music.apple.com/mx/album/juramos-sin-saber/1866894543?i=1866894646&uo=4",
+        "https://music.apple.com/pe/album/juramos-sin-saber/1866894543?i=1866894646&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/0e/a2/170ea2a3-6098-939c-650b-91895783058b/mzaf_6509251386528439697.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::contra la manesilla",
+      "title": "Contra la manesilla",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/contra-la-manesilla/1866894543?i=1866894649&uo=4",
+        "https://music.apple.com/co/album/contra-la-manesilla/1866894543?i=1866894649&uo=4",
+        "https://music.apple.com/mx/album/contra-la-manesilla/1866894543?i=1866894649&uo=4",
+        "https://music.apple.com/pe/album/contra-la-manesilla/1866894543?i=1866894649&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a6/e7/b3/a6e7b3cb-c159-efa0-20b4-059d3fd93b85/mzaf_12164519602415028716.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::dos latidos",
+      "title": "Dos latidos",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/dos-latidos/1866894543?i=1866894550&uo=4",
+        "https://music.apple.com/co/album/dos-latidos/1866894543?i=1866894550&uo=4",
+        "https://music.apple.com/mx/album/dos-latidos/1866894543?i=1866894550&uo=4",
+        "https://music.apple.com/pe/album/dos-latidos/1866894543?i=1866894550&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/1e/72/471e72d7-2c62-19ca-92ac-f349c8439447/mzaf_3356575255633605942.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::voy de frente",
+      "title": "Voy de frente",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/voy-de-frente/1866894543?i=1866894644&uo=4",
+        "https://music.apple.com/co/album/voy-de-frente/1866894543?i=1866894644&uo=4",
+        "https://music.apple.com/mx/album/voy-de-frente/1866894543?i=1866894644&uo=4",
+        "https://music.apple.com/pe/album/voy-de-frente/1866894543?i=1866894644&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2d/f6/17/2df61789-1b10-c6fd-ca8e-f064f1fab5bd/mzaf_9108686061135295636.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::que mas te puedo decir",
+      "title": "Que más te puedo decir",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/que-m%C3%A1s-te-puedo-decir/1866894543?i=1866894643&uo=4",
+        "https://music.apple.com/co/album/que-m%C3%A1s-te-puedo-decir/1866894543?i=1866894643&uo=4",
+        "https://music.apple.com/mx/album/que-m%C3%A1s-te-puedo-decir/1866894543?i=1866894643&uo=4",
+        "https://music.apple.com/pe/album/que-m%C3%A1s-te-puedo-decir/1866894543?i=1866894643&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/06/b1/bc06b17d-3021-fe5f-3a5b-d048d7be7fb9/mzaf_2275241840875166364.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "salsa mixta::la cuenta del amor",
+      "title": "La cuenta del amor",
+      "artist": "Salsa mixta",
+      "album": "Salsa2026",
+      "releaseDate": "2026-01-06",
+      "style": "romantica",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-mx",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/la-cuenta-del-amor/1866894543?i=1866894547&uo=4",
+        "https://music.apple.com/co/album/la-cuenta-del-amor/1866894543?i=1866894547&uo=4",
+        "https://music.apple.com/mx/album/la-cuenta-del-amor/1866894543?i=1866894547&uo=4",
+        "https://music.apple.com/pe/album/la-cuenta-del-amor/1866894543?i=1866894547&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3f/cc/90/3fcc90b7-25b4-b6f5-1503-56e4d7fd4a72/mzaf_3686401061771650849.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/23/41/f1/2341f140-da29-5f54-2ce1-2942ed31edfc/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 56
+    },
+    {
+      "key": "maluma::1 1",
+      "title": "1+1",
+      "artist": "Maluma",
+      "album": "1+1",
+      "releaseDate": "2026-01-28",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/3783834412"
+      ],
+      "playlistCount": 3,
+      "deezerRank": 579383,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/25bfb40e24781645f784f5e00b77b6e5/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 52.48
+    },
+    {
+      "key": "alexander abreu::fantasia",
+      "title": "Fantasía",
+      "artist": "Alexander Abreu",
+      "album": "Fantasía",
+      "releaseDate": "2026-01-24",
+      "style": "timba",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/3796918612"
+      ],
+      "playlistCount": 4,
+      "deezerRank": 204643,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/ab69ea82857d912b8d9d65e5d7a1019d/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": true,
+      "score": 51.12
+    },
+    {
+      "key": "el nino::que le digo al amor",
+      "title": "QUE LE DIGO AL AMOR",
+      "artist": "El Nino Y La Verdad",
+      "album": "QUE LE DIGO AL AMOR",
+      "releaseDate": "2026-03-06",
+      "style": "romantica",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/3809959612"
+      ],
+      "playlistCount": 4,
+      "deezerRank": 149622,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/29fc764a88c5300f2af70bc1dce410f1/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 49.74
+    },
+    {
+      "key": "mayor tom::miami madrid",
+      "title": "MIAMI MADRID",
+      "artist": "Mayor Tom",
+      "album": "MIAMI MADRID",
+      "releaseDate": "2026-08-21",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/4182040862"
+      ],
+      "playlistCount": 3,
+      "deezerRank": 100000,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/ec31a4cee80eacfab1328f98390f8be9/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 46.5
+    },
+    {
+      "key": "proyecto c::por si te vuelvo a ver",
+      "title": "Por Si Te Vuelvo a Ver",
+      "artist": "Proyecto C",
+      "album": "",
+      "releaseDate": "2026-11-23",
+      "style": "romantica",
+      "sources": [
+        "newgensalsa-chart"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/newgensalsa-romantica-playlist-december-2026/",
+        "https://www.newgensalsa.com/the-newgensalsa-dura-international-club-playlist-december-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 2,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 44
+    },
+    {
+      "key": "timbalive::yo te sigo",
+      "title": "Yo Te Sigo",
+      "artist": "TIMBALIVE",
+      "album": "Yo Te Sigo",
+      "releaseDate": "2026-03-06",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/3865494221"
+      ],
+      "playlistCount": 3,
+      "deezerRank": 229784,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/2f57bc8cf8bdb0385c56d40db94440b1/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 43.74
+    },
+    {
+      "key": "grupo lo nuestro::que nos paso",
+      "title": "Que Nos Paso?",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/que-nos-paso/1893218591?i=1893218594&uo=4",
+        "https://music.apple.com/co/album/que-nos-paso/1893218591?i=1893218594&uo=4",
+        "https://music.apple.com/pe/album/que-nos-paso/1893218591?i=1893218594&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/39/f2/5d/39f25d1e-e7d5-3e6b-ef25-0e6644d10e96/mzaf_12433485203101002021.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "grupo lo nuestro::tu y yo",
+      "title": "Tu Y Yo",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/tu-y-yo/1893218591?i=1893218603&uo=4",
+        "https://music.apple.com/co/album/tu-y-yo/1893218591?i=1893218603&uo=4",
+        "https://music.apple.com/pe/album/tu-y-yo/1893218591?i=1893218603&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/60/65/04/606504f6-35b0-2e1f-d120-baf0b3e3a521/mzaf_732711763873009383.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "grupo lo nuestro::se prendio la noche",
+      "title": "Se Prendió La Noche",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/se-prendi%C3%B3-la-noche/1893218591?i=1893218601&uo=4",
+        "https://music.apple.com/co/album/se-prendi%C3%B3-la-noche/1893218591?i=1893218601&uo=4",
+        "https://music.apple.com/pe/album/se-prendi%C3%B3-la-noche/1893218591?i=1893218601&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/12/bd/fc12bdf1-0db7-4ce1-98e7-0c7d256800f2/mzaf_15157225111150318349.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "grupo lo nuestro::no pasa nada",
+      "title": "No Pasa Nada",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/no-pasa-nada/1893218591?i=1893218595&uo=4",
+        "https://music.apple.com/co/album/no-pasa-nada/1893218591?i=1893218595&uo=4",
+        "https://music.apple.com/pe/album/no-pasa-nada/1893218591?i=1893218595&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/3d/bf/113dbf3c-47d4-0300-651f-be87cdc9795c/mzaf_13694341942509048087.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "grupo lo nuestro::mucho ceros",
+      "title": "Mucho Ceros",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/mucho-ceros/1893218591?i=1893218593&uo=4",
+        "https://music.apple.com/co/album/mucho-ceros/1893218591?i=1893218593&uo=4",
+        "https://music.apple.com/pe/album/mucho-ceros/1893218591?i=1893218593&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/81/7e/fe817e23-4a27-17d2-025e-46783aecb55f/mzaf_8513582423440104053.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "grupo lo nuestro::mi amor a la basura",
+      "title": "Mi Amor a La Basura",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "romantica",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/mi-amor-a-la-basura/1893218591?i=1893218597&uo=4",
+        "https://music.apple.com/co/album/mi-amor-a-la-basura/1893218591?i=1893218597&uo=4",
+        "https://music.apple.com/pe/album/mi-amor-a-la-basura/1893218591?i=1893218597&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/69/84/ab/6984abc9-fa79-10e6-8aa5-f3a7b654d4f9/mzaf_10905913295182500766.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "grupo lo nuestro::modo avion",
+      "title": "Modo Avion",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/modo-avion/1893218591?i=1893218600&uo=4",
+        "https://music.apple.com/co/album/modo-avion/1893218591?i=1893218600&uo=4",
+        "https://music.apple.com/pe/album/modo-avion/1893218591?i=1893218600&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/e0/a6/9ee0a667-256b-2b74-ca7c-0452ff591cda/mzaf_3276545571968626172.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "grupo lo nuestro::la vida pasa",
+      "title": "La Vida Pasa",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/la-vida-pasa/1893218591?i=1893218604&uo=4",
+        "https://music.apple.com/co/album/la-vida-pasa/1893218591?i=1893218604&uo=4",
+        "https://music.apple.com/pe/album/la-vida-pasa/1893218591?i=1893218604&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/49/fa/b3/49fab363-4943-2c7e-383b-fe5d02836fd1/mzaf_12389995111122222913.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "grupo lo nuestro::una oportunidad",
+      "title": "Una Oportunidad",
+      "artist": "Grupo Lo Nuestro",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-04-12",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/una-oportunidad/1893218591?i=1893218602&uo=4",
+        "https://music.apple.com/co/album/una-oportunidad/1893218591?i=1893218602&uo=4",
+        "https://music.apple.com/pe/album/una-oportunidad/1893218591?i=1893218602&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c3/f6/59/c3f65971-57ec-2a66-bc2d-a9284774502e/mzaf_8486406261370028902.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/b9/7b/6c/b97b6cf7-400a-1d2d-3d1a-df4866914655/823000319145.png/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "salsa adn::pasos de baile de salsa",
+      "title": "Pasos de baile de Salsa",
+      "artist": "Salsa ADN",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-02-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/pasos-de-baile-de-salsa/1872373957?i=1872373958&uo=4",
+        "https://music.apple.com/co/album/pasos-de-baile-de-salsa/1872373957?i=1872373958&uo=4",
+        "https://music.apple.com/pe/album/pasos-de-baile-de-salsa/1872373957?i=1872373958&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/05/a5/b7/05a5b7ea-86dd-06ab-3eac-f59cdf28843b/mzaf_8915568444714796186.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/8a/f8/f68af807-f874-ce14-4fb1-ecfa0d121644/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "salsa adn::bailando salsa diario",
+      "title": "Bailando Salsa Diario",
+      "artist": "Salsa ADN",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-02-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/bailando-salsa-diario/1872373957?i=1872373959&uo=4",
+        "https://music.apple.com/co/album/bailando-salsa-diario/1872373957?i=1872373959&uo=4",
+        "https://music.apple.com/pe/album/bailando-salsa-diario/1872373957?i=1872373959&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/93/0c/f3/930cf31f-c701-5eaf-7e2b-6faf520f3fac/mzaf_18262538819774809788.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/8a/f8/f68af807-f874-ce14-4fb1-ecfa0d121644/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "salsa adn::que baile el corazon",
+      "title": "Que Baile el Corazón",
+      "artist": "Salsa ADN",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-02-06",
+      "style": "romantica",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/que-baile-el-corazo-n/1872373957?i=1872373960&uo=4",
+        "https://music.apple.com/co/album/que-baile-el-corazo-n/1872373957?i=1872373960&uo=4",
+        "https://music.apple.com/pe/album/que-baile-el-corazo-n/1872373957?i=1872373960&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/a3/55/20/a3552045-db27-7354-c46e-7fe5e68011b9/mzaf_3216977516283695848.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/8a/f8/f68af807-f874-ce14-4fb1-ecfa0d121644/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "salsa adn::la vida se baila",
+      "title": "La Vida Se Baila",
+      "artist": "Salsa ADN",
+      "album": "Salsa 2026",
+      "releaseDate": "2026-02-06",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "itunes-co",
+        "itunes-pe"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/la-vida-se-baila/1872373957?i=1872373964&uo=4",
+        "https://music.apple.com/co/album/la-vida-se-baila/1872373957?i=1872373964&uo=4",
+        "https://music.apple.com/pe/album/la-vida-se-baila/1872373957?i=1872373964&uo=4"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/0a/78/e00a7842-0aec-0845-f240-da46a7659f1f/mzaf_11559972095329497031.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f6/8a/f8/f68af807-f874-ce14-4fb1-ecfa0d121644/artwork.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 42
+    },
+    {
+      "key": "chuwi::plei",
+      "title": "Plei",
+      "artist": "CHUWI",
+      "album": "Libertad",
+      "releaseDate": "2026-10-14",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/4350538672"
+      ],
+      "playlistCount": 1,
+      "deezerRank": 528922,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/142095ab54df310d430bcf964dfa8f4f/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 41.22
+    },
+    {
+      "key": "maykel blanco::cuando nadie me ve",
+      "title": "Cuando Nadie Me Ve (Version Salsa)",
+      "artist": "Maykel Blanco Y Su Salsa Mayor",
+      "album": "Cuando Nadie Me Ve (Version Salsa)",
+      "releaseDate": "2026-01-23",
+      "style": "timba",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/3783530292"
+      ],
+      "playlistCount": 3,
+      "deezerRank": 115806,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/a561d9140006995c1fd8e053e2a64dfa/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 40.9
+    },
+    {
+      "key": "moa rivera::ella",
+      "title": "Ella",
+      "artist": "Moa Rivera",
+      "album": "Ella",
+      "releaseDate": "2026-06-04",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/4049502351"
+      ],
+      "playlistCount": 3,
+      "deezerRank": 103946,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/77baeae450a58bd53d09fcc7a7a0d7ac/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 40.6
+    },
+    {
+      "key": "patricia britto::siente la vida",
+      "title": "Siente la Vida",
+      "artist": "Patricia Britto",
+      "album": "Siente la Vida",
+      "releaseDate": "2026-06-18",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/4058604311"
+      ],
+      "playlistCount": 3,
+      "deezerRank": 100000,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/e3c3db77b68ccd79863a7cd800942642/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 40.5
+    },
+    {
+      "key": "charlie cruz::mi reina",
+      "title": "Mi Reina",
+      "artist": "Charlie Cruz",
+      "album": "Invicto",
+      "releaseDate": "2026-05-28",
+      "style": "modern",
+      "sources": [
+        "itunes-us",
+        "newgensalsa-chart"
+      ],
+      "sourceUrls": [
+        "https://music.apple.com/us/album/mi-reina/6767607392?i=6767607893&uo=4",
+        "https://www.newgensalsa.com/newgensalsa-romantica-playlist-december-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/55/bf/4a55bf3a-76f8-4902-f488-416831c6635f/mzaf_9255492107004269450.plus.aac.p.m4a",
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/bd/77/a6/bd77a694-29a8-bdf6-90fa-79a80c8773bc/820233304863.jpg/600x600bb.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 40
+    },
+    {
+      "key": "iamchino::gringa repartera",
+      "title": "Gringa Repartera",
+      "artist": "IAmChino",
+      "album": "Gringa Repartera",
+      "releaseDate": "2026-08-14",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/4192088572"
+      ],
+      "playlistCount": 1,
+      "deezerRank": 454055,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/9162b0657c8a4a1a6f166cb0780cbe7f/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 39.35
+    },
+    {
+      "key": "sayba music::de miami pa madrid",
+      "title": "De Miami pa’ Madrid",
+      "artist": "Sayba Music",
+      "album": "De Miami pa’ Madrid",
+      "releaseDate": "2026-10-12",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/4334306572"
+      ],
+      "playlistCount": 1,
+      "deezerRank": 376024,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/e0addd02073e3104e619ea4ce6cec6ba/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 37.4
+    },
+    {
+      "key": "sayba music::siente el ritmo",
+      "title": "Siente el Ritmo",
+      "artist": "Sayba Music",
+      "album": "Siente el Ritmo",
+      "releaseDate": "2026-08-10",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/4192008352"
+      ],
+      "playlistCount": 1,
+      "deezerRank": 265425,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/e068225a8f9c5184cd70951c049c3635/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 34.64
+    },
+    {
+      "key": "lenny tavarez::pa lo bonito",
+      "title": "PA' LO BONITO",
+      "artist": "Lenny Tavárez",
+      "album": "PA' LO BONITO",
+      "releaseDate": "2026-05-15",
+      "style": "modern",
+      "sources": [
+        "deezer"
+      ],
+      "sourceUrls": [
+        "https://www.deezer.com/track/3911167911"
+      ],
+      "playlistCount": 1,
+      "deezerRank": 463546,
+      "spotifyPopularity": 0,
+      "editorialHits": 0,
+      "previewUrl": null,
+      "cover": "https://cdn-images.dzcdn.net/images/cover/feab2becc0b2dee58ea6287f0cbd813b/500x500-000000-80-0-0.jpg",
+      "spotifyId": null,
+      "isH2": false,
+      "alreadyInBallot": false,
+      "score": 33.59
+    },
+    {
+      "key": "colectivo manteca::me quede",
+      "title": "Me Quedé",
+      "artist": "Colectivo Manteca feat. Jan Félix Quintana",
+      "album": "",
+      "releaseDate": "2026-12-21",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/colectivo-manteca-feat-jan-felix-quintana-me-quede/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "aymee nuviola::la reina del tambor",
+      "title": "La Reina Del Tambor",
+      "artist": "Aymée Nuviola & Queen Day",
+      "album": "",
+      "releaseDate": "2026-12-19",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/aymee-nuviola-queen-day-la-reina-del-tambor/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "charismel::llegaste",
+      "title": "Llegaste",
+      "artist": "Charismel",
+      "album": "",
+      "releaseDate": "2026-12-19",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/llegaste-charismel-video-oficial-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "eduardo moreno::elegia para un corazon",
+      "title": "Elegía Para Un Corazón",
+      "artist": "Eduardo Moreno & Okocán",
+      "album": "",
+      "releaseDate": "2026-12-19",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/eduardo-moreno-okocan-elegia-para-un-corazon/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "julio montalvo::promesas rotas",
+      "title": "Promesas Rotas",
+      "artist": "Julio Montalvo & El Huracán de Miami Ft. Naylet Nany Zamora",
+      "album": "",
+      "releaseDate": "2026-12-19",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/promesas-rotas-julio-montalvo-el-huracan-de-miami-ft-naylet-nany-zamora-video-oficial-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "la excelencia::20th anniversary",
+      "title": "20th Anniversary",
+      "artist": "La Excelencia",
+      "album": "",
+      "releaseDate": "2026-12-19",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/la-excelencia-20th-anniversary/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "leo d barrio::cronica de un viejo amor",
+      "title": "Crónica de un viejo amor",
+      "artist": "Leo D’barrio",
+      "album": "",
+      "releaseDate": "2026-12-19",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/leo-dbarrio-cronica-de-un-viejo-amor/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "carloscar cepero::union en la navidad",
+      "title": "Unión en la Navidad",
+      "artist": "Carloscar Cepero & La New Talent Salsa",
+      "album": "",
+      "releaseDate": "2026-12-17",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/carloscar-cepero-la-new-talent-salsa-union-en-la-navidad/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "don perignon::llego la puertorriquena",
+      "title": "Llegó La Puertorriqueña",
+      "artist": "Don Perignon y La Puertorriqueña",
+      "album": "",
+      "releaseDate": "2026-12-17",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/llego-la-puertorriquena-don-perignon-y-la-puertorriquena-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "rf factor::salsation",
+      "title": "Salsation",
+      "artist": "RF Factor",
+      "album": "",
+      "releaseDate": "2026-12-16",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/rf-factor-salsation/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "trovanda::trovanda at yerevan",
+      "title": "TroVanda at Yerevan",
+      "artist": "TroVanda & Anahit Mnatsakanyan",
+      "album": "",
+      "releaseDate": "2026-12-16",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/trovanda-anahit-mnatsakanyan-trovanda-at-yerevan/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "david millan::abrire la puerta",
+      "title": "Abriré La Puerta",
+      "artist": "David Millan",
+      "album": "",
+      "releaseDate": "2026-12-15",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/david-millan-abrire-la-puerta/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "la llave::de cali pegao",
+      "title": "De Cali Pegao",
+      "artist": "La Llave",
+      "album": "",
+      "releaseDate": "2026-12-15",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/la-llave-de-cali-pegao/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "lisselot mar::el hombre que yo amo",
+      "title": "El hombre que yo amo",
+      "artist": "Lisselot Mar",
+      "album": "",
+      "releaseDate": "2026-12-15",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/lisselot-mar-el-hombre-que-yo-amo/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "fasio candia::la ultima llamada",
+      "title": "La Última Llamada",
+      "artist": "Fasio Candia",
+      "album": "",
+      "releaseDate": "2026-12-14",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/fasio-candia-la-ultima-llamada/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "hiram figgy figueroa::esperando",
+      "title": "Esperando",
+      "artist": "Hiram Figgy Figueroa",
+      "album": "",
+      "releaseDate": "2026-12-14",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/esperando-hiram-figgy-figueroa-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "jam lopez::cuando sera",
+      "title": "Cuando Será",
+      "artist": "Jam Lopez & Kobby",
+      "album": "",
+      "releaseDate": "2026-12-14",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/jam-lopez-kobby-cuando-sera/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "lala::tu",
+      "title": "Tú",
+      "artist": "Lala",
+      "album": "",
+      "releaseDate": "2026-12-14",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/lala-tu/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "mariposa::efekt motyla",
+      "title": "Efekt Motyla",
+      "artist": "Mariposa",
+      "album": "",
+      "releaseDate": "2026-12-14",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/mariposa-efekt-motyla/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "mulato en rumba::rumbero callejero",
+      "title": "Rumbero Callejero",
+      "artist": "Mulato En Rumba",
+      "album": "",
+      "releaseDate": "2026-12-13",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/rumbero-callejero-mulato-en-rumba-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "carlos perez::mambo zambo",
+      "title": "Mambo Zambo",
+      "artist": "Carlos Pérez y Su Orquesta",
+      "album": "",
+      "releaseDate": "2026-12-12",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/carlos-perez-y-su-orquesta-mambo-zambo/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "katha motta::soledad",
+      "title": "Soledad",
+      "artist": "Katha Motta",
+      "album": "",
+      "releaseDate": "2026-12-12",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/katha-motta-soledad/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "mayquel gonzalez::chachara",
+      "title": "Cháchara",
+      "artist": "Mayquel González",
+      "album": "",
+      "releaseDate": "2026-12-12",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/mayquel-gonzalez-chachara/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "ronald rodriguez::desde la raiz caribbean connections",
+      "title": "Desde La Raíz: Caribbean Connections",
+      "artist": "Ronald Rodríguez",
+      "album": "",
+      "releaseDate": "2026-12-12",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/ronald-rodriguez-desde-la-raiz-caribbean-connections/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "dany lazos::la union hace la fuerza",
+      "title": "La Unión Hace La Fuerza",
+      "artist": "Dany Lazos",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/dany-lazos-la-union-hace-la-fuerza/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "fabio gianni::nunca se para",
+      "title": "Nunca Se Para",
+      "artist": "Fabio Gianni",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/fabio-gianni-nunca-se-para/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "felipe martinez eldelaclavesf::moonlit mambo",
+      "title": "Moonlit Mambo",
+      "artist": "Felipe Martínez ElDeLaClaveSF",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/felipe-martinez-eldelaclavesf-moonlit-mambo/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "juan gandan::no somos de aca",
+      "title": "No somos de acá",
+      "artist": "Juan Gandán",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/juan-gandan-no-somos-de-aca/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "kachaco band::felicidad",
+      "title": "Felicidad",
+      "artist": "Kachaco Band",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/kachaco-band-felicidad/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "las guaracheras::si estas aqui",
+      "title": "Si estás aquí",
+      "artist": "Las Guaracheras",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/las-guaracheras-si-estas-aqui/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "leo garcia::respeta",
+      "title": "Respeta",
+      "artist": "Leo García y Timbalive",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/leo-garcia-y-timbalive-respeta/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "leydis mendez::un amor del bueno",
+      "title": "Un Amor Del Bueno",
+      "artist": "Leydis Mendez",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/leydis-mendez-un-amor-del-bueno/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "marlow rosado::caballo viejo",
+      "title": "Caballo Viejo",
+      "artist": "Marlow Rosado",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/marlow-rosado-caballo-viejo/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "no passport::no passport",
+      "title": "No Passport",
+      "artist": "No Passport",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/no-passport-no-passport/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "omar enrique::cuentale",
+      "title": "Cuéntale",
+      "artist": "Omar Enrique & Omar Acedo",
+      "album": "",
+      "releaseDate": "2026-12-11",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/cuentale-omar-enrique-omar-acedo-video-oficial-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "eikel venegas::esperare por ti",
+      "title": "Esperaré Por Ti",
+      "artist": "Eikel Venegas",
+      "album": "",
+      "releaseDate": "2026-12-10",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/eikel-venegas-esperare-por-ti/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "grupo bahia::un regalito de la vida",
+      "title": "Un Regalito de la Vida",
+      "artist": "Grupo Bahía",
+      "album": "",
+      "releaseDate": "2026-12-10",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/grupo-bahia-un-regalito-de-la-vida/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "adrenalina latina::navidades con adrenalina",
+      "title": "Navidades con Adrenalina",
+      "artist": "Adrenalina Latina",
+      "album": "",
+      "releaseDate": "2026-12-09",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/navidades-con-adrenalina-adrenalina-latina-video-oficial-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "evelyn dupuy::sobrenatural",
+      "title": "Sobrenatural",
+      "artist": "Evelyn Dupuy",
+      "album": "",
+      "releaseDate": "2026-12-09",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/evelyn-dupuy-sobrenatural/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "la mona orquesta::el carretero",
+      "title": "El Carretero",
+      "artist": "La Moña Orquesta y Wilber Tulandy",
+      "album": "",
+      "releaseDate": "2026-12-09",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/la-mona-orquesta-y-wilber-tulandy-el-carretero/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "ney portales::el chicharron",
+      "title": "El Chicharrón",
+      "artist": "Ney Portales",
+      "album": "",
+      "releaseDate": "2026-12-09",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/ney-portales-el-chicharron/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "reflejos de mi pais::varios artistas banco popular de puerto rico",
+      "title": "Varios Artistas (Banco Popular de Puerto Rico)",
+      "artist": "Reflejos de Mi País",
+      "album": "",
+      "releaseDate": "2026-12-09",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/reflejos-de-mi-pais-varios-artistas-banco-popular-de-puerto-rico/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "compasswaves::navidad contigo en borinquen",
+      "title": "Navidad Contigo en Borinquen",
+      "artist": "CompassWaves",
+      "album": "",
+      "releaseDate": "2026-12-07",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/navidad-contigo-en-borinquen-compasswaves-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "edmar castaneda::global heartbeat",
+      "title": "Global Heartbeat",
+      "artist": "Edmar Castañeda",
+      "album": "",
+      "releaseDate": "2026-12-07",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/edmar-castaneda-global-heartbeat/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "gustav lundgren::juan de cuba",
+      "title": "Juan de Cuba",
+      "artist": "Gustav Lundgren",
+      "album": "",
+      "releaseDate": "2026-12-07",
+      "style": "timba",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/gustav-lundgren-juan-de-cuba/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "new cool collective::sonido concreto",
+      "title": "Sonido Concreto",
+      "artist": "New Cool Collective",
+      "album": "",
+      "releaseDate": "2026-12-07",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/new-cool-collective-sonido-concreto/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "sangre nueva::salsa pal barrio",
+      "title": "Salsa Pal Barrio",
+      "artist": "Sangre Nueva",
+      "album": "",
+      "releaseDate": "2026-12-07",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/sangre-nueva-salsa-pal-barrio/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "azultrabuco::bakata",
+      "title": "Bakatá",
+      "artist": "Azultrabuco & Carlos Nevárez",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/azultrabuco-carlos-nevarez-bakata/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "chegu::lo que me gusta de ti",
+      "title": "Lo que me gusta de ti",
+      "artist": "Chegüy Walker y su Orquesta Ababombe",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/cheguy-walker-y-su-orquesta-ababombe-lo-que-me-gusta-de-ti/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "gonzalo porta::en vivo desde el montevideo music box",
+      "title": "En Vivo Desde El Montevideo Music Box",
+      "artist": "Gonzalo Porta",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/gonzalo-porta-en-vivo-desde-el-montevideo-music-box/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "jacobo velez::radio mamba internacional",
+      "title": "Radio Mamba Internacional",
+      "artist": "Jacobo Vélez & La Mambanegra",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/radio-mamba-internacional-jacobo-velez-la-mambanegra/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "jimmy rodriguez::farandulero",
+      "title": "Farandulero",
+      "artist": "Jimmy Rodríguez & Gilberto Santa Rosa",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/jimmy-rodriguez-gilberto-santa-rosa-farandulero/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "joel uriola::otura aira",
+      "title": "Otura Airá",
+      "artist": "Joel Uriola",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/joel-uriola-otura-aira/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "jorge leo::voy a arrancarte de mi",
+      "title": "Voy a Arrancarte De Mí (En Vivo)",
+      "artist": "Jorge Leo & Atrato River",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/jorge-leo-atrato-river-voy-a-arrancarte-de-mi-en-vivo/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "maikel dinza::que todo sea bonito",
+      "title": "Que todo sea bonito",
+      "artist": "Maikel Dinza",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/maikel-dinza-que-todo-sea-bonito/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "orquesta el macabeo::la inmortal",
+      "title": "La Inmortal",
+      "artist": "Orquesta El Macabeo",
+      "album": "",
+      "releaseDate": "2026-12-06",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/orquesta-el-macabeo-la-inmortal/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "ambar::navidad es amor",
+      "title": "Navidad Es Amor",
+      "artist": "Ambar",
+      "album": "",
+      "releaseDate": "2026-12-05",
+      "style": "romantica",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/navidad-es-amor-ambar-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "lo nuevo de a son de plena::radiola",
+      "title": "Radiola",
+      "artist": "Lo Nuevo de A Son De Plena",
+      "album": "",
+      "releaseDate": "2026-12-05",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/adiola-lo-nuevo-de-a-son-de-plena-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "alleguez son::dolores",
+      "title": "Dolores",
+      "artist": "Alleguez Son feat. Julio Montoro",
+      "album": "",
+      "releaseDate": "2026-12-04",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/alleguez-son-feat-julio-montoro-dolores/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "el vikingo de la salsa::la isla baja canta juan miguel elias",
+      "title": "La Isla Baja (Canta Juan Miguel Elías)",
+      "artist": "El Vikingo de la Salsa",
+      "album": "",
+      "releaseDate": "2026-12-04",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/el-vikingo-de-la-salsa-la-isla-baja-canta-juan-miguel-elias/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "juan carlos ensamble::la canoa rancha",
+      "title": "La Canoa Ranchá",
+      "artist": "Juan Carlos Ensamble",
+      "album": "",
+      "releaseDate": "2026-12-04",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/juancarlosensamble/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "juan emilio::se prendio la mission",
+      "title": "¡Se Prendió La Mission!",
+      "artist": "Juan Emilio y Su Nuevo Caní",
+      "album": "",
+      "releaseDate": "2026-12-04",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/juan-emilio-y-su-nuevo-cani-se-prendio-la-mission/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "juston suarez::navidades en cuba",
+      "title": "Navidades en Cuba",
+      "artist": "Juston Suarez",
+      "album": "",
+      "releaseDate": "2026-12-04",
+      "style": "timba",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/juston-suarez-navidades-en-cuba/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "la descarga::mas de la cuenta",
+      "title": "Más de la Cuenta",
+      "artist": "La Descarga",
+      "album": "",
+      "releaseDate": "2026-12-04",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/la-descarga-mas-de-la-cuenta/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "simon bolzinger quintet::cantalo",
+      "title": "Cántalo",
+      "artist": "Simon Bolzinger Quintet",
+      "album": "",
+      "releaseDate": "2026-12-04",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/simon-bolzinger-quintet-cantalo-2/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "william roblejo::after the waves",
+      "title": "After The Waves",
+      "artist": "William Roblejo",
+      "album": "",
+      "releaseDate": "2026-12-04",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/williamroblejoafterthewaves/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "conexion cubana::llevo a cuba en mis entranas",
+      "title": "Llevo a Cuba en mis entrañas",
+      "artist": "Conexión Cubana",
+      "album": "",
+      "releaseDate": "2026-12-03",
+      "style": "timba",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/conexion-cubana-llevo-a-cuba-en-mis-entranas/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "diego alejandro::corazon de maniqui",
+      "title": "Corazón de Maniquí",
+      "artist": "Diego Alejandro",
+      "album": "",
+      "releaseDate": "2026-12-03",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/diego-alejandro-corazon-de-maniqui/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "g alejo::quiero regresar",
+      "title": "Quiero Regresar",
+      "artist": "G. Alejo",
+      "album": "",
+      "releaseDate": "2026-12-03",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/quiero-regresar-g-alejo-video-oficial-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "gardenea::la montunea",
+      "title": "La Montunea",
+      "artist": "Gardenea",
+      "album": "",
+      "releaseDate": "2026-12-03",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/gardenea-la-montunea/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "noelo::vamo a pr",
+      "title": "Vamo’ a PR",
+      "artist": "Noelo y Papucho del Grupo Wao (",
+      "album": "",
+      "releaseDate": "2026-12-03",
+      "style": "modern",
+      "sources": [
+        "newgensalsa"
+      ],
+      "sourceUrls": [
+        "https://www.newgensalsa.com/vamo-a-pr-noelo-y-papucho-del-grupo-wao-video-oficial-2026/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "orquesta del barrio::salseros de cali",
+      "title": "Salseros De Cali",
+      "artist": "Orquesta Del Barrio",
+      "album": "",
+      "releaseDate": "2026-12-03",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/orquesta-del-barrio-salseros-de-cali/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "the scorzo project::speak my name",
+      "title": "Speak My Name",
+      "artist": "The Scorzo Project",
+      "album": "",
+      "releaseDate": "2026-12-03",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/the-scorzo-project-speak-my-name/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "yaneira lavoz canela::rumba y son",
+      "title": "Rumba y Son",
+      "artist": "Yaneira LaVoz Canela",
+      "album": "",
+      "releaseDate": "2026-12-03",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/yaneira-lavoz-canela-rumba-y-son/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "esteban copete::el marimbero",
+      "title": "El Marimbero",
+      "artist": "Esteban Copete y su Kinteto Pacífico",
+      "album": "",
+      "releaseDate": "2026-12-02",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/esteban-copete-y-su-kinteto-pacifico-el-marimbero/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "ferry valencia::navegando",
+      "title": "Navegando",
+      "artist": "Ferry Valencia",
+      "album": "",
+      "releaseDate": "2026-12-02",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/ferryvalencianavegando/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "joca music::lo que no pudo ser",
+      "title": "Lo Que No Pudo Ser",
+      "artist": "Joca.Music",
+      "album": "",
+      "releaseDate": "2026-12-02",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/joca-music-lo-que-no-pudo-ser/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "frukito latin band::estoy aqui",
+      "title": "Estoy Aquí",
+      "artist": "Frukito Latin Band & Irenn Orquesta",
+      "album": "",
+      "releaseDate": "2026-12-01",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/frukito-latin-band-irenn-orquesta-estoy-aqui/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "raysel::las trampas del miedo",
+      "title": "Las trampas del miedo",
+      "artist": "Raysel",
+      "album": "",
+      "releaseDate": "2026-12-01",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/raysel-las-trampas-del-miedo/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "alfredo tejada::verso roto",
+      "title": "Verso Roto",
+      "artist": "Alfredo Tejada",
+      "album": "",
+      "releaseDate": "2026-11-30",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/alfredo-tejada-verso-roto/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "carlos napoles::quedate",
+      "title": "Quédate",
+      "artist": "Carlos Nápoles",
+      "album": "",
+      "releaseDate": "2026-11-30",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/carlos-napoles-quedate-poesia-hecha-cancion/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "fabian nodarse::obsesion",
+      "title": "Obsesión",
+      "artist": "Fabián Nodarse",
+      "album": "",
+      "releaseDate": "2026-11-30",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/fabian-nodarse-obsesion/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "alain almeida::eso no es amor",
+      "title": "Eso No Es Amor",
+      "artist": "Alain Almeida",
+      "album": "",
+      "releaseDate": "2026-11-28",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/alain-almeida-eso-no-es-amor/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "don pancho orquesta::no te creas tan importante",
+      "title": "No Te Creas Tan Importante",
+      "artist": "Don Pancho Orquesta",
+      "album": "",
+      "releaseDate": "2026-11-28",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/don-pancho-orquesta-no-te-creas-tan-importante/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "jessi campo::esta tarde vi llover",
+      "title": "Esta tarde vi llover",
+      "artist": "Jessi Campo",
+      "album": "",
+      "releaseDate": "2026-11-28",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/jessi-campo-esta-tarde-vi-llover/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "la gran orquesta kafe::una vez mas",
+      "title": "Una Vez Más",
+      "artist": "La Gran Orquesta KAFE feat. Humberto Villafuerte Pérez",
+      "album": "",
+      "releaseDate": "2026-11-28",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/a-gran-orquesta-kafe-feat-humberto-villafuerte-perez-una-vez-mas/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "big band banana::avisale a mi contrario",
+      "title": "Avísale a Mi Contrario",
+      "artist": "Big Band Banana",
+      "album": "",
+      "releaseDate": "2026-11-27",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/big-band-banana-avisale-a-mi-contrario/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "briaimy mijares::cuando fuiste mia",
+      "title": "Cuando Fuiste Mía",
+      "artist": "Briaimy Mijares",
+      "album": "",
+      "releaseDate": "2026-11-27",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/briaimy-mijares-cuando-fuiste-mia/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    },
+    {
+      "key": "danny sanz::guajira",
+      "title": "Guajira",
+      "artist": "Danny Sanz & Jimmy Bosch",
+      "album": "",
+      "releaseDate": "2026-11-27",
+      "style": "dura",
+      "sources": [
+        "solar-latin-club"
+      ],
+      "sourceUrls": [
+        "https://www.solarlatinclub.com/danny-sanz-jimmy-bosch-guajira/"
+      ],
+      "playlistCount": 0,
+      "deezerRank": 0,
+      "spotifyPopularity": 0,
+      "editorialHits": 1,
+      "previewUrl": null,
+      "cover": null,
+      "spotifyId": null,
+      "isH2": true,
+      "alreadyInBallot": false,
+      "score": 32
+    }
+  ]
+}
