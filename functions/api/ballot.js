@@ -10,6 +10,7 @@
 
 export const VOTER_COOKIE_NAME = 'sma2026_voter';
 
+// 保留原本 20 首 ID 並補入第 27 屆 Latin Grammy 候選的 4 首，確保既有 D1 選票回執仍可正常對應
 export const VALID_TRACK_IDS = new Set([
   '5-minutos',
   'azucar',
@@ -22,12 +23,16 @@ export const VALID_TRACK_IDS = new Set([
   'fantasia',
   'gitana',
   'idilio',
+  'invicto',
+  'latino',
   'mi-buen-amor',
   'mia-salsa-version',
   'moonlit-caribbean-night',
   'no-es-tarde-pal-son',
   'noche-de-amor',
+  'nombre-y-apellido',
   'periodico-de-ayer',
+  'realidad-es',
   'te-voy-a-dar-candela',
   'toki-no-nagare-ni-mi-o-makase',
   'un-consejo'
