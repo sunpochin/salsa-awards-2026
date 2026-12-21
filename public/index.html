@@ -247,6 +247,12 @@
 
         <!-- 候選黑膠唱片卡片網格 -->
         <div id="track-grid" class="track-grid" aria-live="polite"></div>
+
+        <!-- 遺珠提名快速引導列 -->
+        <div class="nomination-nudge">
+          <span data-i18n="nomNudgeText">覺得今年還有漏掉哪首 2026 神曲？</span>
+          <a href="#nomination-section" class="nomination-nudge-link" data-i18n="nomNudgeAction">前往遺珠提名池 →</a>
+        </div>
       </section>
 
       <!-- 地區／國家選擇區 -->
@@ -278,6 +284,21 @@
             <ul id="country-listbox" class="combobox-list" role="listbox" hidden></ul>
           </div>
           <p id="region-error" class="region-error" hidden></p>
+        </div>
+      </section>
+
+      <!-- 2026 遺珠提名池 -->
+      <section id="nomination-section" class="nomination-section" aria-labelledby="nomination-heading">
+        <div class="region-card nomination-card">
+          <div class="nomination-header">
+            <div>
+              <div class="dialog-kicker" data-i18n="nomKicker">COMMUNITY RADAR · 2026</div>
+              <h2 id="nomination-heading" class="section-title" style="font-size:1.3rem;margin:0.2rem 0 0;" data-i18n="nomTitle">2026 遺珠提名池</h2>
+            </div>
+            <button type="button" id="open-nomination-btn" class="btn-secondary nomination-open-btn" data-i18n="nomOpenBtn">＋ 提名 2026 遺珠</button>
+          </div>
+          <p class="region-hint" data-i18n="nomDesc">發現 2026 年發行卻沒在 32 首名單內的 Salsa、Timba、Son 或 Charanga 嗎？歡迎貼上 Spotify / YouTube 連結提名，或幫舞友的遺珠按 +1 附議！</p>
+          <div id="nomination-list" class="nomination-list" aria-live="polite"></div>
         </div>
       </section>
 
@@ -382,6 +403,69 @@
       <button type="button" id="thanks-close-btn" class="btn-secondary" data-i18n="thanksClose">留在本頁</button>
       <a href="results.html?justVoted=1" class="btn-primary" data-i18n="goResultsAfterVote">前往即時戰況 →</a>
     </div>
+  </dialog>
+
+  <!-- 遺珠提名視窗 -->
+  <dialog id="nomination-dialog" class="awards-dialog nomination-dialog" aria-labelledby="nom-dialog-title">
+    <div class="dialog-kicker" data-i18n="nomModalKicker">MISSING 2026 TRACK</div>
+    <h2 id="nom-dialog-title" class="dialog-title" data-i18n="nomModalTitle">提名 2026 遺珠曲目</h2>
+    <p class="dialog-desc" data-i18n="nomModalDesc">僅限 2026 年首次發行之曲目。貼上 Spotify 或 YouTube 連結可自動帶入歌名與藝人。</p>
+
+    <form id="nomination-form" class="nomination-form" novalidate>
+      <div class="nom-field">
+        <label for="nom-url" data-i18n="nomUrlLabel">Spotify / YouTube / 音樂連結（選填）</label>
+        <div class="nom-url-row">
+          <input id="nom-url" class="combobox-input" type="url" maxlength="500" data-i18n-placeholder="nomUrlPlaceholder" placeholder="https://open.spotify.com/track/... 或 YouTube 連結">
+          <button type="button" id="nom-resolve-btn" class="btn-secondary nom-resolve-btn" data-i18n="nomResolveBtn">自動帶入</button>
+        </div>
+      </div>
+
+      <div class="nom-field-grid">
+        <div class="nom-field">
+          <label for="nom-title" data-i18n="nomTrackLabel">曲名 *</label>
+          <input id="nom-title" class="combobox-input" type="text" required maxlength="120" data-i18n-placeholder="nomTrackPlaceholder" placeholder="例：La Lucha">
+        </div>
+        <div class="nom-field">
+          <label for="nom-artist" data-i18n="nomArtistLabel">藝人 / 樂團 *</label>
+          <input id="nom-artist" class="combobox-input" type="text" required maxlength="120" data-i18n-placeholder="nomArtistPlaceholder" placeholder="例：La Excelencia">
+        </div>
+      </div>
+
+      <div class="nom-field-grid">
+        <div class="nom-field">
+          <label for="nom-style" data-i18n="nomStyleLabel">曲風分類</label>
+          <select id="nom-style" class="combobox-input">
+            <option value="unknown" data-i18n="nomStyleUnknown">尚未確定 / 其他</option>
+            <option value="dura">Salsa Dura</option>
+            <option value="romantica">Romántica</option>
+            <option value="timba">Timba / Son</option>
+            <option value="charanga">Charanga</option>
+            <option value="modern">Modern / Pop</option>
+          </select>
+        </div>
+        <div class="nom-field">
+          <label for="nom-author" data-i18n="nomAuthorLabel">推薦人暱稱（選填）</label>
+          <input id="nom-author" class="combobox-input" type="text" maxlength="60" data-i18n-placeholder="nomAuthorPlaceholder" placeholder="例：Taipei Salsero">
+        </div>
+      </div>
+
+      <div class="nom-field">
+        <label for="nom-note" data-i18n="nomNoteLabel">推薦理由（選填，限 200 字）</label>
+        <input id="nom-note" class="combobox-input" type="text" maxlength="200" data-i18n-placeholder="nomNotePlaceholder" placeholder="例：12 月剛發的 20 週年硬派神曲，舞池超炸！">
+      </div>
+
+      <label class="nom-check-row">
+        <input id="nom-year-confirm" type="checkbox" required>
+        <span data-i18n="nomYearConfirm">我確認這首歌是 2026 年首次發行（非老歌重製或舊精選輯）</span>
+      </label>
+
+      <div id="nom-error" class="dialog-error" hidden></div>
+
+      <div class="dialog-actions">
+        <button type="button" id="nom-cancel-btn" class="btn-secondary" data-i18n="confirmCancel">返回調整</button>
+        <button type="submit" id="nom-submit-btn" class="btn-primary" data-i18n="nomSubmitBtn">送出遺珠提名</button>
+      </div>
+    </form>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

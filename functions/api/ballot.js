@@ -70,7 +70,7 @@ function jsonResponse(body, status = 200, extraHeaders = {}) {
   });
 }
 
-function buildVoterCookieHeader(token, requestUrl) {
+export function buildVoterCookieHeader(token, requestUrl) {
   let isHttps = true;
   try {
     isHttps = new URL(requestUrl).protocol === 'https:';
@@ -88,7 +88,7 @@ function buildVoterCookieHeader(token, requestUrl) {
   return parts.join('; ');
 }
 
-function getConnectionCountry(request) {
+export function getConnectionCountry(request) {
   const raw = request && request.cf && request.cf.country;
   if (typeof raw !== 'string') return null;
   const code = raw.trim().toUpperCase();

@@ -12,9 +12,11 @@
   const CONFIG = window.SALSA_AWARDS_CONFIG || {
     backendMode: 'cloudflare-api',
     apiUrl: '/api/ballot',
+    nominationsApiUrl: '/api/nominations',
     storageKey: 'sma_2026_ballot_v1',
     draftKey: 'sma_2026_draft_v1',
-    langKey: 'sma_2026_lang_v1'
+    langKey: 'sma_2026_lang_v1',
+    nominationsDemoKey: 'sma_2026_nominations_demo_v1'
   };
 
   // 雙語字典（繁體中文與英文）
@@ -109,7 +111,48 @@
       errDuplicate: '這個瀏覽器已經投過票囉，無法重複送出。',
       errNetwork: '送出時發生連線問題，請稍後再試一次。',
       errLoad: '曲目資料載入失敗，請重新整理頁面。',
-      connectionLabel: (region) => `連線地區 · ${region}`
+      connectionLabel: (region) => `連線地區 · ${region}`,
+      nomNudgeText: '覺得今年還有漏掉哪首 2026 神曲？',
+      nomNudgeAction: '前往遺珠提名池 →',
+      nomKicker: 'COMMUNITY RADAR · 2026',
+      nomTitle: '2026 遺珠提名池',
+      nomOpenBtn: '＋ 提名 2026 遺珠',
+      nomDesc: '發現 2026 年發行卻沒在 32 首名單內的 Salsa、Timba、Son 或 Charanga 嗎？歡迎貼上 Spotify / YouTube 連結提名，或幫舞友的遺珠按 +1 附議！',
+      nomEmpty: '目前還沒有遺珠提名，歡迎搶頭香推薦你心中的 2026 遺珠！',
+      nomSupportBtn: (cnt) => `+1 附議 (${cnt})`,
+      nomSupportedBtn: (cnt) => `✓ 已附議 (${cnt})`,
+      nomOpenLink: '試聽連結 ↗',
+      nomModalKicker: 'MISSING 2026 TRACK',
+      nomModalTitle: '提名 2026 遺珠曲目',
+      nomModalDesc: '僅限 2026 年首次發行之曲目。貼上 Spotify 或 YouTube 連結可自動帶入歌名與藝人。',
+      nomUrlLabel: 'Spotify / YouTube / 音樂連結（選填）',
+      nomUrlPlaceholder: 'https://open.spotify.com/track/... 或 YouTube 連結',
+      nomResolveBtn: '自動帶入',
+      nomResolving: '讀取中…',
+      nomTrackLabel: '曲名 *',
+      nomTrackPlaceholder: '例：La Lucha',
+      nomArtistLabel: '藝人 / 樂團 *',
+      nomArtistPlaceholder: '例：La Excelencia',
+      nomStyleLabel: '曲風分類',
+      nomStyleUnknown: '尚未確定 / 其他',
+      nomAuthorLabel: '推薦人暱稱（選填）',
+      nomAuthorPlaceholder: '例：Taipei Salsero',
+      nomNoteLabel: '推薦理由（選填，限 200 字）',
+      nomNotePlaceholder: '例：12 月剛發的 20 週年硬派神曲，舞池超炸！',
+      nomYearConfirm: '我確認這首歌是 2026 年首次發行（非老歌重製或舊精選輯）',
+      nomSubmitBtn: '送出遺珠提名',
+      nomByLabel: (name) => `推薦人：${name}`,
+      nomToastCreated: '已收到你的 2026 遺珠提名！',
+      nomToastMerged: '這首已經被提名過了，已幫你自動 +1 附議！',
+      nomToastSupported: '已幫這首遺珠 +1 附議！',
+      nomToastResolved: '已自動帶入曲目資訊，請確認後送出。',
+      nomErrEmptyUrl: '請先貼上 Spotify 或 YouTube 連結再按自動帶入。',
+      nomErrResolve: '無法自動讀取這條連結，你可以直接手動輸入歌名與藝人。',
+      nomErrRequired: '請填寫曲名與藝人，並勾選確認為 2026 年首次發行。',
+      nomErrOfficial: '這首歌已經在正式 32 首票選名單裡面囉！可以直接在上方投票。',
+      nomErrAlreadySupported: '你已經附議過這首遺珠囉！',
+      nomErrRateLimit: '為避免洗版，每個瀏覽器最多可新增 5 首遺珠提名。',
+      nomErrInvalidUrl: '請輸入合法的 https:// 音樂連結（例如 Spotify、YouTube、Apple Music 或 Bandcamp）。'
     },
     en: {
       pageTitle: 'Salsa Music Award 2026 | Vote for Your Top 3',
@@ -201,7 +244,48 @@
       errDuplicate: 'This browser has already submitted a ballot.',
       errNetwork: 'Network error while submitting. Please try again.',
       errLoad: 'Failed to load track list. Please refresh.',
-      connectionLabel: (region) => `Connection · ${region}`
+      connectionLabel: (region) => `Connection · ${region}`,
+      nomNudgeText: 'Missing a great 2026 Salsa or Timba track?',
+      nomNudgeAction: 'Nominate a Missing Track →',
+      nomKicker: 'COMMUNITY RADAR · 2026',
+      nomTitle: 'Missing 2026 Tracks Pool',
+      nomOpenBtn: '+ Nominate 2026 Track',
+      nomDesc: 'Know a 2026 Salsa, Timba, Son, or Charanga release not in the 32 nominees? Paste a Spotify or YouTube link to nominate it, or +1 tracks suggested by fellow dancers!',
+      nomEmpty: 'No nominations yet. Be the first to suggest a hidden 2026 gem!',
+      nomSupportBtn: (cnt) => `+1 Support (${cnt})`,
+      nomSupportedBtn: (cnt) => `✓ Supported (${cnt})`,
+      nomOpenLink: 'Listen ↗',
+      nomModalKicker: 'MISSING 2026 TRACK',
+      nomModalTitle: 'Nominate a 2026 Track',
+      nomModalDesc: '2026 first-time releases only. Paste a Spotify or YouTube link to auto-fill title and artist.',
+      nomUrlLabel: 'Spotify / YouTube / Music URL (Optional)',
+      nomUrlPlaceholder: 'https://open.spotify.com/track/... or YouTube URL',
+      nomResolveBtn: 'Auto-fill',
+      nomResolving: 'Loading…',
+      nomTrackLabel: 'Track Title *',
+      nomTrackPlaceholder: 'e.g. La Lucha',
+      nomArtistLabel: 'Artist / Orchestra *',
+      nomArtistPlaceholder: 'e.g. La Excelencia',
+      nomStyleLabel: 'Style',
+      nomStyleUnknown: 'Unsure / Other',
+      nomAuthorLabel: 'Your Name / Handle (Optional)',
+      nomAuthorPlaceholder: 'e.g. Taipei Salsero',
+      nomNoteLabel: 'Why this track? (Optional, max 200 chars)',
+      nomNotePlaceholder: 'e.g. Killer December salsa dura single!',
+      nomYearConfirm: 'I confirm this track was first released in 2026 (not a remaster or reissue).',
+      nomSubmitBtn: 'Submit Nomination',
+      nomByLabel: (name) => `By ${name}`,
+      nomToastCreated: 'Nomination added to the 2026 pool!',
+      nomToastMerged: 'Already nominated — added your +1 support automatically!',
+      nomToastSupported: 'Added your +1 support!',
+      nomToastResolved: 'Track details filled. Please review before submitting.',
+      nomErrEmptyUrl: 'Paste a Spotify or YouTube link first.',
+      nomErrResolve: 'Could not auto-fill from this link — please enter title and artist manually.',
+      nomErrRequired: 'Please enter both title and artist, and confirm 2026 release.',
+      nomErrOfficial: 'This track is already in the official 32 nominees above!',
+      nomErrAlreadySupported: 'You have already supported this nomination.',
+      nomErrRateLimit: 'Limit reached: up to 5 new nominations per browser.',
+      nomErrInvalidUrl: 'Please enter a valid https:// music link (Spotify, YouTube, Apple Music, or Bandcamp).'
     }
   };
 
@@ -285,7 +369,10 @@
     connectionCountry: null,
     activeOptionIdx: -1,
     filteredCountries: [],
-    isSubmitting: false
+    isSubmitting: false,
+    nominations: [],
+    isSubmittingNomination: false,
+    isResolvingNomination: false
   };
 
   // 常用 DOM 快取
@@ -483,6 +570,7 @@
     renderTracks();
     updateCrateDock();
     updateBanners();
+    renderNominations();
   }
 
   function updateBanners() {
@@ -1433,6 +1521,325 @@
     showToast(t('toastDownloaded'));
   }
 
+  // ──────────────────────────────────────────────
+  // 2026 遺珠提名池（社區投稿與 +1 附議）
+  // ──────────────────────────────────────────────
+  function loadDemoNominations() {
+    try {
+      const raw = localStorage.getItem(CONFIG.nominationsDemoKey || 'sma_2026_nominations_demo_v1');
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveDemoNominations(list) {
+    try {
+      localStorage.setItem(CONFIG.nominationsDemoKey || 'sma_2026_nominations_demo_v1', JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  async function loadNominations() {
+    if (CONFIG.backendMode !== 'cloudflare-api') {
+      state.nominations = loadDemoNominations();
+      renderNominations();
+      return;
+    }
+
+    try {
+      const res = await fetch(CONFIG.nominationsApiUrl || '/api/nominations', {
+        credentials: 'same-origin',
+        cache: 'no-store'
+      });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.nominations)) {
+        state.nominations = data.nominations;
+        renderNominations();
+      }
+    } catch (_) {
+      // 遺珠載入失敗不影響主投票流程
+    }
+  }
+
+  function renderNominations() {
+    if (!el.nominationList) return;
+    const list = state.nominations || [];
+
+    if (list.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'nomination-empty';
+      empty.textContent = t('nomEmpty');
+      el.nominationList.replaceChildren(empty);
+      return;
+    }
+
+    // 嚴格只使用 createElement + textContent 渲染社群輸入，杜絕 XSS
+    const frag = document.createDocumentFragment();
+    for (const item of list) {
+      const row = document.createElement('article');
+      row.className = 'nomination-item';
+
+      const main = document.createElement('div');
+      main.className = 'nomination-item-main';
+
+      const titleRow = document.createElement('div');
+      titleRow.className = 'nomination-item-title-row';
+
+      const titleEl = document.createElement('strong');
+      titleEl.className = 'nomination-item-title';
+      titleEl.textContent = item.title;
+      titleRow.appendChild(titleEl);
+
+      if (item.style && item.style !== 'unknown' && STYLE_LABELS[item.style]) {
+        const badge = document.createElement('span');
+        badge.className = 'style-badge';
+        badge.dataset.style = item.style;
+        badge.textContent = STYLE_LABELS[item.style];
+        titleRow.appendChild(badge);
+      }
+
+      const artistEl = document.createElement('div');
+      artistEl.className = 'nomination-item-artist';
+      artistEl.textContent = item.artist;
+
+      main.appendChild(titleRow);
+      main.appendChild(artistEl);
+
+      if (item.note) {
+        const noteEl = document.createElement('p');
+        noteEl.className = 'nomination-item-note';
+        noteEl.textContent = item.note;
+        main.appendChild(noteEl);
+      }
+
+      const metaRow = document.createElement('div');
+      metaRow.className = 'nomination-item-meta';
+
+      if (item.nominatorName) {
+        const byEl = document.createElement('span');
+        byEl.textContent = t('nomByLabel', item.nominatorName);
+        metaRow.appendChild(byEl);
+      }
+
+      if (item.sourceUrl && /^https:\/\//i.test(item.sourceUrl)) {
+        const link = document.createElement('a');
+        link.className = 'nomination-ext-link';
+        link.href = item.sourceUrl;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = t('nomOpenLink');
+        metaRow.appendChild(link);
+      }
+
+      if (metaRow.childNodes.length > 0) {
+        main.appendChild(metaRow);
+      }
+
+      const supportBtn = document.createElement('button');
+      supportBtn.type = 'button';
+      supportBtn.className = 'nomination-support-btn';
+      supportBtn.setAttribute('aria-pressed', item.supportedByMe ? 'true' : 'false');
+      supportBtn.disabled = Boolean(item.supportedByMe);
+      supportBtn.textContent = item.supportedByMe
+        ? t('nomSupportedBtn', item.supportCount)
+        : t('nomSupportBtn', item.supportCount);
+      supportBtn.addEventListener('click', () => handleSupportNomination(item.id));
+
+      row.appendChild(main);
+      row.appendChild(supportBtn);
+      frag.appendChild(row);
+    }
+
+    el.nominationList.replaceChildren(frag);
+  }
+
+  function mapNominationApiError(code) {
+    switch (code) {
+      case 'ALREADY_IN_BALLOT': return t('nomErrOfficial');
+      case 'ALREADY_SUPPORTED': return t('nomErrAlreadySupported');
+      case 'RATE_LIMITED': return t('nomErrRateLimit');
+      case 'INVALID_URL': return t('nomErrInvalidUrl');
+      default: return t('errNetwork');
+    }
+  }
+
+  async function handleResolveNominationUrl() {
+    if (state.isResolvingNomination || !el.nomUrl) return;
+    const rawUrl = el.nomUrl.value.trim();
+    if (!rawUrl) {
+      el.nomError.textContent = t('nomErrEmptyUrl');
+      el.nomError.hidden = false;
+      return;
+    }
+
+    el.nomError.hidden = true;
+    state.isResolvingNomination = true;
+    el.nomResolveBtn.disabled = true;
+    el.nomResolveBtn.textContent = t('nomResolving');
+
+    try {
+      const apiUrl = `${CONFIG.nominationsApiUrl || '/api/nominations'}?resolve=${encodeURIComponent(rawUrl)}`;
+      const res = await fetch(apiUrl, { cache: 'no-store' });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        el.nomError.textContent = t('nomErrResolve');
+        el.nomError.hidden = false;
+        return;
+      }
+      if (data.canonicalUrl) el.nomUrl.value = data.canonicalUrl;
+      if (data.title && !el.nomTitle.value.trim()) el.nomTitle.value = data.title;
+      if (data.artist && !el.nomArtist.value.trim()) el.nomArtist.value = data.artist;
+      showToast(t('nomToastResolved'));
+    } catch (_) {
+      el.nomError.textContent = t('nomErrResolve');
+      el.nomError.hidden = false;
+    } finally {
+      state.isResolvingNomination = false;
+      el.nomResolveBtn.disabled = false;
+      el.nomResolveBtn.textContent = t('nomResolveBtn');
+    }
+  }
+
+  async function handleSubmitNomination(evt) {
+    evt.preventDefault();
+    if (state.isSubmittingNomination) return;
+
+    const title = el.nomTitle.value.trim();
+    const artist = el.nomArtist.value.trim();
+    const sourceUrl = el.nomUrl.value.trim();
+    const style = el.nomStyle.value || 'unknown';
+    const note = el.nomNote.value.trim();
+    const nominatorName = el.nomAuthor.value.trim();
+    const confirmedYear = el.nomYearConfirm.checked;
+
+    if (!title || !artist || !confirmedYear) {
+      el.nomError.textContent = t('nomErrRequired');
+      el.nomError.hidden = false;
+      return;
+    }
+    if (sourceUrl && !/^https:\/\//i.test(sourceUrl)) {
+      el.nomError.textContent = t('nomErrInvalidUrl');
+      el.nomError.hidden = false;
+      return;
+    }
+
+    el.nomError.hidden = true;
+    state.isSubmittingNomination = true;
+    el.nomSubmitBtn.disabled = true;
+    el.nomSubmitBtn.textContent = t('submitting');
+
+    if (CONFIG.backendMode !== 'cloudflare-api') {
+      const demoItem = {
+        id: Date.now(),
+        title,
+        artist,
+        releaseYear: 2026,
+        style,
+        sourceUrl: sourceUrl || null,
+        note: note || null,
+        nominatorName: nominatorName || null,
+        country: state.selectedCountry || 'OTHER',
+        supportCount: 1,
+        supportedByMe: true
+      };
+      state.nominations = [demoItem, ...state.nominations];
+      saveDemoNominations(state.nominations);
+      renderNominations();
+      el.nominationForm.reset();
+      el.nominationDialog.close();
+      showToast(t('nomToastCreated'));
+      state.isSubmittingNomination = false;
+      el.nomSubmitBtn.disabled = false;
+      el.nomSubmitBtn.textContent = t('nomSubmitBtn');
+      return;
+    }
+
+    try {
+      const res = await fetch(CONFIG.nominationsApiUrl || '/api/nominations', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title,
+          artist,
+          releaseYear: 2026,
+          style,
+          sourceUrl,
+          note,
+          nominatorName,
+          country: state.selectedCountry || state.connectionCountry || 'OTHER'
+        })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        el.nomError.textContent = mapNominationApiError(data && data.error);
+        el.nomError.hidden = false;
+        return;
+      }
+
+      if (data.merged && data.nomination) {
+        const idx = state.nominations.findIndex((n) => n.id === data.nomination.id);
+        if (idx >= 0) state.nominations[idx] = data.nomination;
+        else state.nominations.unshift(data.nomination);
+        showToast(t('nomToastMerged'));
+      } else if (data.nomination) {
+        state.nominations.unshift(data.nomination);
+        showToast(t('nomToastCreated'));
+      }
+
+      state.nominations.sort((a, b) => b.supportCount - a.supportCount);
+      renderNominations();
+      el.nominationForm.reset();
+      el.nominationDialog.close();
+    } catch (_) {
+      el.nomError.textContent = t('errNetwork');
+      el.nomError.hidden = false;
+    } finally {
+      state.isSubmittingNomination = false;
+      el.nomSubmitBtn.disabled = false;
+      el.nomSubmitBtn.textContent = t('nomSubmitBtn');
+    }
+  }
+
+  async function handleSupportNomination(nominationId) {
+    const target = state.nominations.find((n) => n.id === nominationId);
+    if (!target || target.supportedByMe) return;
+
+    if (CONFIG.backendMode !== 'cloudflare-api') {
+      target.supportCount += 1;
+      target.supportedByMe = true;
+      state.nominations.sort((a, b) => b.supportCount - a.supportCount);
+      saveDemoNominations(state.nominations);
+      renderNominations();
+      showToast(t('nomToastSupported'));
+      return;
+    }
+
+    try {
+      const res = await fetch(CONFIG.nominationsApiUrl || '/api/nominations', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'support', nominationId })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        showToast(mapNominationApiError(data && data.error));
+        return;
+      }
+      target.supportCount = Number(data.supportCount || target.supportCount + 1);
+      target.supportedByMe = true;
+      state.nominations.sort((a, b) => b.supportCount - a.supportCount);
+      renderNominations();
+      showToast(t('nomToastSupported'));
+    } catch (_) {
+      showToast(t('errNetwork'));
+    }
+  }
+
   async function handleCopyBallotLink() {
     const shareUrl = `${window.location.origin}${window.location.pathname}`;
     try {
@@ -1462,6 +1869,8 @@
         url.searchParams.set('lang', nextLang);
         window.history.replaceState({}, '', url.toString());
         applyI18n();
+    // 非阻塞平行載入遺珠提名池，確保不拖慢主選票渲染
+    loadNominations();
       });
     });
 
@@ -1640,11 +2049,29 @@
     });
 
     // 點擊 dialog 背景關閉
-    [el.confirmDialog, el.thanksDialog].forEach((dlg) => {
+    [el.confirmDialog, el.thanksDialog, el.nominationDialog].forEach((dlg) => {
+      if (!dlg) return;
       dlg.addEventListener('click', (evt) => {
         if (evt.target === dlg) dlg.close();
       });
     });
+
+    // 遺珠提名視窗與自動帶入事件
+    if (el.openNominationBtn && el.nominationDialog) {
+      el.openNominationBtn.addEventListener('click', () => {
+        el.nomError.hidden = true;
+        el.nominationDialog.showModal();
+      });
+    }
+    if (el.nomCancelBtn && el.nominationDialog) {
+      el.nomCancelBtn.addEventListener('click', () => el.nominationDialog.close());
+    }
+    if (el.nomResolveBtn) {
+      el.nomResolveBtn.addEventListener('click', handleResolveNominationUrl);
+    }
+    if (el.nominationForm) {
+      el.nominationForm.addEventListener('submit', handleSubmitNomination);
+    }
   }
 
   function cacheElements() {
@@ -1705,6 +2132,21 @@
     el.downloadCardBtn = document.getElementById('download-card-btn');
     el.copyLinkBtn = document.getElementById('copy-link-btn');
     el.thanksCloseBtn = document.getElementById('thanks-close-btn');
+    el.nominationList = document.getElementById('nomination-list');
+    el.openNominationBtn = document.getElementById('open-nomination-btn');
+    el.nominationDialog = document.getElementById('nomination-dialog');
+    el.nominationForm = document.getElementById('nomination-form');
+    el.nomUrl = document.getElementById('nom-url');
+    el.nomResolveBtn = document.getElementById('nom-resolve-btn');
+    el.nomTitle = document.getElementById('nom-title');
+    el.nomArtist = document.getElementById('nom-artist');
+    el.nomStyle = document.getElementById('nom-style');
+    el.nomAuthor = document.getElementById('nom-author');
+    el.nomNote = document.getElementById('nom-note');
+    el.nomYearConfirm = document.getElementById('nom-year-confirm');
+    el.nomError = document.getElementById('nom-error');
+    el.nomCancelBtn = document.getElementById('nom-cancel-btn');
+    el.nomSubmitBtn = document.getElementById('nom-submit-btn');
     el.toast = document.getElementById('toast');
   }
 
@@ -1761,6 +2203,8 @@
     }
 
     applyI18n();
+    // 非阻塞平行載入遺珠提名池，確保不拖慢主選票渲染
+    loadNominations();
 
     // 若從戰況頁點擊「查看我的 IG 分享卡」返回（?share=1），直接為已投票者開啟 9:16 分享圖卡視窗
     const params = new URLSearchParams(window.location.search);

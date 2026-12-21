@@ -9,9 +9,11 @@ window.SALSA_AWARDS_CONFIG = {
   backendMode: 'cloudflare-api',
   apiUrl: '/api/ballot',
   statsApiUrl: '/api/stats',
+  nominationsApiUrl: '/api/nominations',
 
   // 本機草稿與語系偏好鍵名（已送出回執在正式模式以伺服器 Cookie + D1 為準）
   storageKey: 'sma_2026_ballot_v1',
   draftKey: 'sma_2026_draft_v1',
-  langKey: 'sma_2026_lang_v1'
+  langKey: 'sma_2026_lang_v1',
+  nominationsDemoKey: 'sma_2026_nominations_demo_v1'
 };

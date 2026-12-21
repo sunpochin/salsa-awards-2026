@@ -1493,6 +1493,237 @@ h1, h2, h3, h4 {
 }
 
 /* ──────────────────────────────────────────────
+   2026 遺珠提名池（Community Nominations）
+   ────────────────────────────────────────────── */
+.nomination-nudge {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem 0.85rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-default);
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.nomination-nudge-link {
+  color: var(--accent-brass);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nomination-nudge-link:hover {
+  text-decoration: underline;
+}
+
+.nomination-section {
+  padding: 0 0 2.2rem;
+}
+
+.nomination-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.nomination-open-btn {
+  min-height: 42px;
+  padding: 0 1.05rem;
+  font-size: 0.86rem;
+}
+
+.nomination-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.nomination-empty {
+  padding: 1.15rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px dashed var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.nomination-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+}
+
+.nomination-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.nomination-item-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nomination-item-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.nomination-item-artist {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.nomination-item-note {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.nomination-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+  margin-top: 0.2rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.nomination-ext-link {
+  color: var(--accent-brass);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nomination-ext-link:hover {
+  text-decoration: underline;
+}
+
+.nomination-support-btn {
+  flex-shrink: 0;
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.nomination-support-btn:hover:not(:disabled) {
+  border-color: var(--accent-brass);
+  color: var(--accent-brass);
+}
+
+.nomination-support-btn[aria-pressed="true"] {
+  background: var(--accent-salsa-soft);
+  border-color: var(--accent-salsa-border);
+  color: var(--tag-dura-fg);
+  cursor: default;
+}
+
+.nomination-dialog {
+  width: min(calc(100% - 1.5rem), 560px);
+}
+
+.nomination-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.nom-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.nom-field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.nom-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.nom-url-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nom-url-row .combobox-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.nom-resolve-btn {
+  flex-shrink: 0;
+  min-height: 46px;
+  padding: 0 0.9rem;
+  font-size: 0.82rem;
+}
+
+.nom-check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.nom-check-row input {
+  margin-top: 0.18rem;
+  accent-color: var(--accent-salsa);
+}
+
+@media (max-width: 640px) {
+  .nom-field-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nomination-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nomination-support-btn {
+    align-self: flex-start;
+  }
+}
+
+/* ──────────────────────────────────────────────
    頁尾資訊
    ────────────────────────────────────────────── */
 .site-footer {

@@ -9,7 +9,9 @@ Browser ──GET /results───────▶ Cloudflare Pages CDN (public/
 Browser ──GET /api/ballot────▶ Pages Function (functions/api/ballot.js) ──▶ D1 (ballots)
 Browser ──POST /api/ballot───▶ Pages Function (HttpOnly Cookie + UNIQUE) ─▶ D1 (ballots)
 Browser ──GET /api/stats─────▶ Pages Function (functions/api/stats.js)  ──▶ D1 (去識別化聚合查詢)
+Browser ──/api/nominations───▶ Pages Function (functions/api/nominations.js) ─▶ D1 (nominations + nomination_supporters)
 Admin   ──./scripts/tally.sh─▶ wrangler d1 execute --remote (唯讀統計)
+Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Club / NewGenSalsa ─▶ data/candidates-2026.*
 ```
 
 ## 2. 關鍵設計決策
@@ -55,6 +57,16 @@ Admin   ──./scripts/tally.sh─▶ wrangler d1 execute --remote (唯讀統�
 - **投後兩段式引導與個人化戰況**：送出選票後先開啟 `#thanks-dialog` 保留 9:16 IG 限動圖卡下載時刻（避免硬跳轉導致無法領卡），並將主行動鈕設為「前往即時戰況 →」（`/results?justVoted=1`）；戰況頁透過同源 `GET /api/ballot` 識別投票者選曲，顯示「你的 3 首目前排名」與 `✓ 你投的歌` 徽章，並提供 `./?share=1` 深連結隨時返回重新開啟 IG 分享卡。
 - **視覺一致性與輕量圖表**：複用 `styles.css` 午夜黑膠 `:root` 設計語言，不引入外部圖表套件，以純 CSS 比例條與 Flex 柱狀圖繪製地區分布、曲風堆疊條與每日趨勢，同時支援頁內 30 秒 Spotify 試聽與零票數空狀態引導。
 
+### 2.7 2026 多源探索管線（`scripts/discover-2026.mjs`）與下半年補完調查
+- **為什麼不單靠 Spotify 播放次數 Top 50**：Spotify Web API 並未公開累計點播總數，且單純依熱度排序會讓 1 月新歌因累積天數優勢碾壓 11–12 月發片，同時把跨界流行巨星與「掛著 2026 日期的老歌 Remaster / 合輯」推到前排。
+- **多源交叉探索與日期過濾**：`scripts/discover-2026.mjs` 採零外部相依 ESM 實作，串接 Deezer 公開 2026 歌單共現度＋專輯精確發行日反查、iTunes Search 多國門市（US/CO/PE/MX）與種子藝人庫、Solar Latin Club 與 NewGenSalsa WordPress REST API（含月度榜單表格解析），並支援 MusicBrainz（禮貌退避）及選填的 `SPOTIFY_CLIENT_ID`/`DISCOGS_TOKEN`。
+- **嚴格除雜與公平計分**：透過 `isRemasterOrReissue()` 攔截 `Remastered` / `Greatest Hits` / `Éxitos` / 歷史年份標記與非 2026 發行日，以「跨來源數 + DJ 歌單共現度 + 平台熱度 + 樂評出現度 + 下半年時間補償」計算綜合分數，輸出 `data/candidates-2026.json` 與 `data/candidates-2026.md` 供策展複核；下半年（7–12 月）區域調查則整理於 `docs/2026-h2-salsa-report.md`。
+
+### 2.8 社群「2026 遺珠提名池」（`/api/nominations` ＋ D1 `nominations`）
+- **低門檻雙向打撈**：除了自動化腳本外，首頁新增「2026 遺珠提名池」，讓來投票的舞者直接貼上 Spotify / YouTube / Bandcamp / Apple Music 連結補齊漏網之魚，並支援一鍵 `+1` 附議其他舞友的提名。
+- **SSRF 安全防護的 oEmbed 自動帶入**：`GET /api/nominations?resolve=...` 嚴格用正則萃取 22 碼 Spotify Track ID 或 11 碼 YouTube Video ID，再由伺服器端重新組裝成白名單官方 URL 去呼叫 oEmbed，絕不直接 `fetch()` 使用者傳入的任意網址；其他合法 `https://` 網址則僅保存連結不做伺服器端抓取。
+- **防洗版與自動合併**：複用 `sma2026_voter` HttpOnly Cookie 與 `nomination_supporters(nomination_id, voter_token)` 複合主鍵，同一瀏覽器最多新增 5 筆提名且每首僅能 `+1` 一次；若重複提名官方 32 首曲目回傳 `409 ALREADY_IN_BALLOT`，若提名已被其他舞友提過的曲目則自動合併為 `+1` 附議。前端嚴格採用 `document.createElement` + `textContent` 渲染，杜絕社群輸入造成的 XSS。
+
 ## 3. 排除的替代方案 (Rejected Alternatives)
 
 | 替代方案 | 排除原因 (Why Rejected) |
@@ -65,3 +77,5 @@ Admin   ──./scripts/tally.sh─▶ wrangler d1 execute --remote (唯讀統�
 | **在 32 張卡片上直接嵌入 32 個 Spotify `<iframe>`** | 會造成行動裝置首屏大量下載第三方播放器資源並拖慢互動體驗。 |
 | **抽換既有 20 首中的重複藝人以維持 20 首上限** | D1 資料庫已有正式投票紀錄，移除既有 track ID 會破壞已投回執顯示與統計一致性；改採擴增為 32 首並動態計算前端首數，同時保留舞池常播曲目、新曲樂評精選與獎項代表作。 |
 | **維持全站常駐 `backdrop-filter: blur()` 與每次全量 `innerHTML` 重繪** | 在 Firefox WebRender 上會於每幀捲動與點擊時造成大範圍離屏模糊重算與整批卡片重新排版；移除高不透明度條列的毛玻璃並改為 DOM 快取原地更新，在幾乎不影響視覺的前提下消除了捲動與互動卡頓。 |
+| **直接將遺珠提名寫入既有 32 首正式 `ballots` 票池** | 若未經策展確認發行年份就開放灌入正式選票，可能混入 2025 舊歌或非 Salsa 曲目並破壞現有 `VALID_TRACK_IDS` 統計一致性；改為獨立 `nominations` 池累積舞友 `+1` 附議，由策展人定期審核後再決定是否擴編入圍名單。 |
+| **在 `GET /api/nominations?resolve=` 直接 fetch 任意使用者貼上的 URL 抓 `<title>`** | 會讓 Cloudflare Pages Function 暴露於 SSRF 風險與不穩定的網站反爬蟲阻擋；改為僅對白名單 Spotify / YouTube ID 重組官方 oEmbed 請求，其餘音樂連結保留安全超連結並由舞者手動填寫歌名。 |
