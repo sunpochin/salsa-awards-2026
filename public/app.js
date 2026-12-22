@@ -684,7 +684,7 @@
     card.className = 'track-card';
     card.dataset.trackId = track.id;
 
-    // 卡片上方編號、發行月份與曲風
+    // 卡片上方編號、發行日期與曲風
     const meta = document.createElement('div');
     meta.className = 'track-card-meta';
     const catNo = document.createElement('span');
@@ -695,7 +695,8 @@
     dateStyle.className = 'track-date-style';
     const month = document.createElement('span');
     month.className = 'release-month';
-    month.textContent = track.releaseDate.slice(0, 7);
+    // 曲目已依發行月與日期（1 月→12 月）排序，顯示完整 YYYY-MM-DD 讓同月份前後順序一目了然
+    month.textContent = track.releaseDate;
     const styleTag = document.createElement('span');
     styleTag.className = 'style-tag';
     styleTag.dataset.style = track.style;

@@ -71,6 +71,10 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 ### 2.9 社群宣傳影片自動化產線（`scripts/build-ig-reel.mjs`）
 - **HTML/CSS + Chrome Headless + FFmpeg 管線**：由於本機 FFmpeg 未編譯 `drawtext` 且純命令列濾鏡難以呈現 Vinyl Club Editorial 黑膠光澤與繁中排版，改由腳本動態注入 Base64 專輯封面並以 Chrome Headless 輸出 7 張 1080×1920（預留 IG Reels 安全邊距）圖卡，再由 FFmpeg 以 2 倍超取樣 `zoompan` 與 `xfade` 合成 H.264 30fps MP4；同時輸出「2026 串燒混音有聲版」與「適合套用 IG 內建音樂的無聲版」，避免把大型二進位影片提交進 Git 歷史。
 
+### 2.10 依發行月與日期時間軸排序（1 月 → 12 月）
+- **單一事實來源順時序排列**：`public/tracks.json` 依 `releaseDate` 升冪排列（`2026-01-16` 至 `2026-12-18`，同日發行再依 `id` 字母序穩定平手），並同步重新編列 `catalogNo`（`NO.01`–`NO.50`），讓投票者從年初到年底順時序回顧整年 2026 作品；既有 D1 `ballots` 與後端 `VALID_TRACK_IDS`／`OFFICIAL_TRACK_REFS` 皆以 `id` 識別，調整順序與編號不影響任何既有選票或提名資料。
+- **卡片顯示完整 `YYYY-MM-DD` 發行日**：`public/app.js` 卡片標頭由原先 `YYYY-MM` 改為顯示完整 `track.releaseDate`（並於 `public/styles.css` 設定 `white-space: nowrap`），讓同月份內各曲目的發行日先後順序一目了然。
+
 ## 3. 排除的替代方案 (Rejected Alternatives)
 
 | 替代方案 | 排除原因 (Why Rejected) |
@@ -86,3 +90,4 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 | **維持全站常駐 `backdrop-filter: blur()` 與每次全量 `innerHTML` 重繪** | 在 Firefox WebRender 上會於每幀捲動與點擊時造成大範圍離屏模糊重算與整批卡片重新排版；移除高不透明度條列的毛玻璃並改為 DOM 快取原地更新，在幾乎不影響視覺的前提下消除了捲動與互動卡頓。 |
 | **直接將遺珠提名寫入既有 32 首正式 `ballots` 票池** | 若未經策展確認發行年份就開放灌入正式選票，可能混入 2025 舊歌或非 Salsa 曲目並破壞現有 `VALID_TRACK_IDS` 統計一致性；改為獨立 `nominations` 池累積舞友 `+1` 附議，由策展人定期審核後再決定是否擴編入圍名單。 |
 | **在 `GET /api/nominations?resolve=` 直接 fetch 任意使用者貼上的 URL 抓 `<title>`** | 會讓 Cloudflare Pages Function 暴露於 SSRF 風險與不穩定的網站反爬蟲阻擋；改為僅對白名單 Spotify / YouTube ID 重組官方 oEmbed 請求，其餘音樂連結保留安全超連結並由舞者手動填寫歌名。 |
+| **維持 `public/tracks.json` 字母排序、僅於瀏覽器前端執行期依日期重排** | 僅在前端重排會讓卡片上的 `NO.01`–`NO.50` 編號與戰況頁 `results.js` 同票平手排序與視覺順序脫節；直接調整單一事實來源 `public/tracks.json` 可讓投票頁與戰況頁完全同步，且不影響以 `id` 儲存的 D1 選票。 |
