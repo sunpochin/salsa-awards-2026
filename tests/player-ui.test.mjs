@@ -51,3 +51,11 @@ test('public/styles.css styles .yt-mini-player without backdrop-filter and colla
   assert.match(collapsedBlock[0], /max-height:\s*0\b/);
   assert.equal(/display:\s*none/i.test(collapsedBlock[0]), false, 'Collapsed stage must not use display: none');
 });
+
+test('public/app.js displays full YYYY-MM-DD releaseDate on track cards without YYYY-MM truncation', () => {
+  assert.match(appJs, /month\.textContent\s*=\s*track\.releaseDate\s*;/);
+  assert.equal(/track\.releaseDate\.slice\(0,\s*7\)/.test(appJs), false, 'releaseDate should not be truncated to YYYY-MM');
+  const releaseMonthBlock = stylesCss.match(/\.release-month\s*\{[\s\S]*?\}/);
+  assert.ok(releaseMonthBlock, 'Expected .release-month rule in public/styles.css');
+  assert.match(releaseMonthBlock[0], /white-space:\s*nowrap\b/);
+});

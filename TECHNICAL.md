@@ -71,7 +71,16 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 ### 2.9 社群宣傳影片自動化產線（`scripts/build-ig-reel.mjs`）
 - **HTML/CSS + Chrome Headless + FFmpeg 管線**：由於本機 FFmpeg 未編譯 `drawtext` 且純命令列濾鏡難以呈現 Vinyl Club Editorial 黑膠光澤與繁中排版，改由腳本動態注入 Base64 專輯封面並以 Chrome Headless 輸出 7 張 1080×1920（預留 IG Reels 安全邊距）圖卡，再由 FFmpeg 以 2 倍超取樣 `zoompan` 與 `xfade` 合成 H.264 30fps MP4；同時輸出「2026 串燒混音有聲版」與「適合套用 IG 內建音樂的無聲版」，避免把大型二進位影片提交進 Git 歷史。
 
-### 2.10 投票截止時間鎖定與方案 A 原頁唯讀化（`2026/12/31 23:59:59 UTC+8`）
+### 2.10 依發行月與日期時間軸排序（1 月 → 12 月）
+- **單一事實來源順時序排列**：`public/tracks.json` 依 `releaseDate` 升冪排列（`2026-01-16` 至 `2026-12-18`，同日發行再依 `id` 字母序穩定平手），並同步重新編列 `catalogNo`（`NO.01`–`NO.50`），讓投票者從年初到年底順時序回顧整年 2026 作品；既有 D1 `ballots` 與後端 `VALID_TRACK_IDS`／`OFFICIAL_TRACK_REFS` 皆以 `id` 識別，調整順序與編號不影響任何既有選票或提名資料。
+- **卡片顯示完整 `YYYY-MM-DD` 發行日**：`public/app.js` 卡片標頭由原先 `YYYY-MM` 改為顯示完整 `track.releaseDate`（並於 `public/styles.css` 設定 `white-space: nowrap`），讓同月份內各曲目的發行日先後順序一目了然。
+
+### 2.11 品牌辨識 Favicon（黑膠唱片＋紅金拉丁沙鈴）
+- **純向量幾何繪製與品牌色票統一**：`public/favicon.svg` 採用 `viewBox="0 0 64 64"` 純向量幾何繪製「午夜黑膠唱片＋交叉紅金拉丁沙鈴（Maracas）」，沿用 `:root` 核心三色（`#14110f`、`#e54d35`、`#eab349`），完全消除跨作業系統字體差異，並在 16×16 分頁中呈現無歧義的 Salsa 音樂獎辨識度。
+- **雙環境對比與小尺寸可讀性設計**：黑膠外圈保留 2.2px 暖銅金環（`#eab349`）確保在深色與淺色瀏覽器分頁皆具高對比輪廓；兩支沙鈴的握柄於下方三分之一處 `(32, 44)` 交叉（`±37°`），並於前支交疊處加上深色隔離描邊，使兩顆鮮紅沙鈴頭在 16×16 尺寸下仍保有清楚間距。
+- **全站快取強制更新**：`public/index.html` 與 `public/results.html` 的 `<link rel="icon">` 皆附加 `?v=2` 查詢參數，確保曾造訪過的瀏覽器立即淘汰舊版 `💃` Emoji 快取。
+
+### 2.12 投票截止時間鎖定與方案 A 原頁唯讀化（`2026/12/31 23:59:59 UTC+8`）
 - **伺服器單一事實來源截止門檻**：在 `functions/api/ballot.js` 統一以台灣時間 `2027-01-01T00:00:00+08:00` 作為截止臨界點（支援環境變數 `VOTING_CLOSES_AT` 覆寫），`POST /api/ballot` 超過截止時間立即回傳 `403 VOTING_CLOSED` 並阻止寫入 D1；`GET /api/ballot` 與 `GET /api/stats` 同步回傳 `votingClosed`、`votingClosesAt` 與 `serverNow`，前端據此校準裝置時鐘誤差並分段排程跨午夜自動鎖定（避免超過 32-bit `setTimeout` 24.8 天上限溢位）。
 - **方案 A 原頁唯讀保留試聽、回執與遺珠提名池**：截止後首頁頂部呈現雙語「已經過了投票時間」橫幅引導至 `/results`，並鎖定所有選歌按鈕、地區選擇與底部送出槽（仍保留 `.crate-dock` DOM 結構以維持浮動播放器底距一致），同時保留 50 首入圍曲目全首／30 秒試聽、已投票者原 Cookie 回執與 IG 分享圖卡，以及 `/api/nominations` 遺珠提名池持續開放；支援 `?previewClosed=1` 預覽截止介面。
 
@@ -90,4 +99,6 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 | **維持全站常駐 `backdrop-filter: blur()` 與每次全量 `innerHTML` 重繪** | 在 Firefox WebRender 上會於每幀捲動與點擊時造成大範圍離屏模糊重算與整批卡片重新排版；移除高不透明度條列的毛玻璃並改為 DOM 快取原地更新，在幾乎不影響視覺的前提下消除了捲動與互動卡頓。 |
 | **直接將遺珠提名寫入既有 32 首正式 `ballots` 票池** | 若未經策展確認發行年份就開放灌入正式選票，可能混入 2025 舊歌或非 Salsa 曲目並破壞現有 `VALID_TRACK_IDS` 統計一致性；改為獨立 `nominations` 池累積舞友 `+1` 附議，由策展人定期審核後再決定是否擴編入圍名單。 |
 | **在 `GET /api/nominations?resolve=` 直接 fetch 任意使用者貼上的 URL 抓 `<title>`** | 會讓 Cloudflare Pages Function 暴露於 SSRF 風險與不穩定的網站反爬蟲阻擋；改為僅對白名單 Spotify / YouTube ID 重組官方 oEmbed 請求，其餘音樂連結保留安全超連結並由舞者手動填寫歌名。 |
+| **維持 `public/tracks.json` 字母排序、僅於瀏覽器前端執行期依日期重排** | 僅在前端重排會讓卡片上的 `NO.01`–`NO.50` 編號與戰況頁 `results.js` 同票平手排序與視覺順序脫節；直接調整單一事實來源 `public/tracks.json` 可讓投票頁與戰況頁完全同步，且不影響以 `id` 儲存的 D1 選票。 |
+| **沿用 `<text>💃</text>` Emoji 或在 16×16 favicon 中放入 `SALSA` 五字微縮文字** | 系統 Emoji 隨 OS 字體浮動且與主站 `sunpochin.github.io` 撞圖；五個英文字母縮至 16×16 分頁幾乎完全糊掉無法辨讀，改以純向量黑膠＋交叉紅金沙鈴圖徽實現零文字、一眼可辨的 Salsa 音樂主題。 |
 | **僅在前端檢查系統時間或在截止後強制重導向至獨立靜態 `closed.html`** | 純前端時間檢查容易被使用者裝置時鐘誤差或直接呼叫 `/api/ballot` 繞過；而強制重導向至獨立頁面會中斷原網址並讓已投票者無法再開啟回執與 9:16 IG 分享圖卡，新訪客也無法繼續在首頁試聽 50 首 2026 精選歌單，因此改採「後端 403 硬擋＋方案 A 原頁唯讀橫幅」。 |

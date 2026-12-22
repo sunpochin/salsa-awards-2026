@@ -164,7 +164,7 @@ test('VALID_TRACK_IDS stays in sync with public/tracks.json (50 tracks with veri
   assert.equal(tracks.length, 50);
   assert.equal(VALID_TRACK_IDS.size, tracks.length);
 
-  // 確保編號 01~50 唯一連號且每首曲目皆具備前後端一致的 ID 與試聽資訊
+  // 確保編號 01~50 唯一連號、依發行月與日期升冪排列，且每首曲目皆具備前後端一致的 ID 與試聽資訊
   const catalogNos = new Set();
   for (let i = 0; i < tracks.length; i += 1) {
     const t = tracks[i];
@@ -172,6 +172,16 @@ test('VALID_TRACK_IDS stays in sync with public/tracks.json (50 tracks with veri
     assert.equal(t.catalogNo, String(i + 1).padStart(2, '0'));
     assert.ok(!catalogNos.has(t.catalogNo));
     catalogNos.add(t.catalogNo);
+    assert.match(String(t.releaseDate), /^2026-\d{2}-\d{2}$/, `Invalid releaseDate on ${t.id}`);
+    if (i > 0) {
+      const prev = tracks[i - 1];
+      const ordered = prev.releaseDate < t.releaseDate
+        || (prev.releaseDate === t.releaseDate && prev.id.localeCompare(t.id) < 0);
+      assert.ok(
+        ordered,
+        `Tracks out of chronological order at index ${i}: ${prev.id} (${prev.releaseDate}) -> ${t.id} (${t.releaseDate})`
+      );
+    }
     if (t.spotifyId !== null) {
       assert.match(String(t.spotifyId), /^[A-Za-z0-9]{22}$/, `Invalid spotifyId on ${t.id}`);
     }

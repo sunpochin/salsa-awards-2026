@@ -1018,6 +1018,8 @@ h1, h2, h3, h4 {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--text-muted);
+  /* 完整 YYYY-MM-DD 日期維持單行，避免在窄螢幕卡片標頭折成兩行 */
+  white-space: nowrap;
 }
 
 .style-tag {
