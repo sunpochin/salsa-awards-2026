@@ -11,6 +11,9 @@ window.SALSA_AWARDS_CONFIG = {
   statsApiUrl: '/api/stats',
   nominationsApiUrl: '/api/nominations',
 
+  // 投票截止時間 fallback（台灣時間 2026/12/31 23:59:59 結束後鎖定）；正式模式仍以伺服器 /api/ballot 時間為準
+  votingClosesAt: '2027-01-01T00:00:00+08:00',
+
   // 本機草稿與語系偏好鍵名（已送出回執在正式模式以伺服器 Cookie + D1 為準）
   storageKey: 'sma_2026_ballot_v1',
   draftKey: 'sma_2026_draft_v1',

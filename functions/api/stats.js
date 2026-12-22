@@ -6,7 +6,7 @@
  * 3. 強制回傳 Cache-Control: no-store，確保訪客重新整理或點擊更新按鈕時永遠看到最新票數。
  */
 
-import { VALID_TRACK_IDS } from './ballot.js';
+import { VALID_TRACK_IDS, getVotingStatus } from './ballot.js';
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -18,10 +18,12 @@ function jsonResponse(body, status = 200) {
   });
 }
 
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ env, now }) {
   if (!env || !env.DB) {
     return jsonResponse({ ok: false, error: 'DB_NOT_BOUND' }, 500);
   }
+
+  const votingStatus = getVotingStatus(env, now);
 
   try {
     const [totalRow, trackRes, countryRes, dailyRes] = await Promise.all([
@@ -81,6 +83,8 @@ export async function onRequestGet({ env }) {
     return jsonResponse({
       ok: true,
       updatedAt: new Date().toISOString(),
+      votingClosed: votingStatus.votingClosed,
+      votingClosesAt: votingStatus.votingClosesAt,
       totalBallots,
       totalVotes,
       regionCount: countries.length,

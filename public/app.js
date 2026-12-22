@@ -36,6 +36,15 @@
       heroTitleAccent: '音樂獎票選',
       heroSubtitle: '名單整合今年（2026）現場播歌歌單、站內新曲樂評庫與第 27 屆 Latin Grammy Salsa 入圍／得獎代表作，涵蓋 Salsa、Timba、Son 與 Charanga。邊聽邊選，挑出今年最打動你的 3 首歌！',
       heroCta: '開始挑選 3 首歌',
+      heroCtaClosed: (n) => `試聽 ${n} 首入圍曲目`,
+      closedBanner: (n) => `已經過了投票時間（已於 2026.12.31 23:59 台灣時間截止）。本頁仍可免費試聽 ${n} 首入圍曲目與瀏覽遺珠提名池。`,
+      viewFinalResultsBtn: '查看最終戰況 →',
+      closedPickBtn: '已截止',
+      crateClosed: '已經過了投票時間',
+      crateClosedSub: '2026.12.31 23:59 (UTC+8) 已截止 · 仍可免費試聽全曲',
+      crateClosedBtn: '投票已截止',
+      errVotingClosed: '已經過了投票時間（2026.12.31 23:59 台灣時間已截止），無法送出選票。',
+      toastVotingClosed: '已經過了投票時間，投票已自動截止。',
       heroPlaylistsCta: '瀏覽年度舞池歌單 ↗',
       vinylIdle: (n) => `READY · ${n} TRACKS`,
       vinylPlayingPrefix: 'NOW PLAYING · ',
@@ -178,6 +187,15 @@
       heroTitleAccent: 'Award 2026',
       heroSubtitle: 'Combining 2026 social floor playlist favorites, new-release reviews, and 27th Latin Grammy Salsa nominees & winners across Salsa, Timba, Son, and Charanga. Preview tracks inside the ballot and pick your top 3!',
       heroCta: 'Pick Your 3 Tracks',
+      heroCtaClosed: (n) => `Preview All ${n} Nominees`,
+      closedBanner: (n) => `Voting has closed (ended Dec 31, 2026 at 23:59 UTC+8). You can still preview all ${n} nominees and browse the missing-tracks pool below.`,
+      viewFinalResultsBtn: 'View Final Standings →',
+      closedPickBtn: 'Closed',
+      crateClosed: 'Voting has closed',
+      crateClosedSub: 'Closed Dec 31, 2026 23:59 UTC+8 · Free listening still available',
+      crateClosedBtn: 'Voting Closed',
+      errVotingClosed: 'Voting has closed (ended Dec 31, 2026 23:59 UTC+8). Ballots can no longer be submitted.',
+      toastVotingClosed: 'Voting has closed — ballots are now locked.',
       heroPlaylistsCta: 'Curated Social Playlists ↗',
       vinylIdle: (n) => `READY · ${n} TRACKS`,
       vinylPlayingPrefix: 'NOW PLAYING · ',
@@ -390,6 +408,10 @@
     activeOptionIdx: -1,
     filteredCountries: [],
     isSubmitting: false,
+    votingClosesAt: CONFIG.votingClosesAt || '2027-01-01T00:00:00+08:00',
+    votingClosed: false,
+    previewClosed: false,
+    serverTimeOffsetMs: 0,
     nominations: [],
     isSubmittingNomination: false,
     isResolvingNomination: false
@@ -511,6 +533,71 @@
     }
   }
 
+  let votingCloseTimer = null;
+
+  // 以伺服器校準時間計算是否已過投票截止線，避免使用者裝置時鐘偏差
+  function computeVotingClosed() {
+    if (state.previewClosed) return true;
+    const cutoffMs = Date.parse(state.votingClosesAt);
+    if (!Number.isFinite(cutoffMs)) return false;
+    return (Date.now() + state.serverTimeOffsetMs) >= cutoffMs;
+  }
+
+  function handleVotingClosedTransition(showNotice = false) {
+    const wasClosed = state.votingClosed;
+    state.votingClosed = true;
+    if (!state.submittedBallot) {
+      state.selectedIds = [];
+      state.selectedCountry = '';
+      state.onlySelected = false;
+      closeCountryListbox();
+    }
+    if (el.confirmDialog && el.confirmDialog.open) {
+      el.confirmDialog.close();
+    }
+    updateBanners();
+    renderRegionChips();
+    syncCountryInputDisplay();
+    renderTracks();
+    updateCrateDock();
+    if (state.playingMode === 'youtube' && state.playingTrackId) {
+      syncYoutubePickButton(state.playingTrackId);
+    }
+    if (showNotice && !wasClosed) {
+      showToast(t('toastVotingClosed'));
+    }
+  }
+
+  // 防止超過 32-bit setTimeout 上限（~24.8 天）造成溢位立即觸發，分階段倒數至截止瞬間
+  function scheduleVotingCloseTimer() {
+    if (votingCloseTimer) {
+      clearTimeout(votingCloseTimer);
+      votingCloseTimer = null;
+    }
+    if (state.votingClosed) return;
+    const cutoffMs = Date.parse(state.votingClosesAt);
+    if (!Number.isFinite(cutoffMs)) return;
+
+    const remainingMs = cutoffMs - (Date.now() + state.serverTimeOffsetMs);
+    if (remainingMs <= 0) {
+      handleVotingClosedTransition(true);
+      return;
+    }
+
+    const MAX_TIMEOUT_MS = 2147483647;
+    if (remainingMs > MAX_TIMEOUT_MS) {
+      votingCloseTimer = setTimeout(scheduleVotingCloseTimer, MAX_TIMEOUT_MS);
+    } else {
+      votingCloseTimer = setTimeout(() => {
+        if (computeVotingClosed()) {
+          handleVotingClosedTransition(true);
+        } else {
+          scheduleVotingCloseTimer();
+        }
+      }, remainingMs + 50);
+    }
+  }
+
   // 可插拔收票後端轉接器（正式模式走 Cloudflare Pages Functions + D1）
   async function submitBallotToBackend(payload) {
     if (CONFIG.backendMode === 'cloudflare-api') {
@@ -526,6 +613,11 @@
         })
       });
       const data = await res.json().catch(() => ({ ok: false, error: 'NETWORK' }));
+      if (res.status === 403 || data.error === 'VOTING_CLOSED') {
+        const err = new Error('VOTING_CLOSED');
+        err.code = 'VOTING_CLOSED';
+        throw err;
+      }
       if (res.status === 409 || data.error === 'DUPLICATE_BALLOT') {
         const err = new Error('DUPLICATE_BALLOT');
         err.code = 'DUPLICATE';
@@ -540,6 +632,12 @@
         submittedAt: (data.ballot && data.ballot.submittedAt) || new Date().toISOString(),
         mode: 'cloudflare-api'
       };
+    }
+
+    if (state.votingClosed || computeVotingClosed()) {
+      const err = new Error('VOTING_CLOSED');
+      err.code = 'VOTING_CLOSED';
+      throw err;
     }
 
     // 預設 demo 試投模式：短暫延遲模擬送出回饋
@@ -599,7 +697,21 @@
 
   function updateBanners() {
     const isDemo = CONFIG.backendMode === 'demo';
+    const trackCount = state.tracks.length || 50;
     el.demoBanner.hidden = !isDemo;
+
+    if (el.closedBanner) {
+      el.closedBanner.hidden = !state.votingClosed;
+      if (el.closedBannerText) {
+        el.closedBannerText.textContent = t('closedBanner', trackCount);
+      }
+    }
+
+    if (el.heroCtaText) {
+      el.heroCtaText.textContent = state.votingClosed
+        ? t('heroCtaClosed', trackCount)
+        : t('heroCta');
+    }
 
     if (state.connectionCountry && el.connectionCountryPill) {
       const c = getCountryByCode(state.connectionCountry);
@@ -878,6 +990,8 @@
     entry.pickBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
     if (isSelected) {
       entry.pickBtn.textContent = `✓ ${t('pickedBtn', rankIdx + 1)}`;
+    } else if (state.votingClosed) {
+      entry.pickBtn.textContent = t('closedPickBtn');
     } else if (isFull && !isLockedAll) {
       entry.pickBtn.textContent = t('lockedBtn');
     } else {
@@ -887,7 +1001,7 @@
 
   function renderTracks() {
     const visible = getFilteredTracks();
-    const isLockedAll = Boolean(state.submittedBallot);
+    const isLockedAll = Boolean(state.submittedBallot || state.votingClosed);
     const isFull = state.selectedIds.length >= state.maxPicks;
 
     el.matchStatus.textContent = t('matchCount', visible.length);
@@ -937,7 +1051,7 @@
   }
 
   function toggleTrackSelection(trackId) {
-    if (state.submittedBallot) return;
+    if (state.submittedBallot || state.votingClosed) return;
     const idx = state.selectedIds.indexOf(trackId);
     if (idx !== -1) {
       state.selectedIds.splice(idx, 1);
@@ -957,6 +1071,10 @@
 
   // 更新底部 3 格黑膠選票槽
   function updateCrateDock() {
+    const isLocked = Boolean(state.submittedBallot || state.votingClosed);
+    if (el.crateDock) {
+      el.crateDock.classList.toggle('is-closed', Boolean(state.votingClosed && !state.submittedBallot));
+    }
     el.crateSlots.innerHTML = '';
 
     for (let i = 0; i < state.maxPicks; i += 1) {
@@ -972,7 +1090,7 @@
         img.alt = track.title;
         slot.appendChild(img);
 
-        if (!state.submittedBallot) {
+        if (!isLocked) {
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
           removeBtn.className = 'crate-slot-remove';
@@ -996,6 +1114,14 @@
       el.crateStatusMain.textContent = t('crateSubmitted');
       el.crateStatusSub.textContent = country ? `${t('crateRegionPrefix')}${formatCountryLabel(country)}` : '';
       el.crateSubmitBtn.textContent = t('crateSubmitted');
+      el.crateSubmitBtn.disabled = true;
+      return;
+    }
+
+    if (state.votingClosed) {
+      el.crateStatusMain.textContent = t('crateClosed');
+      el.crateStatusSub.textContent = t('crateClosedSub');
+      el.crateSubmitBtn.textContent = t('crateClosedBtn');
       el.crateSubmitBtn.disabled = true;
       return;
     }
@@ -1163,11 +1289,13 @@
   function syncYoutubePickButton(trackId) {
     const rankIdx = state.selectedIds.indexOf(trackId);
     const isSelected = rankIdx !== -1;
-    const isLockedAll = Boolean(state.submittedBallot);
+    const isLockedAll = Boolean(state.submittedBallot || state.votingClosed);
     const isFull = state.selectedIds.length >= state.maxPicks;
     el.ytPlayerPickBtn.disabled = isLockedAll || (!isSelected && isFull);
     if (isSelected) {
       el.ytPlayerPickBtn.textContent = `✓ ${t('pickedBtn', rankIdx + 1)}`;
+    } else if (state.votingClosed) {
+      el.ytPlayerPickBtn.textContent = t('closedPickBtn');
     } else if (isFull && !isLockedAll) {
       el.ytPlayerPickBtn.textContent = t('lockedBtn');
     } else {
@@ -1190,7 +1318,7 @@
   // 地區快捷按鈕與搜尋 Combobox
   function renderRegionChips() {
     el.regionChips.innerHTML = '';
-    const isLocked = Boolean(state.submittedBallot);
+    const isLocked = Boolean(state.submittedBallot || state.votingClosed);
 
     QUICK_REGIONS.forEach((code) => {
       const country = getCountryByCode(code);
@@ -1209,7 +1337,7 @@
   }
 
   function selectCountry(code) {
-    if (state.submittedBallot) return;
+    if (state.submittedBallot || state.votingClosed) return;
     state.selectedCountry = code;
     el.regionError.hidden = true;
     el.countryInput.removeAttribute('aria-invalid');
@@ -1226,6 +1354,10 @@
   }
 
   function openCountryListbox(query) {
+    if (state.submittedBallot || state.votingClosed) {
+      closeCountryListbox();
+      return;
+    }
     const q = normalizeText(query);
     state.filteredCountries = COUNTRIES.filter((c) => {
       if (!q) return true;
@@ -1275,6 +1407,10 @@
   // 送出前開啟確認視窗
   function handleCrateSubmitClick() {
     if (state.submittedBallot) return;
+    if (state.votingClosed || computeVotingClosed()) {
+      handleVotingClosedTransition(true);
+      return;
+    }
     if (state.selectedIds.length !== state.maxPicks) return;
 
     const country = getCountryByCode(state.selectedCountry);
@@ -1320,6 +1456,13 @@
 
   async function handleFinalConfirmSubmit() {
     if (state.isSubmitting) return;
+    if (state.votingClosed || computeVotingClosed()) {
+      handleVotingClosedTransition(false);
+      el.confirmError.textContent = t('errVotingClosed');
+      el.confirmError.hidden = false;
+      el.confirmSubmitBtn.disabled = true;
+      return;
+    }
     state.isSubmitting = true;
     el.confirmSubmitBtn.disabled = true;
     el.confirmSubmitBtn.textContent = t('submitting');
@@ -1352,10 +1495,18 @@
       }
       await openThanksAndRenderCard();
     } catch (err) {
-      el.confirmError.textContent = err.code === 'DUPLICATE' ? t('errDuplicate') : t('errNetwork');
-      el.confirmError.hidden = false;
-      el.confirmSubmitBtn.disabled = false;
-      el.confirmSubmitBtn.textContent = t('confirmSubmit');
+      if (err.code === 'VOTING_CLOSED') {
+        handleVotingClosedTransition(false);
+        el.confirmError.textContent = t('errVotingClosed');
+        el.confirmError.hidden = false;
+        el.confirmSubmitBtn.disabled = true;
+        el.confirmSubmitBtn.textContent = t('crateClosedBtn');
+      } else {
+        el.confirmError.textContent = err.code === 'DUPLICATE' ? t('errDuplicate') : t('errNetwork');
+        el.confirmError.hidden = false;
+        el.confirmSubmitBtn.disabled = false;
+        el.confirmSubmitBtn.textContent = t('confirmSubmit');
+      }
     } finally {
       state.isSubmitting = false;
     }
@@ -2069,7 +2220,7 @@
       openCountryListbox(el.countryInput.value);
     });
     el.countryInput.addEventListener('focus', () => {
-      if (state.submittedBallot) return;
+      if (state.submittedBallot || state.votingClosed) return;
       state.activeOptionIdx = -1;
       openCountryListbox(state.selectedCountry ? '' : el.countryInput.value);
     });
@@ -2162,8 +2313,12 @@
 
   function cacheElements() {
     el.demoBanner = document.getElementById('demo-banner');
+    el.closedBanner = document.getElementById('closed-banner');
+    el.closedBannerText = document.getElementById('closed-banner-text');
     el.submittedBanner = document.getElementById('submitted-banner');
     el.submittedBannerText = document.getElementById('submitted-banner-text');
+    el.heroCtaBtn = document.getElementById('hero-cta-btn');
+    el.heroCtaText = document.getElementById('hero-cta-text');
     el.reopenShareBtn = document.getElementById('reopen-share-btn');
     el.demoResetBtn = document.getElementById('demo-reset-btn');
     el.heroVinyl = document.getElementById('hero-vinyl');
@@ -2203,6 +2358,7 @@
     el.ytPlayerExtLink = document.getElementById('yt-player-ext-link');
     el.ytPlayerCollapse = document.getElementById('yt-player-collapse');
     el.ytPlayerClose = document.getElementById('yt-player-close');
+    el.crateDock = document.getElementById('crate-dock');
     el.crateSlots = document.getElementById('crate-slots');
     el.crateStatusMain = document.getElementById('crate-status-main');
     el.crateStatusSub = document.getElementById('crate-status-sub');
@@ -2240,6 +2396,10 @@
     cacheElements();
     bindEvents();
 
+    const params = new URLSearchParams(window.location.search);
+    // 僅供版主預覽截止畫面樣式的參數，不影響後端實際收票權限
+    state.previewClosed = params.get('previewClosed') === '1';
+
     try {
       const res = await fetch('./tracks.json', { cache: 'no-cache' });
       if (!res.ok) throw new Error('HTTP_' + res.status);
@@ -2252,7 +2412,7 @@
       return;
     }
 
-    // 正式 Cloudflare 模式一律以伺服器 Cookie + D1 回執為準，避免偽造本機狀態
+    // 正式 Cloudflare 模式一律以伺服器 Cookie + D1 回執與伺服器時鐘為準，避免偽造本機狀態
     if (CONFIG.backendMode === 'cloudflare-api') {
       try {
         const ballotRes = await fetch(CONFIG.apiUrl || '/api/ballot', {
@@ -2261,6 +2421,16 @@
         });
         if (ballotRes.ok) {
           const ballotData = await ballotRes.json();
+          if (typeof ballotData.votingClosesAt === 'string' && Number.isFinite(Date.parse(ballotData.votingClosesAt))) {
+            state.votingClosesAt = ballotData.votingClosesAt;
+          }
+          if (typeof ballotData.serverNow === 'string') {
+            const serverMs = Date.parse(ballotData.serverNow);
+            if (Number.isFinite(serverMs)) {
+              state.serverTimeOffsetMs = serverMs - Date.now();
+            }
+          }
+          state.votingClosed = state.previewClosed || Boolean(ballotData.votingClosed) || computeVotingClosed();
           if (ballotData.connectionCountry) {
             state.connectionCountry = ballotData.connectionCountry;
           }
@@ -2268,32 +2438,35 @@
             state.submittedBallot = ballotData.ballot;
             state.selectedIds = ballotData.ballot.choices;
             state.selectedCountry = ballotData.ballot.country;
-          } else {
+          } else if (!state.votingClosed) {
             loadDraft();
           }
         } else {
-          loadDraft();
+          state.votingClosed = computeVotingClosed();
+          if (!state.votingClosed) loadDraft();
         }
       } catch (_) {
-        loadDraft();
+        state.votingClosed = computeVotingClosed();
+        if (!state.votingClosed) loadDraft();
       }
     } else {
+      state.votingClosed = computeVotingClosed();
       const receipt = loadSubmittedBallot();
       if (receipt) {
         state.submittedBallot = receipt;
         state.selectedIds = receipt.choices;
         state.selectedCountry = receipt.country;
-      } else {
+      } else if (!state.votingClosed) {
         loadDraft();
       }
     }
 
     applyI18n();
+    scheduleVotingCloseTimer();
     // 非阻塞平行載入遺珠提名池，確保不拖慢主選票渲染
     loadNominations();
 
     // 若從戰況頁點擊「查看我的 IG 分享卡」返回（?share=1），直接為已投票者開啟 9:16 分享圖卡視窗
-    const params = new URLSearchParams(window.location.search);
     if (params.get('share') === '1') {
       params.delete('share');
       const cleaned = `${window.location.pathname}${params.toString() ? `?${params.toString()}` : ''}${window.location.hash}`;

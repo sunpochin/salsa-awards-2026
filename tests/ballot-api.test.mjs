@@ -5,7 +5,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { onRequestGet, onRequestPost, VALID_TRACK_IDS, VOTER_COOKIE_NAME } from '../functions/api/ballot.js';
+import {
+  DEFAULT_VOTING_CLOSES_AT,
+  onRequestGet,
+  onRequestPost,
+  VALID_TRACK_IDS,
+  VOTER_COOKIE_NAME
+} from '../functions/api/ballot.js';
+
+// 固定於開放投票期間內的測試時間點，確保測試在 2026/12/31 截止後仍可穩定重跑
+const OPEN_NOW = new Date('2026-12-25T12:00:00+08:00');
 
 function createMockD1() {
   const rowsByToken = new Map();
@@ -59,7 +68,7 @@ function makeCfRequest(url, options = {}, cfCountry = 'TW') {
 test('GET /api/ballot returns unsubmitted state and connectionCountry', async () => {
   const db = createMockD1();
   const req = makeCfRequest('https://salsa-awards-2026.pages.dev/api/ballot', {}, 'TW');
-  const res = await onRequestGet({ request: req, env: { DB: db } });
+  const res = await onRequestGet({ request: req, env: { DB: db }, now: OPEN_NOW });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('Cache-Control'), 'no-store');
   const data = await res.json();
@@ -67,7 +76,10 @@ test('GET /api/ballot returns unsubmitted state and connectionCountry', async ()
     ok: true,
     submitted: false,
     ballot: null,
-    connectionCountry: 'TW'
+    connectionCountry: 'TW',
+    votingClosed: false,
+    votingClosesAt: DEFAULT_VOTING_CLOSES_AT,
+    serverNow: OPEN_NOW.toISOString()
   });
 });
 
@@ -87,7 +99,7 @@ test('POST /api/ballot rejects invalid choices and country codes', async () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const res = await onRequestPost({ request: req, env: { DB: db } });
+    const res = await onRequestPost({ request: req, env: { DB: db }, now: OPEN_NOW });
     assert.equal(res.status, 400);
     const data = await res.json();
     assert.equal(data.ok, false);
@@ -108,7 +120,7 @@ test('POST /api/ballot records vote, sets HttpOnly cookie, blocks duplicate, and
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   }, 'TW');
-  const res1 = await onRequestPost({ request: post1, env: { DB: db } });
+  const res1 = await onRequestPost({ request: post1, env: { DB: db }, now: OPEN_NOW });
   assert.equal(res1.status, 201);
 
   const setCookie = res1.headers.get('Set-Cookie');
@@ -129,7 +141,7 @@ test('POST /api/ballot records vote, sets HttpOnly cookie, blocks duplicate, and
     },
     body: JSON.stringify(payload)
   }, 'TW');
-  const res2 = await onRequestPost({ request: post2, env: { DB: db } });
+  const res2 = await onRequestPost({ request: post2, env: { DB: db }, now: OPEN_NOW });
   assert.equal(res2.status, 409);
   const dupData = await res2.json();
   assert.equal(dupData.error, 'DUPLICATE_BALLOT');
@@ -138,7 +150,7 @@ test('POST /api/ballot records vote, sets HttpOnly cookie, blocks duplicate, and
   const getAfter = makeCfRequest('https://salsa-awards-2026.pages.dev/api/ballot', {
     headers: { Cookie: cookiePair }
   }, 'TW');
-  const resGet = await onRequestGet({ request: getAfter, env: { DB: db } });
+  const resGet = await onRequestGet({ request: getAfter, env: { DB: db }, now: OPEN_NOW });
   assert.equal(resGet.status, 200);
   const getData = await resGet.json();
   assert.equal(getData.submitted, true);
