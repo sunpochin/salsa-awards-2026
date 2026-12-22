@@ -9,6 +9,8 @@
  */
 
 export const VOTER_COOKIE_NAME = 'sma2026_voter';
+// 投票截止於台灣時間 2026/12/31 23:59:59，因此以 2027-01-01T00:00:00+08:00 作為「>= 即截止」臨界點，避免 23:59:59 毫秒縫隙
+export const DEFAULT_VOTING_CLOSES_AT = '2027-01-01T00:00:00+08:00';
 
 // 保留原本 20 首、Latin Grammy 4 首、站內新曲樂評 8 首與 2026 下半年／區域舞圈擴編 18 首（共 50 首），確保既有 D1 選票回執仍可正常對應
 export const VALID_TRACK_IDS = new Set([
@@ -114,10 +116,39 @@ export function getConnectionCountry(request) {
   return code;
 }
 
-export async function onRequestGet({ request, env }) {
+// 統一由伺服器時間判定投票視窗是否已截止，防止前端時鐘誤差或直接呼叫 API 繞過
+export function getVotingStatus(env = {}, now = new Date()) {
+  const envCutoff = env && typeof env.VOTING_CLOSES_AT === 'string' ? env.VOTING_CLOSES_AT.trim() : '';
+  const parsedEnvMs = envCutoff ? Date.parse(envCutoff) : NaN;
+  const effectiveClosesAt = Number.isFinite(parsedEnvMs) ? envCutoff : DEFAULT_VOTING_CLOSES_AT;
+  const closesAtMs = Number.isFinite(parsedEnvMs) ? parsedEnvMs : Date.parse(DEFAULT_VOTING_CLOSES_AT);
+
+  let nowMs;
+  if (now instanceof Date) {
+    nowMs = now.getTime();
+  } else if (typeof now === 'number') {
+    nowMs = now;
+  } else if (typeof now === 'string') {
+    nowMs = Date.parse(now);
+  } else {
+    nowMs = Date.now();
+  }
+  if (!Number.isFinite(nowMs)) {
+    nowMs = Date.now();
+  }
+
+  return {
+    votingClosed: nowMs >= closesAtMs,
+    votingClosesAt: effectiveClosesAt,
+    serverNow: new Date(nowMs).toISOString()
+  };
+}
+
+export async function onRequestGet({ request, env, now }) {
   const connectionCountry = getConnectionCountry(request);
   const cookies = parseCookies(request.headers.get('Cookie'));
   const voterToken = cookies[VOTER_COOKIE_NAME] || '';
+  const votingStatus = getVotingStatus(env, now);
 
   if (!env || !env.DB) {
     return jsonResponse({ ok: false, error: 'DB_NOT_BOUND' }, 500);
@@ -128,7 +159,8 @@ export async function onRequestGet({ request, env }) {
       ok: true,
       submitted: false,
       ballot: null,
-      connectionCountry
+      connectionCountry,
+      ...votingStatus
     });
   }
 
@@ -143,7 +175,8 @@ export async function onRequestGet({ request, env }) {
         ok: true,
         submitted: false,
         ballot: null,
-        connectionCountry
+        connectionCountry,
+        ...votingStatus
       });
     }
 
@@ -155,16 +188,22 @@ export async function onRequestGet({ request, env }) {
         country: row.country,
         submittedAt: row.created_at
       },
-      connectionCountry
+      connectionCountry,
+      ...votingStatus
     });
   } catch (_) {
     return jsonResponse({ ok: false, error: 'SERVER_ERROR' }, 500);
   }
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, now }) {
   if (!env || !env.DB) {
     return jsonResponse({ ok: false, error: 'DB_NOT_BOUND' }, 500);
+  }
+
+  const votingStatus = getVotingStatus(env, now);
+  if (votingStatus.votingClosed) {
+    return jsonResponse({ ok: false, error: 'VOTING_CLOSED', ...votingStatus }, 403);
   }
 
   let body;

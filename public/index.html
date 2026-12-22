@@ -104,6 +104,16 @@
           </div>
         </div>
 
+        <div id="closed-banner" class="notice-banner is-closed" role="status" aria-live="polite" hidden>
+          <div class="notice-banner-copy">
+            <span aria-hidden="true">⏰</span>
+            <span id="closed-banner-text" data-i18n="closedBanner">已經過了投票時間（已於 2026.12.31 23:59 台灣時間截止）。本頁仍可免費試聽 50 首入圍曲目與瀏覽遺珠提名池。</span>
+          </div>
+          <div class="notice-banner-actions">
+            <a href="results.html" class="notice-reset-btn is-primary-link" data-i18n="viewFinalResultsBtn">查看最終戰況 →</a>
+          </div>
+        </div>
+
         <div id="submitted-banner" class="notice-banner is-submitted" hidden>
           <div class="notice-banner-copy">
             <span aria-hidden="true">✓</span>
@@ -136,8 +146,8 @@
             </p>
 
             <div class="hero-actions">
-              <a href="#ballot-section" class="btn-primary">
-                <span data-i18n="heroCta">開始挑選 3 首歌</span>
+              <a id="hero-cta-btn" href="#ballot-section" class="btn-primary">
+                <span id="hero-cta-text" data-i18n="heroCta">開始挑選 3 首歌</span>
                 <span aria-hidden="true">↓</span>
               </a>
               <a id="curator-playlists-link" href="https://open.spotify.com/user/31najcm7lqqqx4bfzlawsmh22p2i" target="_blank" rel="noopener noreferrer" class="btn-secondary">
@@ -361,7 +371,7 @@
   </aside>
 
   <!-- 底部常駐「3 格黑膠選票槽」Crate Dock -->
-  <div class="crate-dock" role="region" aria-label="Selected tracks crate">
+  <div id="crate-dock" class="crate-dock" role="region" aria-label="Selected tracks crate">
     <div class="container crate-dock-inner">
       <div id="crate-slots" class="crate-slots"></div>
       <div class="crate-status">

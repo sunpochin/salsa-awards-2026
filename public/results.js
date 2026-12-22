@@ -24,11 +24,13 @@
       errLoadStats: '目前無法讀取即時統計，請稍後再試。',
       retryBtn: '重新讀取',
       liveBadge: '即時統計中',
+      closedBadge: '投票已截止',
       editionBadge: '1st Edition · 2026',
       heroTitleMain: '2026 年度 Salsa',
       heroTitleAccent: '即時投票戰況',
       heroSubtitle: (n) => `每位舞友可從 ${n} 首 2026 Salsa、Timba、Son 與 Charanga 新曲中選出 3 首最愛。以下為目前即時累計排行，最終 Top 10 名單將於 2027.01.03 正式揭曉。`,
       goVoteCta: '前往投票',
+      browseNomineesCta: (n) => `瀏覽 ${n} 首入圍歌單`,
       refreshBtn: '立即更新',
       refreshingBtn: '更新中…',
       schedPeriodLabel: '投票期間',
@@ -92,11 +94,13 @@
       errLoadStats: 'Unable to load live standings right now. Please try again.',
       retryBtn: 'Retry',
       liveBadge: 'LIVE STANDINGS',
+      closedBadge: 'VOTING CLOSED',
       editionBadge: '1st Edition · 2026',
       heroTitleMain: 'Salsa Music Award',
       heroTitleAccent: 'Live Standings',
       heroSubtitle: (n) => `Each voter picks 3 favorites from ${n} curated 2026 Salsa, Timba, Son, and Charanga tracks. Track the live race below ahead of the official Top 10 reveal on Jan 3, 2027.`,
       goVoteCta: 'Cast Your Vote',
+      browseNomineesCta: (n) => `Browse All ${n} Nominees`,
       refreshBtn: 'Refresh',
       refreshingBtn: 'Refreshing…',
       schedPeriodLabel: 'Voting Period',
@@ -231,6 +235,7 @@
 
   const initialParams = new URLSearchParams(window.location.search);
   const initialJustVoted = initialParams.get('justVoted') === '1';
+  const initialPreviewClosed = initialParams.get('previewClosed') === '1';
   if (initialJustVoted) {
     initialParams.delete('justVoted');
     const cleanedUrl = `${window.location.pathname}${initialParams.toString() ? `?${initialParams.toString()}` : ''}${window.location.hash}`;
@@ -244,6 +249,8 @@
     stats: null,
     myChoices: [],
     justVoted: initialJustVoted,
+    previewClosed: initialPreviewClosed,
+    votingClosed: false,
     activeStyle: 'all',
     onlyVoted: false,
     playingTrackId: null,
@@ -994,6 +1001,15 @@
     });
   }
 
+  function computeResultsVotingClosed() {
+    if (state.previewClosed) return true;
+    if (state.stats && typeof state.stats.votingClosed === 'boolean') {
+      return state.stats.votingClosed;
+    }
+    const cutoffMs = Date.parse(CONFIG.votingClosesAt || '2027-01-01T00:00:00+08:00');
+    return Number.isFinite(cutoffMs) ? Date.now() >= cutoffMs : false;
+  }
+
   function renderMyPicksBanner(rankedTracks) {
     if (!el.myPicksBanner || !el.heroVoteCta) return;
 
@@ -1001,7 +1017,11 @@
       el.myPicksBanner.hidden = true;
       el.heroVoteCta.setAttribute('href', './');
       const labelNode = el.heroVoteCta.querySelector('[data-i18n]');
-      if (labelNode) labelNode.textContent = t('goVoteCta');
+      if (labelNode) {
+        labelNode.textContent = state.votingClosed
+          ? t('browseNomineesCta', state.tracks.length || 50)
+          : t('goVoteCta');
+      }
       return;
     }
 
@@ -1032,6 +1052,12 @@
 
   function renderStandings() {
     if (!state.tracks.length || !state.stats) return;
+
+    state.votingClosed = computeResultsVotingClosed();
+    if (el.liveBadgePill && el.liveBadgeText) {
+      el.liveBadgePill.classList.toggle('is-closed', state.votingClosed);
+      el.liveBadgeText.textContent = state.votingClosed ? t('closedBadge') : t('liveBadge');
+    }
 
     const totalBallots = Number(state.stats.totalBallots || 0);
     const rankedTracks = buildRankedTracks();
@@ -1123,6 +1149,8 @@
     el.myPicksBanner = document.getElementById('my-picks-banner');
     el.myPicksTitle = document.getElementById('my-picks-title');
     el.myPicksChips = document.getElementById('my-picks-chips');
+    el.liveBadgePill = document.getElementById('live-badge-pill');
+    el.liveBadgeText = document.getElementById('live-badge-text');
     el.heroVoteCta = document.getElementById('hero-vote-cta');
     el.refreshStatsBtn = document.getElementById('refresh-stats-btn');
     el.lastUpdatedText = document.getElementById('last-updated-text');

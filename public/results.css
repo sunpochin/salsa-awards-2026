@@ -132,6 +132,19 @@ body.page-results.has-drawer {
   animation: livePulse 2s ease-in-out infinite;
 }
 
+/* 投票截止後改為暖陶紅靜態徽章，不再閃爍脈衝 */
+.pill-live.is-closed {
+  background: var(--accent-salsa-soft);
+  border-color: var(--accent-salsa-border);
+  color: #f4a496;
+}
+
+.pill-live.is-closed .live-dot {
+  background: var(--accent-salsa);
+  box-shadow: none;
+  animation: none;
+}
+
 @keyframes livePulse {
   0%, 100% {
     opacity: 1;

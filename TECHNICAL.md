@@ -71,6 +71,10 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 ### 2.9 社群宣傳影片自動化產線（`scripts/build-ig-reel.mjs`）
 - **HTML/CSS + Chrome Headless + FFmpeg 管線**：由於本機 FFmpeg 未編譯 `drawtext` 且純命令列濾鏡難以呈現 Vinyl Club Editorial 黑膠光澤與繁中排版，改由腳本動態注入 Base64 專輯封面並以 Chrome Headless 輸出 7 張 1080×1920（預留 IG Reels 安全邊距）圖卡，再由 FFmpeg 以 2 倍超取樣 `zoompan` 與 `xfade` 合成 H.264 30fps MP4；同時輸出「2026 串燒混音有聲版」與「適合套用 IG 內建音樂的無聲版」，避免把大型二進位影片提交進 Git 歷史。
 
+### 2.10 投票截止時間鎖定與方案 A 原頁唯讀化（`2026/12/31 23:59:59 UTC+8`）
+- **伺服器單一事實來源截止門檻**：在 `functions/api/ballot.js` 統一以台灣時間 `2027-01-01T00:00:00+08:00` 作為截止臨界點（支援環境變數 `VOTING_CLOSES_AT` 覆寫），`POST /api/ballot` 超過截止時間立即回傳 `403 VOTING_CLOSED` 並阻止寫入 D1；`GET /api/ballot` 與 `GET /api/stats` 同步回傳 `votingClosed`、`votingClosesAt` 與 `serverNow`，前端據此校準裝置時鐘誤差並分段排程跨午夜自動鎖定（避免超過 32-bit `setTimeout` 24.8 天上限溢位）。
+- **方案 A 原頁唯讀保留試聽、回執與遺珠提名池**：截止後首頁頂部呈現雙語「已經過了投票時間」橫幅引導至 `/results`，並鎖定所有選歌按鈕、地區選擇與底部送出槽（仍保留 `.crate-dock` DOM 結構以維持浮動播放器底距一致），同時保留 50 首入圍曲目全首／30 秒試聽、已投票者原 Cookie 回執與 IG 分享圖卡，以及 `/api/nominations` 遺珠提名池持續開放；支援 `?previewClosed=1` 預覽截止介面。
+
 ## 3. 排除的替代方案 (Rejected Alternatives)
 
 | 替代方案 | 排除原因 (Why Rejected) |
@@ -86,3 +90,4 @@ Admin   ──scripts/discover-2026.mjs ─▶ Deezer / iTunes / Solar Latin Clu
 | **維持全站常駐 `backdrop-filter: blur()` 與每次全量 `innerHTML` 重繪** | 在 Firefox WebRender 上會於每幀捲動與點擊時造成大範圍離屏模糊重算與整批卡片重新排版；移除高不透明度條列的毛玻璃並改為 DOM 快取原地更新，在幾乎不影響視覺的前提下消除了捲動與互動卡頓。 |
 | **直接將遺珠提名寫入既有 32 首正式 `ballots` 票池** | 若未經策展確認發行年份就開放灌入正式選票，可能混入 2025 舊歌或非 Salsa 曲目並破壞現有 `VALID_TRACK_IDS` 統計一致性；改為獨立 `nominations` 池累積舞友 `+1` 附議，由策展人定期審核後再決定是否擴編入圍名單。 |
 | **在 `GET /api/nominations?resolve=` 直接 fetch 任意使用者貼上的 URL 抓 `<title>`** | 會讓 Cloudflare Pages Function 暴露於 SSRF 風險與不穩定的網站反爬蟲阻擋；改為僅對白名單 Spotify / YouTube ID 重組官方 oEmbed 請求，其餘音樂連結保留安全超連結並由舞者手動填寫歌名。 |
+| **僅在前端檢查系統時間或在截止後強制重導向至獨立靜態 `closed.html`** | 純前端時間檢查容易被使用者裝置時鐘誤差或直接呼叫 `/api/ballot` 繞過；而強制重導向至獨立頁面會中斷原網址並讓已投票者無法再開啟回執與 9:16 IG 分享圖卡，新訪客也無法繼續在首頁試聽 50 首 2026 精選歌單，因此改採「後端 403 硬擋＋方案 A 原頁唯讀橫幅」。 |

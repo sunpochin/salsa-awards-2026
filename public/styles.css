@@ -337,6 +337,18 @@ h1, h2, h3, h4 {
   background: var(--accent-mint-soft);
 }
 
+/* 投票截止橫幅採用暖陶紅強調，提示投票已結束但仍可留在本頁試聽 */
+.notice-banner.is-closed {
+  border-color: var(--accent-salsa-border);
+  background: var(--accent-salsa-soft);
+}
+
+.notice-banner-actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
 .notice-banner[hidden] {
   display: none;
 }
@@ -368,6 +380,16 @@ h1, h2, h3, h4 {
 .notice-reset-btn:hover {
   border-color: var(--accent-brass);
   background: var(--bg-surface-elevated);
+}
+
+.notice-reset-btn.is-primary-link {
+  border-color: var(--accent-brass-border);
+  background: rgba(234, 179, 73, 0.18);
+  color: var(--text-primary);
+}
+
+.notice-reset-btn.is-primary-link:hover {
+  background: rgba(234, 179, 73, 0.3);
 }
 
 /* ──────────────────────────────────────────────
@@ -2200,6 +2222,10 @@ h1, h2, h3, h4 {
   text-overflow: ellipsis;
 }
 
+.crate-dock.is-closed .crate-status-main {
+  color: var(--accent-salsa);
+}
+
 .crate-submit-btn {
   flex-shrink: 0;
   min-height: 46px;
@@ -2561,7 +2587,11 @@ h1, h2, h3, h4 {
     height: 40px;
   }
 
-  .crate-submit-btn {
+  .crate-dock.is-closed .crate-status-main {
+  color: var(--accent-salsa);
+}
+
+.crate-submit-btn {
     padding: 0 0.9rem;
     font-size: 0.8rem;
   }
